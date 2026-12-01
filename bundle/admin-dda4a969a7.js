@@ -797,14 +797,14 @@
       '#sjA .mmSeg[disabled]{opacity:.4;cursor:default;background:#fff;color:#5B5470}#sjA .mmSeg[aria-pressed=true][disabled]{opacity:.75;background:#261d3d;color:#fff}',
       '#sjA .mmSeg:focus-visible,#sjA .mmBar .b:focus-visible,#sjA .mmBulk .b:focus-visible,#sjA .mmLink:focus-visible{outline:2px solid #6d497e;outline-offset:2px;z-index:2}',
       '#sjA .mmLock{justify-self:start;display:inline-flex;gap:6px;align-items:center;height:36px;padding:0 12px;border:1px dashed #BAAEC6;font-size:10px;font-weight:700;letter-spacing:1.2px;color:#6B6478;background:#FAF8FC}',
-      '#sjA .mmWhy{grid-column:1/-1;font-size:12.5px;line-height:1.5;color:#3f2a57}',
+      '#sjA .mmCtl .mmLock{margin-left:-1px;border-style:solid;border-color:#BAAEC6}','#sjA .mmMsg ul{margin:4px 0 0;padding-left:18px}','#sjA .mmWhy{grid-column:1/-1;font-size:12.5px;line-height:1.5;color:#3f2a57}',
       '#sjA .mmChip{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.2px;padding:2px 7px;margin-right:8px;border:1px solid #8A8299;color:#5B5470;background:#fff;white-space:nowrap}#sjA .mmChip.auto{border-color:#2E8B57;color:#226B43}#sjA .mmChip.outbox{border-color:#6d497e;color:#6d497e}',
       '#sjA .mmWhy details{margin-top:6px}#sjA .mmWhy summary{cursor:pointer;color:#6d497e;font-size:12px}#sjA .mmWhy ul{margin:6px 0 0;padding-left:18px;color:#5B5470}#sjA .mmWhy li{margin:3px 0}',
       '#sjA .mmMsg{grid-column:1/-1;margin:2px 0 0;padding:8px 12px;font-size:12.5px}',
       '#sjA .mmLink{background:none;border:0;padding:0;color:#6d497e;text-decoration:underline;cursor:pointer;font-size:12px;font-family:inherit}',
       '#sjA .mmObWhy{display:block;margin-top:4px;font-size:11px;line-height:1.4;color:#6B6478;white-space:normal;min-width:150px}',
       '@media(max-width:1100px){#sjA .mmRow{grid-template-columns:minmax(0,1fr)}#sjA .mmCtl{justify-content:flex-start}}','@media(min-width:1101px){#sjA .mmLock{justify-self:end}}',
-      '@media(max-width:760px){#sjA .mmAp{grid-template-columns:minmax(0,1fr)}#sjA .mmCtl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}#sjA .mmCtl.mm3{grid-template-columns:repeat(3,minmax(0,1fr))}#sjA .mmSeg{height:44px;padding:0 6px;margin:0 0 -1px -1px;white-space:normal;line-height:1.2}#sjA .mmBar .b{height:40px}#sjA .mmRow{scroll-margin-top:150px}}'
+      '@media(max-width:760px){#sjA .mmAp{grid-template-columns:minmax(0,1fr)}#sjA .mmCtl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}#sjA .mmCtl.mm3{grid-template-columns:repeat(3,minmax(0,1fr))}#sjA .mmSeg,#sjA .mmCtl .mmLock{height:44px;padding:0 6px;margin:0 0 -1px -1px;white-space:normal;line-height:1.2;justify-content:center}#sjA .mmBar .b{height:40px}#sjA .mmRow{scroll-margin-top:150px}}'
     ].join('\n');
     function css() { if (M.css) return; M.css = true; var st = document.createElement('style'); st.id = 'sjMMcss'; st.textContent = STY; document.head.appendChild(st); }
     function owner() { return S.role === 'owner'; }
@@ -830,9 +830,9 @@
     function bulkTodo(t) { return custRows().filter(function (r) { if (!can(r, t)) return false; if (t === 'default') return choice(r) !== 'default'; return r.delivery !== (t === 'now' ? 'auto' : t) && choice(r) !== t; }); }
 
     function rowHtml(r) {
-      var st = M.rows[r.key] || {}, c = choice(r), locked = r.locked || r.canChange === false, noDef = !can(r, 'default'), sg = segs().filter(function (m) { return m !== 'default' || !noDef; });
+      var st = M.rows[r.key] || {}, c = choice(r), noDef = !can(r, 'default'), sg = segs().filter(function (m) { return can(r, m) || c === m; }), locked = r.locked || r.canChange === false || sg.filter(function (m) { return can(r, m); }).length < 2, noNow = !locked && v2() && sg.indexOf('now') < 0;
       var ctl = locked ? '<div class="mmLock" title="' + esc(r.lockedWhy || 'This email cannot be changed here.') + '">' + LOCK + 'LOCKED</div>' :
-        '<div class="mmCtl' + (sg.length === 3 ? ' mm3' : '') + (sg.length === 2 ? ' mm2' : '') + '" role="group" aria-label="How “' + esc(r.label) + '” is sent">' + sg.map(function (m) { var ok = can(r, m), on = c === m || (noDef && c === 'default' && (r.delivery === 'auto' ? 'now' : r.delivery) === m); return '<button type="button" class="mmSeg" data-mmset="' + m + '" data-k="' + esc(r.key) + '" aria-pressed="' + on + '"' + (st.busy || M.bulk && M.bulk.run || !ok ? ' disabled' : '') + ' title="' + esc(!ok ? 'Not available for this email' : m === 'default' && r.ifDefault ? SEGTIP[m] + ' (right now that means: ' + (CHIP[r.ifDefault] || r.ifDefault).toLowerCase() + ')' : SEGTIP[m]) + '">' + (st.busy === m ? 'SAVING…' : SEG[m]) + '</button>'; }).join('') + '</div>';
+        '<div class="mmCtl' + (sg.length === 3 && !noNow ? ' mm3' : '') + '" role="group" aria-label="How “' + esc(r.label) + '” is sent">' + sg.map(function (m) { var ok = can(r, m), on = c === m || (noDef && c === 'default' && (r.delivery === 'auto' ? 'now' : r.delivery) === m); return '<button type="button" class="mmSeg" data-mmset="' + m + '" data-k="' + esc(r.key) + '" aria-pressed="' + on + '"' + (st.busy || M.bulk && M.bulk.run || !ok ? ' disabled' : '') + ' title="' + esc(!ok ? 'Not available for this email' : m === 'default' && r.ifDefault ? SEGTIP[m] + ' (right now that means: ' + (CHIP[r.ifDefault] || r.ifDefault).toLowerCase() + ')' : SEGTIP[m]) + '">' + (st.busy === m ? 'SAVING…' : SEG[m]) + '</button>'; }).join('') + (noNow ? '<span class="mmLock mmNoNow" title="' + esc(r.why || '') + '">' + LOCK + 'SEND AT ONCE: LOCKED</span>' : '') + '</div>';
       var extra = '';
       if (r.depends && r.paths && r.paths.length) extra += '<li><b>It depends on how it is sent:</b></li>' + r.paths.map(function (p) { return '<li>' + esc(p.when) + ' → <b>' + esc((CHIP[p.delivery] || p.delivery || '').toLowerCase()) + '</b></li>'; }).join('');
       (r.conditions || []).forEach(function (x) { extra += '<li>' + esc(x) + '</li>'; });
@@ -841,7 +841,7 @@
         '<div class="mmInfo"><b>' + esc(r.label) + '</b><span class="pill">' + esc(AUDTAG[r.audience] || String(r.audience || '').toUpperCase()) + '</span>' + (r.unused ? '<span class="pill">NOT IN USE</span>' : '') + (r.waiting ? '<a href="#" class="pill" data-tab="outbox" title="Open the Outbox">' + r.waiting + ' IN OUTBOX</a>' : '') +
         '<div class="muted">' + esc(r.purpose || '') + ' Goes to ' + esc(AUD[r.audience] || r.audience || 'the recipient') + '.</div></div>' + ctl +
         '<div class="mmWhy"><span class="mmChip ' + esc(r.delivery) + '">' + (CHIP[r.delivery] || esc(r.delivery)) + '</span>' + esc(why) + (extra ? '<details><summary>More about this email</summary><ul>' + extra + '</ul></details>' : '') + '</div>' +
-        (st.msg ? '<div class="note mmMsg ' + (st.err ? 'err' : st.held ? '' : 'ok') + '" role="' + (st.err ? 'alert' : 'status') + '">' + esc(st.msg) + '</div>' : '') + '</div>';
+        (st.msg ? '<div class="note mmMsg ' + (st.err ? 'err' : st.held ? '' : 'ok') + '" role="' + (st.err ? 'alert' : 'status') + '">' + esc(st.msg) + (st.changed && st.changed.length ? '<ul aria-label="What was saved">' + st.changed.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') + '</div>' : '') + '</div>';
     }
     function listHtml() {
       var L = shown(); if (!L.length) return '<div class="muted" style="margin-top:14px">No email matches. <button type="button" class="mmLink" data-mm="clear">Show all emails</button></div>';
@@ -885,7 +885,7 @@
       part('sjMMList', listHtml()); part('sjMMBar', barHtml()); part('sjMMBulkBox', bulkHtml()); part('sjMMNow', nowHtml());
       if (focus) { var b = root.querySelector(focus); if (b && !b.disabled) { try { b.focus({ preventScroll: true }); } catch (e) {} } else if (b && b.parentNode) { var p = b.parentNode.querySelector('[aria-pressed=true]:not([disabled])') || b.parentNode.querySelector('.mmSeg:not([disabled])'); if (p) { try { p.focus({ preventScroll: true }); } catch (e) {} } } }
     }
-    function take(j) { ['approval', 'approvalText', 'modes', 'choices', 'settings', 'counts', 'emails', 'always'].forEach(function (k) { if (j[k] != null) M.d[k] = j[k]; }); }
+    function take(j) { ['approval', 'approvalText', 'modes', 'choices', 'settings', 'counts', 'emails', 'always'].forEach(function (k) { if (j[k] != null) M.d[k] = j[k]; }); try { var st = S.ops && S.ops.settings; if (st && j.emails) { st.rules = st.rules || {}; j.emails.forEach(function (r) { if (!r.rule) return; var o = st.rules[r.key] = st.rules[r.key] || {}; o.mode = r.rule.mode; o.pause = !!r.rule.pause; if (r.rule.audience != null) o.audience = r.rule.audience; if (r.rule.max != null) o.max = r.rule.max; }); if (j.approval) st.approval = j.approval; } } catch (e) {} }
     function load(then) {
       if (!owner() || M.busy) return; M.busy = true; M.err = '';
       post('admin_email_modes').then(function (j) {
@@ -899,7 +899,7 @@
     function setRow(key, c, done) {
       var st = M.rows[key] = { busy: c, msg: '' }; var sel = '[data-mmset="' + c + '"][data-k="' + key + '"]'; draw();
       post('admin_email_mode_set', { kind: key, mode: wire(c) }).then(function (j) {
-        if (j && j.ok) { take(j); st = M.rows[key] = { msg: j.msg || 'Saved.', held: j.reached === false }; (j.sideEffects || []).forEach(function (s) { M.rows[s.key] = { msg: 'Moved with “' + ((M.d.emails.filter(function (r) { return r.key === key; })[0] || {}).label || key) + '”: now ' + (CHIP[s.after] || s.after).toLowerCase() + '.', held: true }; }); S.opsAt = 0; }
+        if (j && j.ok) { take(j); st = M.rows[key] = { msg: j.msg || 'Saved.', held: j.reached === false, changed: (j.changed || []).map(function (x) { return 'Saved: ' + x; }) }; (j.sideEffects || []).forEach(function (s) { M.rows[s.key] = { msg: 'Moved with “' + ((M.d.emails.filter(function (r) { return r.key === key; })[0] || {}).label || key) + '”: now ' + (CHIP[s.after] || s.after).toLowerCase() + '.', held: true }; }); S.opsAt = 0; }
         else st = M.rows[key] = { msg: (j && j.error) || 'Could not save. Nothing was changed.', err: true };
         if (done) done(!st.err, st.msg); else draw(sel);
       }).catch(function (e) { if (e && e.message === 'auth') return; M.rows[key] = { msg: 'Could not reach the server. Nothing was changed.', err: true }; if (done) done(false, M.rows[key].msg); else draw(sel); });
@@ -944,7 +944,7 @@
     function after() { var K = M.keep; M.keep = null; if (!K || !root || S.tab !== 'mailmodes') return; var el = K.id ? root.querySelector('#' + K.id) : K.set ? root.querySelector('[data-mmset="' + K.set + '"][data-k="' + K.k + '"]') : null; if (el && !el.disabled) { try { el.focus({ preventScroll: true }); if (K.s != null) el.setSelectionRange(K.s, K.s); } catch (e) {} } if (root.scrollTop !== K.top) root.scrollTop = K.top; }
     /* the small reason line on a waiting Outbox item (nothing when the backend does not send one) */
     function obWhy(x) { if (!x || !x.whyWaiting || x.status !== 'Pending') return ''; return '<span class="mmObWhy" data-mmwhy="1">' + esc(x.whyWaiting) + (owner() ? ' · <a href="#" class="mmLink" data-mmgo="' + esc(x.kind) + '" style="font-size:11px">change this</a>' : '') + '</span>'; }
-    return { view: view, load: load, click: click, before: before, after: after, obWhy: function (x) { css(); return obWhy(x); }, state: M };
+    return { hasNow: function () { return v2(); }, view: view, load: load, click: click, before: before, after: after, obWhy: function (x) { css(); return obWhy(x); }, state: M };
   })();
   function body() {
     if (S.tab === 'today') return todayView();
@@ -1464,7 +1464,7 @@
       (function () { var r = (s.rules || {})[k] || {}; var AUD = s.ruleAudiences || { all: 'Everyone' }; var locked = /^(client_verify|client_reset)$/.test(k); if (locked) return '<div class="muted" style="font-size:12px">Security codes always send — no rules apply.</div>'; return '<div style="padding:10px 12px;border:1px solid #E3DDEA;background:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end" data-rule="' + esc(k) + '"><div class="muted" style="grid-column:1/-1;font-size:10px;letter-spacing:1.5px">WHO GETS THIS · HOW IT GOES OUT</div>' +
         '<label class="muted" style="display:grid;gap:3px;font-size:11px">AUDIENCE<select class="in" name="audience" style="height:32px;width:100%;min-width:0">' + Object.keys(AUD).map(function (a) { return '<option value="' + a + '"' + ((r.audience || 'all') === a ? ' selected' : '') + '>' + esc(AUD[a]) + '</option>'; }).join('') + '</select></label>' +
         '<label class="muted" style="display:grid;gap:3px;font-size:11px' + ((r.audience || 'all') === 'one' ? '' : ';display:none') + '" data-rule-one>ONLY THIS PERSON<input class="in" name="email" value="' + esc(r.email || '') + '" placeholder="name@store.com"></label>' +
-        '<label class="muted" style="display:grid;gap:3px;font-size:11px">SENDING<select class="in" name="mode" style="height:32px;width:100%;min-width:0"><option value="auto"' + ((r.mode || 'auto') === 'auto' ? ' selected' : '') + '>Automatic (follows the Approval setting)</option><option value="review"' + (r.mode === 'review' ? ' selected' : '') + '>Always wait in OUTBOX for me</option><option value="off"' + (r.mode === 'off' ? ' selected' : '') + '>Never send this one</option></select></label>' +
+        '<label class="muted" style="display:grid;gap:3px;font-size:11px">SENDING<select class="in" name="mode" style="height:32px;width:100%;min-width:0"><option value="auto"' + ((r.mode || 'auto') === 'auto' ? ' selected' : '') + '>Automatic (follows the Approval setting)</option>' + (r.mode === 'now' || MM.hasNow() ? '<option value="now"' + (r.mode === 'now' ? ' selected' : '') + '>Always send at once</option>' : '') + '<option value="review"' + (r.mode === 'review' ? ' selected' : '') + '>Always wait in OUTBOX for me</option><option value="off"' + (r.mode === 'off' ? ' selected' : '') + '>Never send this one</option></select></label>' +
         '<label class="muted" style="display:grid;gap:3px;font-size:11px">MAX PER PERSON (0 = no limit)<input class="in" name="max" type="number" min="0" max="20" value="' + esc(r.max || 0) + '"></label>' +
         '<label class="muted" style="display:flex;gap:6px;align-items:center;font-size:12px;height:32px"><input type="checkbox" name="pause"' + (r.pause ? ' checked' : '') + '> Paused</label>' +
         '<div class="muted" style="grid-column:1/-1;font-size:11px">Skipped sends are logged under EMAIL HISTORY as “SKIPPED (rule: …)”, so you can see what a rule held back.</div></div>'; })() +
