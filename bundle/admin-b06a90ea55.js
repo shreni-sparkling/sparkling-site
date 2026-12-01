@@ -263,7 +263,7 @@
     if (has('inventory') || has('reports')) { T.push(['_g', 'STOCK']); T.push(['inventory', has('inventory') ? 'INVENTORY & SYNC' : 'INVENTORY STATUS']); if (has('inventory')) T.push(['promos', 'PROMOTIONS & SALE'], ['pricing', 'PRICING · GROUPS · BUNDLES']); } if (S.role === 'owner' || has('inventory') || has('requests')) { if (T.indexOf && !T.some(function (t) { return t[1] === 'STOCK'; })) T.push(['_g', 'STOCK']); T.push(['vmatch', 'VIDEO MATCHES', vmCount()]); }
     if (has('reports')) { T.push(['_g', 'LEARN']); T.push(['insights', 'INSIGHTS'], ['posthog', 'POSTHOG']); }
     T.push(['_g', 'SETUP']);
-    if (has('requests')) T.push(['emails', 'EMAIL DESIGN'], ['autos', 'EMAIL AUTOMATIONS', AU.list ? AU.list.reduce(function (a, x) { return a + (x.pending || 0); }, 0) : 0], ['settings', 'AUTOMATION & SETTINGS']);
+    if (has('requests')) T.push(['emails', 'EMAIL DESIGN'], ['autos', 'EMAIL AUTOMATIONS', AU.list ? AU.list.reduce(function (a, x) { return a + (x.pending || 0); }, 0) : 0]); if (S.role === 'owner') T.push(['mailmodes', 'EMAIL SENDING']); if (has('requests')) T.push(['settings', 'AUTOMATION & SETTINGS']);
     if (has('inventory')) T.push(['pages', 'PAGE DESIGNS']);
     T.push(['team', S.role === 'owner' ? 'TEAM & SECURITY' : 'MY ACCOUNT']);
     return T;
@@ -272,13 +272,14 @@
   function subBar() { S.sub = S.sub || 'usage'; return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">' + SUBS.map(function (t) { return '<button class="b ' + (S.sub === t[0] ? 'pri' : '') + '" data-sub="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
   function render() {
     if (!root) return;
+    MM.before();
     if (!S.token || S.stage === 'enroll' || S.stage === 'first' || S.stage === 'email') { root.innerHTML = topBar() + (S.stage === 'email' ? emailView() : S.stage === 'first' ? firstView() : S.stage === 'enroll' ? enrollView() : S.stage === 'setup' ? setupView() : S.stage === 'recover' ? recoverView() : S.stage === 'forgot' ? forgotView() : S.stage === 'request' ? requestView() : loginView()); drawQR(); var f = root.querySelector('#sjA form input:not([disabled]):not([readonly])'); if (f) f.focus(); return; }
     var range = '<select data-a="days">' + [7, 30, 90, 365].map(function (d) { return '<option value="' + d + '"' + (S.days === d ? ' selected' : '') + '>Last ' + d + ' days</option>'; }).join('') + '</select>';
     var extra = range + '<button class="b" data-a="tour" title="A 2-minute walk through every section">TAKE THE TOUR</button><button class="b" data-a="ksearch" title="Search everything (⌘K)">⌘K SEARCH</button><button class="b" data-a="rap" title="Rapaport price check">RAPNET</button><button class="b" data-a="refresh">REFRESH</button>' + (S.sheetUrl ? '<a class="b" style="display:flex;align-items:center;text-decoration:none" href="' + esc(S.sheetUrl) + '" target="_blank" rel="noopener">OPEN GOOGLE SHEET</a>' : '') + '<button class="b" data-a="logout">LOG OUT</button>';
     var T = tabsFor().filter(function (t) { return t[0] !== '_g'; }); if (!T.some(function (t) { return t[0] === S.tab; })) S.tab = T[0][0];
     root.innerHTML = topBar(extra) + '<div class="layout"><nav class="tabs">' + tabsFor().map(function (t) { return t[0] === '_g' ? '<div class="grp">' + t[1] + '</div>' : '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + t[1] + (t[2] ? '<span class="cnt">' + t[2] + '</span>' : '') + '</button>' + kView(); if (S.kOpen) renderK(); }).join('') + '</nav><div class="wrap">' + (S.msg ? '<div class="note">' + esc(S.msg) + '</div>' : '') + body() + '</div></div>';
     try { var onTab = root.querySelector('.tabs button.on'); if (onTab && window.innerWidth <= 760) onTab.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
-    tourDraw();
+    tourDraw(); MM.after();
   }
   function loginView() {
     var c = !!API();
@@ -764,6 +765,187 @@
     else if (k === 'refadd') acctDo({ act: 'ref_add', email: em, name: fd.name, company: fd.company, refEmail: fd.refEmail, refPhone: fd.refPhone, kind: fd.kind }, 'Reference added.');
     else if (k === 'settings') { var d = { act: 'settings', refsRequired: fd.refsRequired, remSetup1: fd.remSetup1, remSetup2: fd.remSetup2, remInfo1: fd.remInfo1, remInfo2: fd.remInfo2, remRef1: fd.remRef1, remRef2: fd.remRef2, remMax: fd.remMax, ackAuto: !!fd.ackAuto, refAuto: !!fd.refAuto, kycNudge: !!fd.kycNudge, kycNudgeDays: fd.kycNudgeDays, kycRemindDays: fd.kycRemindDays, refRemindDays: fd.refRemindDays, refGiveUpDays: fd.refGiveUpDays, refQuestions: String(fd.refQuestions || '').split('\n'), jotformId: fd.jotformId, kycUrl: fd.kycUrl, rewardOn: !!fd.rewardOn, rewardWhen: fd.rewardWhen || 'accept', rewardText: fd.rewardText || '' }; if (fd.jotKey) d.jotKey = fd.jotKey; if (fd.turnstileSite != null) d.turnstileSite = fd.turnstileSite; if (fd.turnstileSecret) d.turnstileSecret = fd.turnstileSecret; if (fd.twSid || fd.twTok || fd.twVsid) d.twilio = { sid: fd.twSid || null, token: fd.twTok || null, verifySid: fd.twVsid || null }; acctDo(d, 'Settings saved.'); }
   }, true);
+  /* ===== EMAIL SENDING (owner only) · r87/mailmodes.js · placed inside the admin tool by mail_patch.py =====
+     One screen for: the main Approval setting, and where every email goes right now (send at once / wait in Outbox / off).
+     Reads `admin_email_modes`, writes `admin_email_mode_set` (one email) and the existing `admin_email_settings` (Approval).
+     A backend that does not know these requests gets one calm line and nothing else. */
+  var MM = (function () {
+    var M = { d: null, busy: false, old: false, err: '', q: '', f: '', rows: {}, ap: { busy: false, msg: '', err: false }, bulk: null, go: '', css: false, keep: null };
+    var AUD = { customer: 'customers', reference: 'trade references', staff: 'your team', vendor: 'vendors' };
+    var AUDTAG = { customer: 'CUSTOMER', reference: 'REFERENCE', staff: 'TEAM', vendor: 'VENDOR' };
+    var SEG = { 'default': 'MAIN SETTING', now: 'SEND AT ONCE', outbox: 'WAIT IN OUTBOX', off: 'OFF' };
+    var SEGTIP = { 'default': 'Follow the main setting at the top of this screen', now: 'Send it the moment it is written', outbox: 'Hold it in the Outbox until someone approves it', off: 'Never send this email' };
+    var CHIP = { auto: 'SENDS AT ONCE', outbox: 'WAITS IN OUTBOX', off: 'OFF' };
+    var APS = [['all', 'Everything waits for me', 'Every email to customers and trade references waits in the Outbox until someone approves it.'], ['auto_only', 'Only automatic drafts wait', 'Emails the system writes on its own wait in the Outbox. Emails a person sends go right away.'], ['none', 'Nothing waits', 'Emails go out as soon as they are written, unless an email below is set to wait.']];
+    var GROUPS = ['Orders', 'Accounts & applications', 'References', 'Follow-ups', 'Company teams & RJO', 'Stock alerts', 'Team & vendor alerts', 'Other'];
+    var LOCK = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false"><rect x="3" y="7" width="10" height="7" fill="#8A8299"/><path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="#8A8299" stroke-width="1.6"/></svg>';
+    var STY = [
+      '#sjA .mmAp{border:0;padding:0;margin:14px 0 0;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}',
+      '#sjA .mmAp legend{font-size:10px;letter-spacing:1.6px;font-weight:700;color:#6B6478;padding:0;margin-bottom:2px}',
+      '#sjA .mmAp .opt{margin:0;height:100%}#sjA .mmAp .opt.on{border-color:#261d3d;box-shadow:inset 3px 0 0 #261d3d}#sjA .mmAp .opt:focus-within{outline:2px solid #6d497e;outline-offset:2px}',
+      '#sjA .mmNow{margin-top:12px;padding:10px 12px;background:#F7F5FA;border-left:3px solid #C9CDD2;font-size:13px;line-height:1.5;color:#261d3d}',
+      '#sjA .mmBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#sjA .mmBar .in{flex:1 1 220px;min-width:0}',
+      '#sjA .mmBulk{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #EEE9F3}',
+      '#sjA .mmG{font-size:11px;letter-spacing:2px;font-weight:800;color:#261d3d;margin:22px 0 0;padding:0 0 8px;border-bottom:2px solid #261d3d;display:flex;gap:8px;align-items:baseline}#sjA .mmG span{font-weight:600;color:#6B6478;letter-spacing:1px}',
+      '#sjA .mmRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:start;padding:14px 0;border-bottom:1px solid #EEE9F3;scroll-margin-top:130px}',
+      '#sjA .mmRow.mmUnused .mmInfo,#sjA .mmRow.mmUnused .mmWhy{opacity:.6}',
+      '#sjA .mmRow.mmHit{box-shadow:0 0 0 3px #6d497e,0 0 0 8px rgba(109,73,126,.2);background:#FAF8FC;padding-left:10px;padding-right:10px}',
+      '#sjA .mmInfo b{font-size:14px}#sjA .mmInfo .pill{margin-left:6px;vertical-align:1px;letter-spacing:1px}#sjA .mmInfo a.pill{color:#6d497e;border-color:#6d497e;text-decoration:none}',
+      '#sjA .mmCtl{display:flex;flex-wrap:wrap;justify-content:flex-end}',
+      '#sjA .mmSeg{height:36px;min-width:44px;padding:0 12px;margin-left:-1px;border:1px solid #BAAEC6;background:#fff;color:#5B5470;font-size:10px;font-weight:700;letter-spacing:1.2px;cursor:pointer;white-space:nowrap;position:relative}',
+      '#sjA .mmSeg:first-child{margin-left:0}#sjA .mmSeg:hover{background:#F3EEF7;color:#261d3d}#sjA .mmSeg[aria-pressed=true]{background:#261d3d;border-color:#261d3d;color:#fff;z-index:1}',
+      '#sjA .mmSeg[disabled]{opacity:.4;cursor:default;background:#fff;color:#5B5470}#sjA .mmSeg[aria-pressed=true][disabled]{opacity:.75;background:#261d3d;color:#fff}',
+      '#sjA .mmSeg:focus-visible,#sjA .mmBar .b:focus-visible,#sjA .mmBulk .b:focus-visible,#sjA .mmLink:focus-visible{outline:2px solid #6d497e;outline-offset:2px;z-index:2}',
+      '#sjA .mmLock{justify-self:start;display:inline-flex;gap:6px;align-items:center;height:36px;padding:0 12px;border:1px dashed #BAAEC6;font-size:10px;font-weight:700;letter-spacing:1.2px;color:#6B6478;background:#FAF8FC}',
+      '#sjA .mmWhy{grid-column:1/-1;font-size:12.5px;line-height:1.5;color:#3f2a57}',
+      '#sjA .mmChip{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.2px;padding:2px 7px;margin-right:8px;border:1px solid #8A8299;color:#5B5470;background:#fff;white-space:nowrap}#sjA .mmChip.auto{border-color:#2E8B57;color:#226B43}#sjA .mmChip.outbox{border-color:#6d497e;color:#6d497e}',
+      '#sjA .mmWhy details{margin-top:6px}#sjA .mmWhy summary{cursor:pointer;color:#6d497e;font-size:12px}#sjA .mmWhy ul{margin:6px 0 0;padding-left:18px;color:#5B5470}#sjA .mmWhy li{margin:3px 0}',
+      '#sjA .mmMsg{grid-column:1/-1;margin:2px 0 0;padding:8px 12px;font-size:12.5px}',
+      '#sjA .mmLink{background:none;border:0;padding:0;color:#6d497e;text-decoration:underline;cursor:pointer;font-size:12px;font-family:inherit}',
+      '#sjA .mmObWhy{display:block;margin-top:4px;font-size:11px;line-height:1.4;color:#6B6478;white-space:normal;min-width:150px}',
+      '@media(max-width:1100px){#sjA .mmRow{grid-template-columns:minmax(0,1fr)}#sjA .mmCtl{justify-content:flex-start}}','@media(min-width:1101px){#sjA .mmLock{justify-self:end}}',
+      '@media(max-width:760px){#sjA .mmAp{grid-template-columns:minmax(0,1fr)}#sjA .mmCtl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}#sjA .mmCtl.mm3{grid-template-columns:repeat(3,minmax(0,1fr))}#sjA .mmSeg{height:44px;padding:0 6px;margin:0 0 -1px -1px;white-space:normal;line-height:1.2}#sjA .mmBar .b{height:40px}#sjA .mmRow{scroll-margin-top:150px}}'
+    ].join('\n');
+    function css() { if (M.css) return; M.css = true; var st = document.createElement('style'); st.id = 'sjMMcss'; st.textContent = STY; document.head.appendChild(st); }
+    function owner() { return S.role === 'owner'; }
+    function v2() { var d = M.d, c = (d && (d.choices || d.modes)) || []; return !!(d && (c.indexOf('now') >= 0 || c.indexOf('default') >= 0 || (d.emails || []).some(function (r) { return r.choice != null; }))); }
+    /* what is stored for one email, in the screen's words: default | now | outbox | off */
+    function choice(r) { if (r.choice != null) return r.choice === 'auto' ? 'default' : String(r.choice); var u = r.rule; if (!u) return 'default'; if (u.mode === 'off' || u.pause) return 'off'; if (u.mode === 'review') return 'outbox'; return 'default'; }
+    function wire(c) { return v2() ? c : (c === 'default' ? 'auto' : c); }
+    function segs() { return v2() ? ['default', 'now', 'outbox', 'off'] : ['default', 'outbox', 'off']; }
+    function can(r, c) { if (r.locked || r.canChange === false) return false; var a = r.allowed || []; return a.indexOf(wire(c)) >= 0 || (c === 'default' && (a.indexOf('auto') >= 0 || a.indexOf('default') >= 0)); }
+    function groupOf(r, always) {
+      if (always && r.audience !== 'customer') return 'Stock alerts';
+      if (r.audience === 'staff' || r.audience === 'vendor') return 'Team & vendor alerts';
+      if (r.audience === 'reference') return 'References';
+      var g = String(r.group || 'Other');
+      if (g === 'Orders' || g === 'Follow-ups') return g;
+      if (g === 'Accounts' || g === 'KYC') return 'Accounts & applications';
+      if (g === 'Team' || g === 'RJO') return 'Company teams & RJO';
+      return g === 'Internal' ? 'Team & vendor alerts' : g;
+    }
+    function all() { var d = M.d || {}; return (d.emails || []).map(function (r) { r._g = groupOf(r, false); return r; }).concat((d.always || []).map(function (r) { r._g = groupOf(r, true); r._always = true; return r; })); }
+    function shown() { var q = M.q.trim().toLowerCase(); return all().filter(function (r) { if (M.f && (r.delivery !== M.f || r.unused)) return false; if (!q) return true; return (r.label + ' ' + (r.purpose || '') + ' ' + r.key + ' ' + r._g + ' ' + (AUD[r.audience] || r.audience || '')).toLowerCase().indexOf(q) >= 0; }); }
+    function custRows() { return ((M.d && M.d.emails) || []).filter(function (r) { return r.audience === 'customer' && !r.locked && r.canChange !== false && !r.unused && !/^received/.test(r.key); }); }
+    function bulkTodo(t) { return custRows().filter(function (r) { if (!can(r, t)) return false; if (t === 'default') return choice(r) !== 'default'; return r.delivery !== (t === 'now' ? 'auto' : t) && choice(r) !== t; }); }
+
+    function rowHtml(r) {
+      var st = M.rows[r.key] || {}, c = choice(r), locked = r.locked || r.canChange === false, noDef = !can(r, 'default'), sg = segs().filter(function (m) { return m !== 'default' || !noDef; });
+      var ctl = locked ? '<div class="mmLock" title="' + esc(r.lockedWhy || 'This email cannot be changed here.') + '">' + LOCK + 'LOCKED</div>' :
+        '<div class="mmCtl' + (sg.length === 3 ? ' mm3' : '') + (sg.length === 2 ? ' mm2' : '') + '" role="group" aria-label="How “' + esc(r.label) + '” is sent">' + sg.map(function (m) { var ok = can(r, m), on = c === m || (noDef && c === 'default' && (r.delivery === 'auto' ? 'now' : r.delivery) === m); return '<button type="button" class="mmSeg" data-mmset="' + m + '" data-k="' + esc(r.key) + '" aria-pressed="' + on + '"' + (st.busy || M.bulk && M.bulk.run || !ok ? ' disabled' : '') + ' title="' + esc(!ok ? 'Not available for this email' : m === 'default' && r.ifDefault ? SEGTIP[m] + ' (right now that means: ' + (CHIP[r.ifDefault] || r.ifDefault).toLowerCase() + ')' : SEGTIP[m]) + '">' + (st.busy === m ? 'SAVING…' : SEG[m]) + '</button>'; }).join('') + '</div>';
+      var extra = '';
+      if (r.depends && r.paths && r.paths.length) extra += '<li><b>It depends on how it is sent:</b></li>' + r.paths.map(function (p) { return '<li>' + esc(p.when) + ' → <b>' + esc((CHIP[p.delivery] || p.delivery || '').toLowerCase()) + '</b></li>'; }).join('');
+      (r.conditions || []).forEach(function (x) { extra += '<li>' + esc(x) + '</li>'; });
+      var why = locked ? String(r.lockedWhy || r.why || '').replace(/^Locked:\s*/, '').replace(/^./, function (c) { return c.toUpperCase(); }) : (r.why || '');
+      return '<div class="mmRow' + (r.unused ? ' mmUnused' : '') + (M.go === r.key ? ' mmHit' : '') + '" id="sjMMr-' + esc(r.key) + '" data-mmrow="' + esc(r.key) + '">' +
+        '<div class="mmInfo"><b>' + esc(r.label) + '</b><span class="pill">' + esc(AUDTAG[r.audience] || String(r.audience || '').toUpperCase()) + '</span>' + (r.unused ? '<span class="pill">NOT IN USE</span>' : '') + (r.waiting ? '<a href="#" class="pill" data-tab="outbox" title="Open the Outbox">' + r.waiting + ' IN OUTBOX</a>' : '') +
+        '<div class="muted">' + esc(r.purpose || '') + ' Goes to ' + esc(AUD[r.audience] || r.audience || 'the recipient') + '.</div></div>' + ctl +
+        '<div class="mmWhy"><span class="mmChip ' + esc(r.delivery) + '">' + (CHIP[r.delivery] || esc(r.delivery)) + '</span>' + esc(why) + (extra ? '<details><summary>More about this email</summary><ul>' + extra + '</ul></details>' : '') + '</div>' +
+        (st.msg ? '<div class="note mmMsg ' + (st.err ? 'err' : st.held ? '' : 'ok') + '" role="' + (st.err ? 'alert' : 'status') + '">' + esc(st.msg) + '</div>' : '') + '</div>';
+    }
+    function listHtml() {
+      var L = shown(); if (!L.length) return '<div class="muted" style="margin-top:14px">No email matches. <button type="button" class="mmLink" data-mm="clear">Show all emails</button></div>';
+      var by = {}; L.forEach(function (r) { (by[r._g] = by[r._g] || []).push(r); });
+      var names = GROUPS.filter(function (g) { return by[g]; }).concat(Object.keys(by).filter(function (g) { return GROUPS.indexOf(g) < 0; }));
+      return names.map(function (g) { return '<h3 class="mmG">' + esc(g.toUpperCase()) + '<span>' + by[g].length + '</span></h3>' + by[g].map(rowHtml).join(''); }).join('');
+    }
+    function nowHtml() {
+      var d = M.d, n = { auto: 0, outbox: 0, off: 0 }; all().forEach(function (r) { if (!r.unused && n[r.delivery] != null) n[r.delivery]++; });
+      return '<b>Right now:</b> ' + esc(d.approvalText || (APS.filter(function (a) { return a[0] === d.approval; })[0] || APS[0])[2]) + ' <span style="white-space:nowrap">' + n.outbox + ' wait in the Outbox</span> · <span style="white-space:nowrap">' + n.auto + ' send at once</span> · <span style="white-space:nowrap">' + n.off + ' off</span>.';
+    }
+    function barHtml() {
+      var n = { auto: 0, outbox: 0 }; all().forEach(function (r) { if (!r.unused && n[r.delivery] != null) n[r.delivery]++; });
+      return [['', 'ALL'], ['outbox', 'WAITING IN OUTBOX · ' + n.outbox], ['auto', 'SENT AT ONCE · ' + n.auto]].map(function (t) { return '<button type="button" class="b' + (M.f === t[0] ? ' pri' : '') + '" data-mmf="' + t[0] + '" aria-pressed="' + (M.f === t[0]) + '">' + t[1] + '</button>'; }).join('');
+    }
+    function bulkHtml() {
+      var B = M.bulk, T = { outbox: 'Wait in Outbox', now: 'Send at once', 'default': 'Follow the main setting' };
+      if (B && B.run) return '<span class="muted" role="status">Saving ' + Math.min(B.i + 1, B.n) + ' of ' + B.n + '…</span><button type="button" class="b" data-mm="bulkstop">STOP</button>';
+      if (B && B.ask) { var n = bulkTodo(B.ask).length; return n ? '<span style="font-size:13px"><b>Set ' + n + ' customer email' + (n === 1 ? '' : 's') + ' to “' + T[B.ask] + '”?</b> Order-received emails and locked emails stay as they are.</span><button type="button" class="b pri" data-mm="bulkyes">YES, CHANGE ' + n + '</button><button type="button" class="b" data-mm="bulkno">CANCEL</button>' : '<span style="font-size:13px">Every customer email is already set to “' + T[B.ask] + '”.</span><button type="button" class="b" data-mm="bulkno">OK</button>'; }
+      var opts = (v2() ? ['outbox', 'now', 'default'] : ['outbox', 'default']).map(function (k) { return '<option value="' + k + '">' + T[k] + '</option>'; }).join('');
+      return '<label class="muted" for="sjMMBulk">Set all customer emails to</label><select id="sjMMBulk">' + opts + '</select><button type="button" class="b" data-mm="bulkask">SET ALL…</button>' + (B && B.msg ? '<span class="muted" role="status" style="color:' + (B.err ? '#C8554F' : '#226B43') + '">' + esc(B.msg) + '</span>' : '');
+    }
+    function view() {
+      css();
+      var head = '<h2>EMAIL SENDING · WHAT GOES OUT ON ITS OWN AND WHAT WAITS FOR YOU</h2>';
+      if (!owner()) return '<div class="card">' + head + '<div class="muted">Only an owner can open this screen.</div></div>';
+      if (M.old) return '<div class="card" id="sjMM">' + head + '<div class="muted" id="sjMMOld">Update the backend script to use this screen.</div></div>';
+      if (M.err && !M.d) return '<div class="card" id="sjMM">' + head + '<div class="muted" role="alert">' + esc(M.err) + '</div><button type="button" class="b" data-mm="reload" style="margin-top:10px">TRY AGAIN</button></div>';
+      if (!M.d) { if (!M.busy) setTimeout(load, 0); return '<div class="card" id="sjMM">' + head + '<div class="muted">Loading your emails…</div></div>'; }
+      var d = M.d, A = M.ap;
+      return '<div id="sjMM"><div class="card">' + head + '<div class="muted">Pick the main setting first. Then, for any single email, choose to follow it, send it at once, hold it in the Outbox, or switch it off. The line under each email says where it goes right now, and why.</div>' +
+        '<fieldset class="mmAp"' + (A.busy ? ' disabled' : '') + '><legend>MAIN SETTING · APPROVAL</legend>' + APS.map(function (a) { var on = d.approval === a[0]; return '<label class="opt' + (on ? ' on' : '') + '"><input type="radio" name="mmApproval" value="' + a[0] + '"' + (on ? ' checked' : '') + '><span><b>' + a[1] + '</b><span>' + a[2] + '</span></span></label>'; }).join('') + '</fieldset>' +
+        '<div class="mmNow" id="sjMMNow" aria-live="polite">' + nowHtml() + '</div>' + (A.msg ? '<div class="note ' + (A.err ? 'err' : 'ok') + '" id="sjMMApMsg" role="' + (A.err ? 'alert' : 'status') + '" style="margin-bottom:0">' + esc(A.msg) + '</div>' : '') + '</div>' +
+        '<div class="card" style="margin-top:16px"><h2>EVERY EMAIL · ' + all().length + '</h2><div class="mmBar"><input class="in" id="sjMMQ" type="search" aria-label="Search emails" placeholder="Search emails" value="' + esc(M.q) + '" autocomplete="off"><span id="sjMMBar" style="display:contents">' + barHtml() + '</span></div>' +
+        '<div class="mmBulk" id="sjMMBulkBox">' + bulkHtml() + '</div><div id="sjMMList">' + listHtml() + '</div></div></div>';
+    }
+    /* redraw only the parts that changed; the search box keeps its focus and the panel keeps its place */
+    function part(id, html) { var el = root && root.querySelector('#' + id); if (el) el.innerHTML = html; return el; }
+    function draw(focus) {
+      if (S.tab !== 'mailmodes' || !root) return; if (!root.querySelector('#sjMMList')) { render(); return; }
+      part('sjMMList', listHtml()); part('sjMMBar', barHtml()); part('sjMMBulkBox', bulkHtml()); part('sjMMNow', nowHtml());
+      if (focus) { var b = root.querySelector(focus); if (b && !b.disabled) { try { b.focus({ preventScroll: true }); } catch (e) {} } else if (b && b.parentNode) { var p = b.parentNode.querySelector('[aria-pressed=true]:not([disabled])') || b.parentNode.querySelector('.mmSeg:not([disabled])'); if (p) { try { p.focus({ preventScroll: true }); } catch (e) {} } } }
+    }
+    function take(j) { ['approval', 'approvalText', 'modes', 'choices', 'settings', 'counts', 'emails', 'always'].forEach(function (k) { if (j[k] != null) M.d[k] = j[k]; }); }
+    function load(then) {
+      if (!owner() || M.busy) return; M.busy = true; M.err = '';
+      post('admin_email_modes').then(function (j) {
+        M.busy = false;
+        if (j && j.ok && Array.isArray(j.emails)) { M.old = false; M.d = M.d || {}; take(j); if (!j.always) M.d.always = []; }
+        else if (j && /only an owner/i.test(String(j.error || ''))) { M.err = 'Only an owner can open this screen.'; }
+        else { M.old = true; M.d = null; }
+        if (S.tab === 'mailmodes') { render(); if (then) then(); }
+      }).catch(function (e) { M.busy = false; if (e && e.message === 'auth') return; M.err = 'Could not reach the server just now. Nothing was changed.'; if (S.tab === 'mailmodes') render(); });
+    }
+    function setRow(key, c, done) {
+      var st = M.rows[key] = { busy: c, msg: '' }; var sel = '[data-mmset="' + c + '"][data-k="' + key + '"]'; draw();
+      post('admin_email_mode_set', { kind: key, mode: wire(c) }).then(function (j) {
+        if (j && j.ok) { take(j); st = M.rows[key] = { msg: j.msg || 'Saved.', held: j.reached === false }; (j.sideEffects || []).forEach(function (s) { M.rows[s.key] = { msg: 'Moved with “' + ((M.d.emails.filter(function (r) { return r.key === key; })[0] || {}).label || key) + '”: now ' + (CHIP[s.after] || s.after).toLowerCase() + '.', held: true }; }); S.opsAt = 0; }
+        else st = M.rows[key] = { msg: (j && j.error) || 'Could not save. Nothing was changed.', err: true };
+        if (done) done(!st.err, st.msg); else draw(sel);
+      }).catch(function (e) { if (e && e.message === 'auth') return; M.rows[key] = { msg: 'Could not reach the server. Nothing was changed.', err: true }; if (done) done(false, M.rows[key].msg); else draw(sel); });
+    }
+    function setApproval(v) {
+      var A = M.ap; if (A.busy || !M.d || M.d.approval === v) return; A.busy = true; A.msg = ''; var was = M.d.approval; M.d.approval = v; M.d.approvalText = ''; render(); refocus('input[name=mmApproval][value="' + v + '"]');
+      post('admin_email_settings', { approval: v }).then(function (j) {
+        A.busy = false;
+        if (j && j.ok) { if (S.ops && j.settings) S.ops.settings = j.settings; try { AU.approval = v; } catch (e) {} S.opsAt = 0; A.err = false; A.msg = 'Saved. Main setting: ' + (APS.filter(function (a) { return a[0] === v; })[0] || ['', v])[1] + '.'; render(); refocus('input[name=mmApproval][value="' + v + '"]'); load(function () { refocus('input[name=mmApproval][value="' + v + '"]'); }); }
+        else { M.d.approval = was; A.err = true; A.msg = (j && j.error) || 'Could not save. The main setting was not changed.'; render(); refocus('input[name=mmApproval][value="' + was + '"]'); }
+      }).catch(function (e) { A.busy = false; if (e && e.message === 'auth') return; M.d.approval = was; A.err = true; A.msg = 'Could not reach the server. The main setting was not changed.'; render(); refocus('input[name=mmApproval][value="' + was + '"]'); });
+    }
+    function refocus(sel) { var el = root && root.querySelector(sel); if (el) { try { el.focus({ preventScroll: true }); } catch (e) {} } }
+    function bulkRun() {
+      var B = M.bulk; var t = B.ask, L = bulkTodo(t).map(function (r) { return r.key; }); B.run = true; B.ask = ''; B.i = 0; B.n = L.length; B.bad = 0; B.stop = false;
+      var next = function () {
+        if (B.stop || B.i >= L.length) { var done = B.i - B.bad; M.bulk = { msg: (B.stop ? 'Stopped. ' : '') + done + ' changed' + (B.bad ? ', ' + B.bad + ' could not be changed (see the notes on those emails)' : '') + '.', err: !!B.bad }; draw('#sjMMBulk'); return; }
+        setRow(L[B.i], t, function (ok) { if (!ok) B.bad++; B.i++; draw(); next(); });
+      }; draw(); next();
+    }
+    /* from the Outbox: open this screen at one email */
+    function goTo(kind) { M.go = kind || ''; M.q = ''; M.f = ''; S.tab = 'mailmodes'; S.msg = ''; S.opsMsg = ''; render(); if (M.d) { reveal(); load(reveal); } else load(reveal); }
+    function reveal() { if (!M.go || !root) return; var el = root.querySelector('#sjMMr-' + M.go); if (!el) return; try { el.scrollIntoView({ block: 'center' }); } catch (e) {} var b = el.querySelector('.mmSeg:not([disabled])'); if (b) { try { b.focus({ preventScroll: true }); } catch (e) {} } }
+    function click(e, t) {
+      var g = t.closest('[data-mmgo]'); if (g) { e.preventDefault(); e.stopPropagation(); goTo(g.getAttribute('data-mmgo')); return true; }
+      if (S.tab !== 'mailmodes') return false;
+      var s = t.closest('[data-mmset]'); if (s) { if (!s.disabled && s.getAttribute('aria-pressed') !== 'true') { M.go = ''; setRow(s.getAttribute('data-k'), s.getAttribute('data-mmset')); } return true; }
+      var f = t.closest('[data-mmf]'); if (f) { M.f = f.getAttribute('data-mmf'); draw('[data-mmf="' + M.f + '"]'); return true; }
+      var a = t.closest('[data-mm]'); if (!a) return false; var k = a.getAttribute('data-mm');
+      if (k === 'reload') { M.err = ''; load(); render(); }
+      else if (k === 'clear') { M.q = ''; M.f = ''; var q = root.querySelector('#sjMMQ'); if (q) q.value = ''; draw('#sjMMQ'); }
+      else if (k === 'bulkask') { var sel = root.querySelector('#sjMMBulk'); M.bulk = { ask: (sel && sel.value) || 'outbox' }; draw('[data-mm=bulkyes],[data-mm=bulkno]'); }
+      else if (k === 'bulkno') { M.bulk = null; draw('#sjMMBulk'); }
+      else if (k === 'bulkyes') { if (M.bulk && M.bulk.ask) bulkRun(); }
+      else if (k === 'bulkstop') { if (M.bulk) M.bulk.stop = true; }
+      return true;
+    }
+    document.addEventListener('input', function (e) { var t = e.target; if (!root || !t || t.id !== 'sjMMQ' || !root.contains(t)) return; M.q = t.value; M.go = ''; draw(); });
+    document.addEventListener('change', function (e) { var t = e.target; if (!root || !t || t.name !== 'mmApproval' || !root.contains(t)) return; if (t.checked) setApproval(t.value); });
+    /* the admin redraws the whole panel when other data arrives: keep the typing place and the scroll position */
+    function before() { M.keep = null; if (!root || S.tab !== 'mailmodes') return; var a = document.activeElement; if (!a || !root.contains(a) || !root.querySelector('#sjMM')) return; M.keep = { top: root.scrollTop, id: a.id, set: a.getAttribute('data-mmset'), k: a.getAttribute('data-k'), s: a.id === 'sjMMQ' ? a.selectionStart : null }; }
+    function after() { var K = M.keep; M.keep = null; if (!K || !root || S.tab !== 'mailmodes') return; var el = K.id ? root.querySelector('#' + K.id) : K.set ? root.querySelector('[data-mmset="' + K.set + '"][data-k="' + K.k + '"]') : null; if (el && !el.disabled) { try { el.focus({ preventScroll: true }); if (K.s != null) el.setSelectionRange(K.s, K.s); } catch (e) {} } if (root.scrollTop !== K.top) root.scrollTop = K.top; }
+    /* the small reason line on a waiting Outbox item (nothing when the backend does not send one) */
+    function obWhy(x) { if (!x || !x.whyWaiting || x.status !== 'Pending') return ''; return '<span class="mmObWhy" data-mmwhy="1">' + esc(x.whyWaiting) + (owner() ? ' · <a href="#" class="mmLink" data-mmgo="' + esc(x.kind) + '" style="font-size:11px">change this</a>' : '') + '</span>'; }
+    return { view: view, load: load, click: click, before: before, after: after, obWhy: function (x) { css(); return obWhy(x); }, state: M };
+  })();
   function body() {
     if (S.tab === 'today') return todayView();
     if (S.tab === 'vendors') return vendorsView();
@@ -780,6 +962,7 @@
     if (S.tab === 'posthog') return posthogView();
     if (S.tab === 'outbox') return outboxView();
     if (S.tab === 'emails') return emailsView();
+    if (S.tab === 'mailmodes') return MM.view();
     if (S.tab === 'promos') return promosView();
     if (S.tab === 'pricing') return pricingView();
     if (S.tab === 'pages') return pagesView();
@@ -1230,7 +1413,7 @@
     if (!list.length) h += '<div class="muted" style="margin-top:12px">Nothing here.</div>';
     else h += '<div class="tw" style="margin-top:12px"><table><tr><th>WHEN</th><th>EMAIL</th><th>TO</th><th>SUBJECT</th><th>ORDER</th><th>OWNER</th><th>STATUS</th><th></th></tr>' + list.map(function (x) {
       var open = S.obOpen === x.id;
-      var row = '<tr style="cursor:pointer" data-ob="' + esc(x.id) + '"><td style="white-space:nowrap">' + esc(x.created) + '</td><td>' + esc(KINDN[x.kind] || x.kind) + '<br><span class="muted">' + esc(x.by) + '</span></td><td>' + esc(x.to) + '</td><td>' + esc(x.subject) + '</td><td>' + (x.ref ? '#' + esc(x.ref) : '') + (x.stock ? '<br><span class="muted">' + esc(x.stock) + '</span>' : '') + '</td><td>' + (x.owner ? esc(x.owner) : '<span class="muted">—</span>') + '</td><td>' + pill(x.status) + (x.result && x.status !== 'Sent' ? '<br><span class="muted">' + esc(x.result) + '</span>' : '') + '</td><td>' + (open ? '▴' : '▾') + '</td></tr>';
+      var row = '<tr style="cursor:pointer" data-ob="' + esc(x.id) + '"><td style="white-space:nowrap">' + esc(x.created) + '</td><td>' + esc(KINDN[x.kind] || x.kind) + '<br><span class="muted">' + esc(x.by) + '</span></td><td>' + esc(x.to) + '</td><td>' + esc(x.subject) + '</td><td>' + (x.ref ? '#' + esc(x.ref) : '') + (x.stock ? '<br><span class="muted">' + esc(x.stock) + '</span>' : '') + '</td><td>' + (x.owner ? esc(x.owner) : '<span class="muted">—</span>') + '</td><td>' + pill(x.status) + (x.result && x.status !== 'Sent' ? '<br><span class="muted">' + esc(x.result) + '</span>' : '') + MM.obWhy(x) + '</td><td>' + (open ? '▴' : '▾') + '</td></tr>';
       if (open) row += '<tr><td colspan="8" style="background:#F7F5FA;padding:16px">' + outboxDetail(x, o) + '</td></tr>';
       return row;
     }).join('') + '</table></div>';
@@ -1302,7 +1485,7 @@
       '<label class="muted">Logo image URL (https)<input class="in" id="sjLogo" value="' + esc(s.logoUrl) + '" style="width:100%" placeholder="' + esc((s.pageUrl || 'https://sparklingdiamond.netlify.app').replace(/\/[^/]*$/, '')) + '/logo.png"></label>' +
       '<label class="muted">Footer line<input class="in" id="sjFooter" value="' + esc(s.emailFooter) + '" style="width:100%" placeholder="Sparkling Jewelry Inc. · 550 S. Hill St., Suite 1141, Los Angeles, CA 90013"></label>' +
       '<div style="padding:10px;border:1px solid #E3DDEA;background:#FAF8FC;display:grid;gap:8px"><b style="font-size:12px;letter-spacing:1px;color:#261d3d">LINK AT THE END OF EVERY EMAIL</b><label style="font-size:13px"><input type="checkbox" id="sjCtaOn" ' + (info && info.ctaOn === false ? '' : 'checked') + '> Show it</label><label class="muted">Text people click<input class="in" id="sjCtaText" value="' + esc(info ? info.ctaText : '') + '" style="width:100%" placeholder="Meet us at JIS Booth #1059"></label><label class="muted">Link (https://)<input class="in" id="sjCtaUrl" value="' + esc(info ? info.ctaUrl : '') + '" style="width:100%" placeholder="https://calendly.com/sparklingjewelry/jis2026"></label></div>' +
-      '<label style="font-size:13px"><input type="checkbox" id="sjAutoRcv" ' + (info && info.autoReceived === false ? '' : 'checked') + '> Draft a “we received your request” email the moment someone submits (goes to Outbox if approval is on)</label>' +
+      '<label style="font-size:13px"><input type="checkbox" id="sjAutoRcv" ' + (info && info.autoReceived === false ? '' : 'checked') + '> Send a “we received your request” email the moment someone submits (it goes out at once; order-received emails never wait in the Outbox)</label>' +
       '<label class="muted">Company default signature (HTML, used when a person has none)<textarea class="in" id="sjSigCo" rows="5" style="width:100%;height:auto;padding:8px;font-family:ui-monospace,monospace;font-size:11px">' + esc(info ? info.company : '') + '</textarea></label>' +
       '<button class="b pri" type="submit">SAVE SENDING SETTINGS</button><div class="muted">To send as sales@thesparklingjewelry.com: in the Gmail of <b>' + esc(info ? info.account : 'the script owner') + '</b> → Settings → Accounts and Import → “Send mail as” → Add → sales@thesparklingjewelry.com → verify with the code Google emails to that inbox. Then come back and save.</div></form></div>';
     return h + '</div>';
@@ -1491,6 +1674,7 @@
     if (t.closest && t.closest('#sj-admin-btn')) { e.preventDefault(); open(); return; }
     if (root && root.contains(t) && t.getAttribute && t.getAttribute('data-a') === 'force2fa') return;
     if (!root || !root.contains(t)) return;
+    if (t.closest && MM.click(e, t)) return;
     if (t.closest('[data-a="tour"]')) { tourStart(); return; }
     if (t.closest('[data-a="tourskip"]')) { tourStop(true); return; }
     if (t.closest('[data-a="tourback"]')) { tourGo(-1); return; }
@@ -1511,7 +1695,7 @@
     var rlg = t.closest('[data-rjolinkgo]'); if (rlg) { var no0 = rlg.getAttribute('data-rjolinkgo'); var sel = document.querySelector('[data-rjolink="' + no0 + '"]'); if (!sel || !sel.value) { CO.msg = 'Pick a company first.'; CO.err = true; render(); return; } coDo({ act: 'rjo_link', no: no0, id: sel.value }).then(function () { post('admin_companies', { act: 'rjo_unmatched' }).then(function (j) { CO.unm = j.members || []; render(); }); }); return; }
     var exb = t.closest('[data-export]'); if (exb) { exb.disabled = true; post('admin_export', { tab: exb.getAttribute('data-export') }).then(function (j) { exb.disabled = false; if (!j.ok) { S.opsMsg = j.error; S.opsErr = true; render(); return; } var blob = new Blob([j.csv], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = j.name + '.csv'; document.body.appendChild(a); a.click(); a.remove(); }).catch(function () { exb.disabled = false; }); return; }
     var aub = t.closest('[data-au]'); if (aub) { var aa = aub.getAttribute('data-au'); if (aa === 'refresh') loadAutos(); else autoDo({ act: aa, id: aub.getAttribute('data-id'), to: (document.getElementById('sjAuTo') || {}).value || '' }); return; }
-    var tb = t.closest('[data-tab]'); if (tb) { if (tb.hasAttribute('data-tpl')) S.tplK = tb.getAttribute('data-tpl'); S.tab = tb.getAttribute('data-tab'); S.msg = ''; S.acctMsg = ''; S.opsMsg = ''; render(); if (S.tab === 'inventory') { loadStatus(); loadSync(); loadMaps(); } if (S.tab === 'insights') { if (S.sub === 'ux') loadUx(); if (S.sub === 'pop') loadPop(); } if (S.tab === 'posthog') loadPH(); if (S.tab === 'emails') loadEmailInfo(); if (S.tab === 'promos') { loadPromos(); loadPcat(); } if (S.tab === 'pricing') { loadOrdersIfStale(); loadPricing(); } if (S.tab === 'team') loadTeam(); if (S.tab === 'pages') loadPages(); if (S.tab === 'settings' && !S.status) loadStatus(); if (S.tab === 'settings') post('admin_import', { act: 'status' }).then(function (j) { if (j.ok) { S.imp = j; if (S.tab === 'settings') render(); } }).catch(function () {}); if (S.tab === 'customers') loadCarts(); if (S.tab === 'accounts') loadAccts(); if (S.tab === 'companies') loadCos(); if (S.tab === 'autos') loadAutos(); if (['orders', 'follow', 'customers', 'settings', 'outbox', 'emails'].indexOf(S.tab) >= 0) { loadOrdersIfStale(); if (S.tab === 'settings' && S.role === 'owner') post('admin_api_status').then(function (j) { if (j.ok) { S.apiStatus = j; render(); } }).catch(function () {}); } return; }
+    var tb = t.closest('[data-tab]'); if (tb) { if (tb.hasAttribute('data-tpl')) S.tplK = tb.getAttribute('data-tpl'); S.tab = tb.getAttribute('data-tab'); S.msg = ''; S.acctMsg = ''; S.opsMsg = ''; render(); if (S.tab === 'inventory') { loadStatus(); loadSync(); loadMaps(); } if (S.tab === 'insights') { if (S.sub === 'ux') loadUx(); if (S.sub === 'pop') loadPop(); } if (S.tab === 'posthog') loadPH(); if (S.tab === 'emails') loadEmailInfo(); if (S.tab === 'promos') { loadPromos(); loadPcat(); } if (S.tab === 'pricing') { loadOrdersIfStale(); loadPricing(); } if (S.tab === 'team') loadTeam(); if (S.tab === 'pages') loadPages(); if (S.tab === 'settings' && !S.status) loadStatus(); if (S.tab === 'settings') post('admin_import', { act: 'status' }).then(function (j) { if (j.ok) { S.imp = j; if (S.tab === 'settings') render(); } }).catch(function () {}); if (S.tab === 'customers') loadCarts(); if (S.tab === 'accounts') loadAccts(); if (S.tab === 'companies') loadCos(); if (S.tab === 'autos') loadAutos(); if (S.tab === 'mailmodes') MM.load(); if (['orders', 'follow', 'customers', 'settings', 'outbox', 'emails'].indexOf(S.tab) >= 0) { loadOrdersIfStale(); if (S.tab === 'settings' && S.role === 'owner') post('admin_api_status').then(function (j) { if (j.ok) { S.apiStatus = j; render(); } }).catch(function () {}); } return; }
     var vmb = t.closest('[data-vm]'); if (vmb && !vmb.disabled) { var va = vmb.getAttribute('data-vm'), vid = vmb.getAttribute('data-id'), vd = vmb.getAttribute('data-donor') || ''; if (va === 'undo') vmSet(vid, '', 'undo'); else vmSet(vid, vd, 'set', va === 'use' || (va === 'flip' && vmb.getAttribute('data-use') === '1')); return; }
     if (t.closest('[data-a="mbtest"]')) { MB.msg = 'Sending…'; render(); post('admin_mailbox', { act: 'test' }).then(function (j) { MB.msg = j.ok ? 'Test sent — check your inbox (and that a reply comes back to you).' : (j.error || 'Not sent.'); render(); }).catch(function () {}); return; }
     if (t.closest('[data-a="mbclear"]')) { if (!confirm('Unlink your inbox? Emails will go out from the company address only.')) return; post('admin_mailbox', { act: 'set', email: '' }).then(function (j) { if (j.ok) { MB.d = j; MB.msg = 'Inbox unlinked.'; } render(); }).catch(function () {}); return; }
