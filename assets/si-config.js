@@ -16,5 +16,5 @@
  */
 window.SI_CONFIG = {
   SUPABASE_URL: "https://bgpwqlkahkvusfoafxci.supabase.co",
-  SUPABASE_ANON_KEY: "" // <- paste the anon key between these quotes
+  SUPABASE_ANON_KEY: "sb_publishable_6eqewapOfijAoCdi5JK1wg_UrKjmvgn" // <- paste the anon key between these quotes
 };
