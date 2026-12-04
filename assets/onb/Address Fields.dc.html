@@ -8,12 +8,9 @@
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="_ds/sparkling-jewelry-design-system-2-019dfbdc-f410-7b5f-bb4f-4a5c94bc7200/colors_and_type.css">
-<script src="_ds/sparkling-jewelry-design-system-2-019dfbdc-f410-7b5f-bb4f-4a5c94bc7200/_ds_bundle.js"></script>
-<script src="sj-address.js"></script>
 <style>@keyframes sjAfIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion: reduce){[style*="sjAfIn"]{animation:none!important}}</style>
 </helmet>
-<div role="group" aria-label="{{ groupLabel }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px 18px;min-width:0;font-family:'Open Sauce Sans',Arial,sans-serif">
+<div role="group" aria-label="{{ groupLabel }}" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px 18px;min-width:0;font-family:'Open Sauce Sans','Open Sauce',system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif">
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
 <div style="grid-column:{{ r.col }};position:relative;display:flex;flex-direction:column;gap:5px;min-width:0">
 <label for="{{ r.id }}" style="font-size:10px;font-weight:600;letter-spacing:1.6px;color:#3F2A57;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.label }}<span style="font-weight:500;letter-spacing:0.4px;color:#6B6E73">{{ r.opt }}</span><span style="color:#A3354A">{{ r.star }}</span></label>
