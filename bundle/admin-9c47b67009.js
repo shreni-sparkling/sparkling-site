@@ -69,7 +69,7 @@
     '#sjA .qr{background:#fff;padding:10px;display:inline-block;margin:10px 0;border:1px solid #E3DDEA}',
     '#sjA .in{height:38px;background:#fff;border:1px solid #BAAEC6;color:#261d3d;padding:0 10px;font-size:13px}#sjA textarea.in{height:auto}',
     '#sjA .b.danger{border-color:#C8554F;color:#C8554F}#sjA code{background:#F3EEF7;padding:1px 4px;font-size:11px}',
-    '@media(max-width:760px){#sjA .layout{display:block}#sjA .top{position:sticky;top:0;gap:6px;padding:8px 10px;flex-wrap:wrap}#sjA .top .logo img{width:78px}#sjA .top .tag{font-size:9px;padding:4px 7px}#sjA .top>.muted{display:none}#sjA .top .b{font-size:9px;padding:0 8px;height:30px;letter-spacing:1px}#sjA .top select{height:30px;font-size:12px}#sjA .top .sp{display:none}#sjA .top a.b{display:none!important}#sjA .top [data-a=refresh]{display:none}#sjA .tabs{position:sticky;top:52px;z-index:3;max-height:none;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0;padding:0 6px;border-right:0;border-bottom:2px solid #261d3d;background:#fff}#sjA .tabs::-webkit-scrollbar{display:none}#sjA .tabs button{width:auto;flex:0 0 auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:12px 10px;font-size:10px;letter-spacing:1px}#sjA .tabs button.on{border-bottom-color:#261d3d;background:none;color:#261d3d}#sjA .tabs .grp{display:none}#sjA .wrap{padding:12px 12px 90px}#sjA .card{padding:12px;overflow-x:auto}#sjA .card table{min-width:max-content}#sjA .in,#sjA input,#sjA select,#sjA textarea,#sjA label{max-width:100%;box-sizing:border-box}#sjA .wrap h2{font-size:12px}#sjA .tourcard{left:8px;right:8px;width:auto;max-width:none}}@media(max-width:760px){#sjA .wrap>table,#sjA .wrap>div>table{display:block;overflow-x:auto;max-width:100%}}'
+    '@media(max-width:760px){#sjA .layout{display:block}#sjA .top{position:sticky;top:0;gap:6px;padding:8px 10px;flex-wrap:wrap}#sjA .top .logo img{width:78px}#sjA .top .tag{font-size:9px;padding:4px 7px}#sjA .top>.muted{display:none}#sjA .top .b{font-size:9px;padding:0 8px;height:30px;letter-spacing:1px}#sjA .top select{height:30px;font-size:12px}#sjA .top .sp{display:none}#sjA .top a.b{display:none!important}#sjA .tabs{position:sticky;top:52px;z-index:3;max-height:none;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0;padding:0 6px;border-right:0;border-bottom:2px solid #261d3d;background:#fff}#sjA .tabs::-webkit-scrollbar{display:none}#sjA .tabs button{width:auto;flex:0 0 auto;white-space:nowrap;border-left:0;border-bottom:3px solid transparent;padding:12px 10px;font-size:10px;letter-spacing:1px}#sjA .tabs button.on{border-bottom-color:#261d3d;background:none;color:#261d3d}#sjA .tabs .grp{display:none}#sjA .wrap{padding:12px 12px 90px}#sjA .card{padding:12px;overflow-x:auto}#sjA .card table{min-width:max-content}#sjA .in,#sjA input,#sjA select,#sjA textarea,#sjA label{max-width:100%;box-sizing:border-box}#sjA .wrap h2{font-size:12px}#sjA .tourcard{left:8px;right:8px;width:auto;max-width:none}}@media(max-width:760px){#sjA .wrap>table,#sjA .wrap>div>table{display:block;overflow-x:auto;max-width:100%}}'
   ].join('\n');
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -203,7 +203,7 @@
     var d = BD.d; if (!d) { if (!BD.busy) loadBoard(); return '<div class="muted">Loading today…</div>'; }
     var c = d.counts; var tile = function (n, l, f) { return '<button class="kpi" data-ordf2="' + f + '" style="all:unset;cursor:pointer;display:block;background:#fff;border:1px solid #E4DFEC;padding:12px 14px;min-width:120px' + (n ? '' : ';opacity:.55') + '"><div class="v" style="font-size:26px;font-weight:800;color:' + (f === 'overdue' || f === 'late' ? '#C8554F' : '#261d3d') + '">' + n + '</div><div class="l" style="font-size:10px;letter-spacing:1.5px">' + l + '</div></button>'; };
     var h = '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h2>WHAT NEEDS YOU · ' + esc(d.at) + '</h2><span class="muted">Click a number to open that list</span></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' +
-      tile(c.overdue, 'ORDERS PAST DEADLINE', 'overdue') + tile(c.newOrders, 'NEW · CALL THEM', 'New') + tile(c.toSign, 'WAITING FOR SIGNATURE', 'Awaiting signature') + tile(c.payClaimed, 'PAYMENT TO CONFIRM', 'Payment claimed') + tile(c.invoiced, 'INVOICE OUT', 'Invoiced') + tile(c.ready, 'READY TO SHIP', 'Ready to ship') + tile(c.lateJobs, 'LATE JOBS', 'late') + tile(c.unassigned, 'JOBS WITH NOBODY', 'unassigned') + tile(c.myJobs, 'MY JOBS', 'mine') + (c.outbox ? tile(c.outbox, 'EMAILS TO APPROVE', 'outbox') : '') + '</div></div>';
+      tile(c.overdue, 'ORDERS PAST DEADLINE', 'overdue') + tile(c.newOrders, 'NEW · CALL THEM', 'New') + sjxNewCoTile(tile) + tile(c.toSign, 'WAITING FOR SIGNATURE', 'Awaiting signature') + tile(c.payClaimed, 'PAYMENT TO CONFIRM', 'Payment claimed') + tile(c.invoiced, 'INVOICE OUT', 'Invoiced') + tile(c.ready, 'READY TO SHIP', 'Ready to ship') + tile(c.lateJobs, 'LATE JOBS', 'late') + tile(c.unassigned, 'JOBS WITH NOBODY', 'unassigned') + tile(c.myJobs, 'MY JOBS', 'mine') + (c.outbox ? tile(c.outbox, 'EMAILS TO APPROVE', 'outbox') : '') + '</div></div>';
     var orow = function (x) { return '<tr style="cursor:pointer" data-goord="' + esc(x.ref) + '"><td><b>#' + esc(x.ref) + '</b></td><td>' + esc(x.company) + '</td><td>' + pill(x.status) + '</td><td>' + (x.deadline ? esc(x.deadline) : '<span class="muted">—</span>') + (x.overdue ? ' <span class="pill" style="border-color:#C8554F;color:#C8554F">' + x.overdue + 'D OVERDUE</span>' : '') + '</td><td>' + (x.owner ? esc(x.owner) : '<span class="muted">—</span>') + '</td></tr>'; };
     var tbl = function (title, rows, empty) { return '<div class="card"><h2>' + title + (rows.length ? ' · ' + rows.length : '') + '</h2>' + (rows.length ? '<table class="t"><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>STATUS</th><th>DEADLINE</th><th>OWNER</th></tr></thead><tbody>' + rows.map(orow).join('') + '</tbody></table>' : '<div class="muted">' + empty + '</div>') + '</div>'; };
     var f = S.todayF || '';
@@ -258,15 +258,15 @@
   function tabsFor() {
     var T = [];
     if (has('reports')) T.push(['overview', 'HOME']);
-    if (salesOnly()) { T.push(['today', 'TODAY', BD.d ? (BD.d.counts.overdue + BD.d.counts.myJobs) : 0]); T.push(['_g', 'SELL']); T.push(['orders', 'ORDERS', S.ops ? S.ops.orders.filter(function (x) { return x.status === 'New'; }).length : 0], ['outbox', 'OUTBOX · APPROVE EMAILS', S.ops ? S.ops.outbox.filter(function (x) { return x.status === 'Pending'; }).length : 0], ['follow', 'FOLLOW-UPS', S.ops ? S.ops.waitlist.filter(function (w) { return w.status === 'Available'; }).length : 0], ['customers', 'CUSTOMERS'], ['vendors', 'VENDORS · JOBS']); }
-    if (has('requests')) { T.push(['today', 'TODAY', BD.d ? (BD.d.counts.overdue + BD.d.counts.lateJobs) : 0]); T.push(['_g', 'SELL']); T.push(['orders', 'ORDERS', S.ops ? S.ops.orders.filter(function (x) { return x.status === 'New'; }).length : 0], ['outbox', 'OUTBOX · APPROVE EMAILS', S.ops ? S.ops.outbox.filter(function (x) { return x.status === 'Pending'; }).length : 0], ['follow', 'FOLLOW-UPS', S.ops ? S.ops.waitlist.filter(function (w) { return w.status === 'Available'; }).length : 0], ['customers', 'CUSTOMERS'], ['vendors', 'VENDORS · JOBS'], ['accounts', 'ACCOUNTS · KYC', AC.counts ? (AC.counts.review || 0) : 0], ['companies', 'COMPANIES · TEAMS · RJO', CO.list ? CO.list.filter(function (c) { return c.rjo && !c.rjoOk; }).length : 0]); }
+    if (salesOnly()) { T.push(['today', 'TODAY', BD.d ? (BD.d.counts.overdue + BD.d.counts.myJobs) : 0]); T.push(['_g', 'SELL']); T.push(['orders', 'ORDERS', S.ops ? sjxNew() + sjxNewCo() : 0], ['outbox', 'OUTBOX · APPROVE EMAILS', S.ops ? S.ops.outbox.filter(function (x) { return x.status === 'Pending'; }).length : 0], ['follow', 'FOLLOW-UPS', S.ops ? S.ops.waitlist.filter(function (w) { return w.status === 'Available'; }).length : 0], ['customers', 'CUSTOMERS'], ['vendors', 'VENDORS · JOBS']); }
+    if (has('requests')) { T.push(['today', 'TODAY', BD.d ? (BD.d.counts.overdue + BD.d.counts.lateJobs) : 0]); T.push(['_g', 'SELL']); T.push(['orders', 'ORDERS', S.ops ? sjxNew() + sjxNewCo() : 0], ['outbox', 'OUTBOX · APPROVE EMAILS', S.ops ? S.ops.outbox.filter(function (x) { return x.status === 'Pending'; }).length : 0], ['follow', 'FOLLOW-UPS', S.ops ? S.ops.waitlist.filter(function (w) { return w.status === 'Available'; }).length : 0], ['customers', 'CUSTOMERS'], ['vendors', 'VENDORS · JOBS'], ['accounts', 'ACCOUNTS · KYC', AC.counts ? (AC.counts.review || 0) : 0], ['companies', 'COMPANIES · TEAMS · RJO', CO.list ? CO.list.filter(function (c) { return c.rjo && !c.rjoOk; }).length : 0]); }
     if (has('inventory') || has('reports')) { T.push(['_g', 'STOCK']); T.push(['inventory', has('inventory') ? 'INVENTORY & SYNC' : 'INVENTORY STATUS']); if (has('inventory')) T.push(['promos', 'PROMOTIONS & SALE'], ['pricing', 'PRICING · GROUPS · BUNDLES']); } if (S.role === 'owner' || has('inventory') || has('requests')) { if (T.indexOf && !T.some(function (t) { return t[1] === 'STOCK'; })) T.push(['_g', 'STOCK']); T.push(['vmatch', 'VIDEO MATCHES', vmCount()]); }
     if (has('reports')) { T.push(['_g', 'LEARN']); T.push(['insights', 'INSIGHTS'], ['posthog', 'POSTHOG']); }
     T.push(['_g', 'SETUP']);
     if (has('requests')) T.push(['emails', 'EMAIL DESIGN'], ['autos', 'EMAIL AUTOMATIONS', AU.list ? AU.list.reduce(function (a, x) { return a + (x.pending || 0); }, 0) : 0], ['settings', 'AUTOMATION & SETTINGS']);
     if (has('inventory')) T.push(['pages', 'PAGE DESIGNS']);
     T.push(['team', S.role === 'owner' ? 'TEAM & SECURITY' : 'MY ACCOUNT']);
-    return T;
+    return sjbMenu(T);
   }
   var SUBS = [['usage', 'USAGE & DROP-OFF'], ['search', 'SEARCHES & FILTERS'], ['stones', 'STONES'], ['ux', 'PAGE UX'], ['pop', 'SMART SUGGESTIONS']];
   function subBar() { S.sub = S.sub || 'usage'; return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">' + SUBS.map(function (t) { return '<button class="b ' + (S.sub === t[0] ? 'pri' : '') + '" data-sub="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
@@ -274,10 +274,11 @@
     if (!root) return;
     if (!S.token || S.stage === 'enroll' || S.stage === 'first' || S.stage === 'email') { root.innerHTML = topBar() + (S.stage === 'email' ? emailView() : S.stage === 'first' ? firstView() : S.stage === 'enroll' ? enrollView() : S.stage === 'setup' ? setupView() : S.stage === 'recover' ? recoverView() : S.stage === 'forgot' ? forgotView() : S.stage === 'request' ? requestView() : loginView()); drawQR(); var f = root.querySelector('#sjA form input:not([disabled]):not([readonly])'); if (f) f.focus(); return; }
     var range = '<select data-a="days">' + [7, 30, 90, 365].map(function (d) { return '<option value="' + d + '"' + (S.days === d ? ' selected' : '') + '>Last ' + d + ' days</option>'; }).join('') + '</select>';
-    var extra = range + '<button class="b" data-a="tour" title="A 2-minute walk through every section">TAKE THE TOUR</button><button class="b" data-a="ksearch" title="Search everything (⌘K)">⌘K SEARCH</button><button class="b" data-a="rap" title="Rapaport price check">RAPNET</button><button class="b" data-a="refresh">REFRESH</button>' + (S.sheetUrl ? '<a class="b" style="display:flex;align-items:center;text-decoration:none" href="' + esc(S.sheetUrl) + '" target="_blank" rel="noopener">OPEN GOOGLE SHEET</a>' : '') + '<button class="b" data-a="logout">LOG OUT</button>';
+    var extra = range + '<button class="b" data-a="tour" title="A 2-minute walk through every section">TAKE THE TOUR</button><button class="b" data-a="ksearch" title="Search everything (⌘K)">⌘K SEARCH</button><button class="b" data-a="rap" title="Rapaport price check">PRICE CHECK<span class="was">rapnet</span></button><button class="b" data-a="refresh">REFRESH<span class="sjbupd" id="sjbUpd"></span></button>' + (S.sheetUrl ? '<a class="b" style="display:flex;align-items:center;text-decoration:none" href="' + esc(S.sheetUrl) + '" target="_blank" rel="noopener">OPEN GOOGLE SHEET</a>' : '') + '<button class="b" data-a="logout">LOG OUT</button>';
     var T = tabsFor().filter(function (t) { return t[0] !== '_g'; }); if (!T.some(function (t) { return t[0] === S.tab; })) S.tab = T[0][0];
-    root.innerHTML = topBar(extra) + '<div class="layout"><nav class="tabs">' + tabsFor().map(function (t) { return t[0] === '_g' ? '<div class="grp">' + t[1] + '</div>' : '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + t[1] + (t[2] ? '<span class="cnt">' + t[2] + '</span>' : '') + '</button>' + kView(); if (S.kOpen) renderK(); }).join('') + '</nav><div class="wrap">' + (S.msg ? '<div class="note">' + esc(S.msg) + '</div>' : '') + body() + '</div></div>';
+    root.innerHTML = topBar(extra) + '<div class="layout"><nav class="tabs">' + tabsFor().filter(function (t) { return !(t[3] && t[3].hide); }).map(function (t) { return t[0] === '_g' ? '<div class="grp">' + t[1] + '</div>' : '<button data-tab="' + t[0] + '" class="' + (sjbOn(t[0]) ? 'on' : '') + '">' + t[1] + sjxCnt(t) + '</button>' + kView(); if (S.kOpen) renderK(); }).join('') + '</nav><div class="wrap">' + (S.msg ? '<div class="note">' + esc(S.msg) + '</div>' : '') + body() + '</div></div>';
     try { var onTab = root.querySelector('.tabs button.on'); if (onTab && window.innerWidth <= 760) onTab.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
+    try { sjxAfterRender(); } catch (e) {} try { sjbUpd(); } catch (e) {}
     tourDraw();
   }
   function loginView() {
@@ -422,8 +423,8 @@
   var acPill = function (a) { var s = ST_LBL[a] || [String(a || '').toUpperCase(), '#6d497e']; return '<span class="pill" style="border-color:' + s[1] + ';color:' + s[1] + '">' + s[0] + '</span>'; };
   var REF_C = { 'Responded': '#2E8B57', 'Sent': '#6d497e', 'Reminded': '#6d497e', 'Waiting approval': '#B26A00', 'Reminder waiting approval': '#B26A00', 'To send': '#B26A00', 'Call': '#261d3d', 'No response': '#C8554F', 'Bad reference': '#C8554F' };
   var refPill = function (s) { return '<span class="pill" style="border-color:' + (REF_C[s] || '#9A93A8') + ';color:' + (REF_C[s] || '#5B5470') + '">' + esc(String(s || '').toUpperCase()) + '</span>'; };
-  function loadAccts(cb) { AC.busy = true; post('admin_accounts', { act: 'list' }).then(function (j) { AC.busy = false; if (j.ok) { AC.list = j.accounts; AC.counts = j.counts; AC.settings = j.settings; } else { AC.msg = j.error || 'Could not load accounts.'; AC.err = true; } if (S.tab === 'accounts') render(); if (cb) cb(); }).catch(function () { AC.busy = false; }); }
-  function openAcct(email) { AC.cur = { email: email, loading: true }; render(); post('admin_accounts', { act: 'get', email: email }).then(function (j) { if (j.ok) AC.cur = j; else { AC.cur = null; AC.msg = j.error; AC.err = true; } render(); var d = document.getElementById('sjAcD'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }).catch(function () {}); }
+  function loadAccts(cb) { AC.busy = true; post('admin_accounts', { act: 'list' }).then(function (j) { AC.busy = false; if (j.ok) { AC.list = j.accounts; AC.counts = j.counts; AC.settings = j.settings; } else { AC.msg = j.error || 'Could not load accounts.'; AC.err = true; } if (S.tab === 'accounts' || S.tab === 'overview') render(); if (cb) cb(); }).catch(function () { AC.busy = false; }); }
+  function openAcct(email) { AC.cur = { email: email, loading: true }; render(); sjxReveal('sjAcD'); post('admin_accounts', { act: 'get', email: email }).then(function (j) { if (j.ok) AC.cur = j; else { AC.cur = null; AC.msg = j.error; AC.err = true; } render(); sjxReveal('sjAcD'); }).catch(function () {}); }
   function acctDo(data, okMsg) { AC.busy = true; render(); return post('admin_accounts', data).then(function (j) { AC.busy = false; if (j.ok) { if (j.account) AC.cur = j; if (j.settings && !j.account) AC.settings = j.settings; AC.msg = j.msg || okMsg || 'Saved.'; AC.err = false; loadAccts(); } else { AC.msg = j.error || 'Not saved.'; AC.err = true; } render(); return j; }).catch(function () { AC.busy = false; render(); }); }
   var kv = function (o, pre, out) { out = out || []; if (o == null) return out; if (Array.isArray(o)) { if (o.length && typeof o[0] !== 'object') out.push([pre, o.join(', ')]); else o.forEach(function (x, i) { kv(x, pre + ' ' + (i + 1), out); }); return out; } if (typeof o === 'object') { Object.keys(o).forEach(function (k) { kv(o[k], (pre ? pre + ' · ' : '') + k.replace(/([a-z])([A-Z])/g, '$1 $2'), out); }); return out; } if (o !== '' && o !== false) out.push([pre, String(o === true ? 'Yes' : o)]); return out; };
   function acctDetail() {
@@ -435,12 +436,12 @@
       '<label class="muted" style="display:grid;gap:4px">MEMBER #<input class="in" name="groupNo" value="' + esc(a.groupNo || '') + '"></label>' +
       '<label class="muted" style="display:grid;gap:4px">BILL TO<select class="in" name="billTo"><option value=""' + (!a.billTo ? ' selected' : '') + '>' + (hasGrp && String(a.group).toUpperCase() === 'RJO' ? 'RJO (group billing)' : 'Customer') + '</option><option' + (a.billTo === 'Customer' ? ' selected' : '') + '>Customer</option><option' + (a.billTo === 'RJO' ? ' selected' : '') + '>RJO</option></select></label>';
     var appr = '<form data-acf="approve" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-top:14px;padding:12px;background:#F7F5FA;border:1px solid #E3DDEA">' +
-      '<label class="muted" style="display:grid;gap:4px">ACCOUNT # (ERP)<input class="in" name="accountNo" value="' + esc(a.accountNo || '') + '" placeholder="e.g. C-10021"></label>' +
-      '<label class="muted" style="display:grid;gap:4px">ACCOUNT MANAGER<input class="in" name="rep" value="' + esc(a.rep || '') + '"></label>' +
+      '<label class="muted" style="display:grid;gap:4px">CUSTOMER NUMBER (ERP #)<input class="in" name="accountNo" value="' + esc(a.accountNo || '') + '" placeholder="e.g. C-10021"></label>' +
+      '<label class="muted" style="display:grid;gap:4px">ACCOUNT MANAGER<input class="in" name="rep" list="sjxReps" autocomplete="off" placeholder="pick a team login" value="' + esc(a.rep || '') + '">' + sjxRepList() + '</label>' +
       '<label class="muted" style="display:grid;gap:4px">TERMS<select class="in" name="terms">' + ['COD', 'Net 15', 'Net 30', 'Net 60', 'Memo OK'].map(function (t) { return '<option' + (String(a.terms || 'COD').indexOf(t) === 0 ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label>' +
       '<label class="muted" style="display:grid;gap:4px">CREDIT LIMIT $ (blank = none)<input class="in" name="limit" inputmode="numeric" value="' + esc((String(a.terms || '').match(/\$([\d,]+)/) || ['', ''])[1].replace(/,/g, '')) + '" placeholder="e.g. 25000"></label>' +
       (hasGrp || AC.grpOpen ? grpFields : '<input type="hidden" name="group" value=""><input type="hidden" name="groupNo" value=""><input type="hidden" name="billTo" value="">') +
-      '<label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="notify" checked> Send welcome email</label>' +
+      '<label class="muted sjxchk" style="display:flex;gap:6px;align-items:center"><input type="checkbox" name="notify" checked> Send welcome email</label>' +
       '<button class="b pri"' + (AC.busy ? ' disabled' : '') + '>' + (a.approval === 'approved' ? 'SAVE / RE-APPROVE' : 'APPROVE ACCOUNT') + '</button>' +
       (hasGrp || AC.grpOpen ? '' : '<button class="b" type="button" data-ac="grp" style="grid-column:1/-1;justify-self:start">+ BUYING GROUP (RJO / NIJA)</button>') + '</form>';
     var moreOpts = '<details style="margin-top:8px"><summary class="muted" style="cursor:pointer;font-size:11px;letter-spacing:1.5px">MORE OPTIONS</summary><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' +
@@ -514,7 +515,7 @@
     var onHold = /ON HOLD/.test(String(c.kycCol || '')); var W = c.waitingOrders || [];
     var route = claim ? 'Existing client · match pending' : /rjo/i.test(String(c.kycCol || '')) && a.approval !== 'approved' ? 'RJO member · verification pending' : a.approval === 'approved' ? 'Approved account' : a.approval === 'declined' ? 'Declined' : (c.kyc || []).length ? 'New application' : 'New · application not started';
     var nextA = a.next || stt.stoppedAt || '';
-    var routeBar = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:10px;padding:10px 12px;background:#F7F5FA;border:1px solid #E3DDEA;font-size:12px">' +
+    var routeBar = '<div class="sjxroute" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 18px;margin-top:10px;padding:10px 12px;background:#F7F5FA;border:1px solid #E3DDEA;font-size:12px">' +
       '<div><div class="muted" style="font-size:10px;letter-spacing:1.5px">ROUTE</div><b>' + esc(route) + '</b></div>' +
       '<div><div class="muted" style="font-size:10px;letter-spacing:1.5px">NEXT FOR US</div><b>' + esc(nextA || '—') + '</b></div>' +
       '<div><div class="muted" style="font-size:10px;letter-spacing:1.5px">LINKED ORDERS</div>' + (W.length ? W.map(function (w) { return '<a class="l" href="#" data-acord="' + esc(w) + '">#' + esc(w) + '</a>'; }).join(', ') + ' <span class="muted">waiting for approval</span>' : '<span class="muted">none waiting</span>') + '</div>' +
@@ -613,7 +614,7 @@
   var ROLE_L = { owner: 'Owner', buyer: 'Buyer', viewer: 'Viewer' };
   var rjoPill = function (c) { if (!c.rjo) return ''; var ok = c.rjoOk; return '<span class="pill" style="border-color:' + (ok ? '#2E8B57' : '#C8554F') + ';color:' + (ok ? '#2E8B57' : '#C8554F') + '">RJO #' + esc(c.rjo) + ' · ' + esc((c.rjoStatus || 'Active').toUpperCase()) + '</span>'; };
   function loadCos(cb) { CO.busy = true; post('admin_companies', { act: 'list' }).then(function (j) { CO.busy = false; if (j.ok) { CO.list = j.companies; CO.rjoLast = j.rjoLast; CO.rjoQuery = j.rjoQuery; CO.rjoFrom = j.rjoFrom; CO.rjoInbox = j.rjoInbox; } else { CO.msg = j.error; CO.err = true; } if (S.tab === 'companies') render(); if (cb) cb(); }).catch(function () { CO.busy = false; }); }
-  function openCo(id) { CO.cur = { id: id, loading: true }; render(); post('admin_companies', { act: 'get', id: id }).then(function (j) { if (j.ok) CO.cur = j; else { CO.cur = null; CO.msg = j.error; CO.err = true; } render(); var d = document.getElementById('sjCoD'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }).catch(function () {}); }
+  function openCo(id) { CO.cur = { id: id, loading: true }; render(); sjxReveal('sjCoD'); post('admin_companies', { act: 'get', id: id }).then(function (j) { if (j.ok) CO.cur = j; else { CO.cur = null; CO.msg = j.error; CO.err = true; } render(); sjxReveal('sjCoD'); }).catch(function () {}); }
   function coDo(data, okMsg) { CO.busy = true; render(); return post('admin_companies', data).then(function (j) { CO.busy = false; if (j.ok) { if (j.company) CO.cur = j; CO.msg = j.msg || okMsg || 'Saved.'; CO.err = false; if (j.members) CO.members = j.members; loadCos(); } else { CO.msg = j.error || 'Not saved.'; CO.err = true; } render(); return j; }).catch(function () { CO.busy = false; render(); }); }
   function coDetail() {
     var c = CO.cur; if (!c) return ''; if (c.loading) return '<div class="card" id="sjCoD"><div class="muted">Loading…</div></div>'; var co = c.company;
@@ -622,7 +623,7 @@
     var orders = (c.orders || []).slice(0, 30).map(function (o) { return '<tr><td><b>#' + esc(o.ref) + '</b></td><td>' + esc(o.status) + '</td><td>' + esc(o.created) + '</td><td>' + esc(o.byName || o.by || '—') + '</td><td>' + esc(o.items) + '</td><td>' + (o.total ? '$' + Number(o.total).toLocaleString() : '') + '</td></tr>'; }).join('');
     var act = (c.activity || []).slice(0, 60).map(function (a) { return '<tr><td class="muted">' + esc(a.at) + '</td><td>' + esc(a.email) + '</td><td><b>' + esc(a.type) + '</b> ' + esc(a.detail || '') + '</td></tr>'; }).join('');
     return '<div class="card" id="sjCoD" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><h2 style="margin-bottom:4px">' + esc(co.name) + '</h2><div class="muted">' + esc(co.id) + (co.domain ? ' · @' + esc(co.domain) : '') + ' · owner ' + esc(co.owner || '—') + ' · since ' + esc(co.since) + '</div><div style="margin-top:6px">' + acPill(co.approval) + ' ' + rjoPill(co) + (co.accountNo ? ' <span class="pill">ACCOUNT #' + esc(co.accountNo) + '</span>' : '') + '</div></div><button class="b" data-coclose="1">CLOSE</button></div>' +
-      '<form data-cof="set" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;align-items:end;margin-top:14px;padding:12px;background:#F7F5FA;border:1px solid #E3DDEA"><label class="muted" style="display:grid;gap:4px">LEGAL NAME<input class="in" name="name" value="' + esc(co.name) + '"></label><label class="muted" style="display:grid;gap:4px">EMAIL DOMAIN<input class="in" name="domain" value="' + esc(co.domain || '') + '" placeholder="yourstore.com"></label><label class="muted" style="display:grid;gap:4px">OWNER EMAIL<input class="in" name="owner" value="' + esc(co.owner || '') + '"></label><label class="muted" style="display:grid;gap:4px">ACCOUNT # (ERP)<input class="in" name="accountNo" value="' + esc(co.accountNo || '') + '"></label><label class="muted" style="display:grid;gap:4px">RJO MEMBER #<input class="in" name="rjo" value="' + esc(co.rjo || '') + '"></label><label class="muted" style="display:grid;gap:4px">RJO STATUS<select class="in" name="rjoStatus">' + ['', 'Active', 'On Hold', 'On Pause', 'Inactive'].map(function (x) { return '<option value="' + x + '"' + (x === (co.rjoStatus || '') ? ' selected' : '') + '>' + (x || '—') + '</option>'; }).join('') + '</select></label><label class="muted" style="display:grid;gap:4px">RJO TIER<input class="in" name="rjoTier" value="' + esc(co.rjoTier || '') + '"></label><label class="muted" style="display:grid;gap:4px;grid-column:1/-1">NOTES (internal)<input class="in" name="notes" value="' + esc(co.notes || '') + '"></label><div><button class="b pri"' + (CO.busy ? ' disabled' : '') + '>SAVE COMPANY</button> <span class="muted">RJO last updated ' + esc(co.rjoUpdated || '—') + '</span></div></form>' +
+      '<form data-cof="set" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;align-items:end;margin-top:14px;padding:12px;background:#F7F5FA;border:1px solid #E3DDEA"><label class="muted" style="display:grid;gap:4px">LEGAL NAME<input class="in" name="name" value="' + esc(co.name) + '"></label><label class="muted" style="display:grid;gap:4px">EMAIL DOMAIN<input class="in" name="domain" value="' + esc(co.domain || '') + '" placeholder="yourstore.com"></label><label class="muted" style="display:grid;gap:4px">OWNER EMAIL<input class="in" name="owner" value="' + esc(co.owner || '') + '"></label><label class="muted" style="display:grid;gap:4px">CUSTOMER NUMBER (ERP #)<input class="in" name="accountNo" value="' + esc(co.accountNo || '') + '"></label><label class="muted" style="display:grid;gap:4px">RJO MEMBER #<input class="in" name="rjo" value="' + esc(co.rjo || '') + '"></label><label class="muted" style="display:grid;gap:4px">RJO STATUS<select class="in" name="rjoStatus">' + ['', 'Active', 'On Hold', 'On Pause', 'Inactive'].map(function (x) { return '<option value="' + x + '"' + (x === (co.rjoStatus || '') ? ' selected' : '') + '>' + (x || '—') + '</option>'; }).join('') + '</select></label><label class="muted" style="display:grid;gap:4px">RJO TIER<input class="in" name="rjoTier" value="' + esc(co.rjoTier || '') + '"></label><label class="muted" style="display:grid;gap:4px;grid-column:1/-1">NOTES (internal)<input class="in" name="notes" value="' + esc(co.notes || '') + '"></label><div><button class="b pri"' + (CO.busy ? ' disabled' : '') + '>SAVE COMPANY</button> <span class="muted">RJO last updated ' + esc(co.rjoUpdated || '—') + '</span></div></form>' +
       '<form data-cof="rules" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:10px;padding:10px;background:#F7F5FA;border:1px solid #E3DDEA"><b style="font-size:11px;letter-spacing:1.4px">PURCHASING RULES</b><label class="muted" style="display:grid;gap:4px">BUYERS NEED THE OWNER’S OK ABOVE $<input class="in" name="limit" type="number" min="0" value="' + esc(co.limit || '') + '" placeholder="0 = none" style="width:140px"></label><label class="opt' + (co.requireApproval ? ' on' : '') + '" style="margin:0"><input type="checkbox" name="approval"' + (co.requireApproval ? ' checked' : '') + '><span><b>Every buyer order needs the owner’s OK</b></span></label><button class="b">SAVE RULES</button></form>' +
       '<h3 style="margin:16px 0 6px">PEOPLE · ' + (c.users || []).length + '</h3><div class="tw"><table><thead><tr><th>PERSON</th><th>ROLE</th><th></th></tr></thead><tbody>' + users + inv + '</tbody></table></div><div class="muted" style="margin-top:6px">Owner invites people, sets roles, sees every order · Buyer orders and sees company history · Viewer browses without prices. Changing a role here takes effect on their next page load.</div>' +
       '<form data-cof="move" style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:10px"><label class="muted" style="display:grid;gap:4px;flex:1;min-width:220px">MOVE A LOGIN INTO THIS COMPANY<input class="in" name="email" type="email" placeholder="their@email.com"></label><label class="muted" style="display:grid;gap:4px">AS<select class="in" name="role"><option value="buyer">Buyer</option><option value="viewer">Viewer</option><option value="owner">Owner</option></select></label><button class="b">MOVE</button></form>' +
@@ -635,7 +636,7 @@
     var rows = list.slice(0, 400).map(function (c) { return '<tr data-coopen="' + esc(c.id) + '" style="cursor:pointer' + (CO.cur && CO.cur.company && CO.cur.company.id === c.id ? ';background:#F3EEF7' : '') + '"><td><b>' + esc(c.name) + '</b><div class="muted">' + esc(c.domain ? '@' + c.domain : c.id) + ' · owner ' + esc(c.owner || '—') + '</div></td><td>' + acPill(c.approval) + '</td><td>' + c.users + '</td><td>' + (rjoPill(c) || '<span class="muted">—</span>') + '</td><td>' + esc(c.accountNo || '') + '</td><td class="muted">' + esc(c.since) + '</td></tr>'; }).join('');
     var rl = CO.rjoLast; var chips = [['all', 'ALL'], ['rjo', 'RJO MEMBERS'], ['hold', 'ON HOLD / PAUSE'], ['merged', 'MERGED']];
     return (CO.msg ? '<div class="note ' + (CO.err ? 'err' : 'ok') + '">' + esc(CO.msg) + '</div>' : '') +
-      '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h2 style="margin:0;flex:1">COMPANIES · TEAMS · RJO</h2><button class="b" data-co="refresh"' + (CO.busy ? ' disabled' : '') + '>REFRESH</button></div><div class="muted" style="margin-bottom:10px">One company → many logins. Each login has a role (Owner / Buyer / Viewer) that the company owner or you can change any time. Every order remembers which person placed it.</div>' +
+      '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h2 style="margin:0;flex:1">COMPANIES & BUYING GROUPS <span class="was">teams · rjo</span></h2><button class="b" data-co="refresh"' + (CO.busy ? ' disabled' : '') + '>REFRESH</button></div><div class="muted" style="margin-bottom:10px">One company → many logins. Each login has a role (Owner / Buyer / Viewer) that the company owner or you can change any time. Every order remembers which person placed it.</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' + chips.map(function (x) { return '<button class="b' + (CO.f === x[0] ? ' pri' : '') + '" data-cof2="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<input class="in" id="sjCoQ" placeholder="Search company, domain, owner, RJO #" value="' + esc(CO.q) + '" style="flex:1;min-width:200px"></div>' +
       (rows ? '<div class="tw"><table><thead><tr><th>COMPANY</th><th>STATUS</th><th>PEOPLE</th><th>RJO</th><th>ACCOUNT #</th><th>SINCE</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="muted">No companies yet — they appear as buyers create logins.</div>') + '</div>' +
       '<div class="card" style="margin-top:12px"><h2>RJO MEMBERSHIP · LIVE FROM THEIR EMAILS</h2><div class="muted" style="margin-bottom:8px">Tell it which RJO addresses send the membership supplements. Every day it reads new emails from them — the attached list (CSV/Excel) or the lists in the email itself (New members · On hold · Terminated · Reinstated) — and updates every member: new ones are recognised at signup without a KYC, on-hold/paused members get a friendly note and RJO checkout pauses, terminated ones lose the RJO path. Nothing else about their account changes. You can also drop a file here.</div>' +
@@ -674,7 +675,7 @@
     }).join('');
     return (AC.msg ? '<div class="note ' + (AC.err ? 'err' : 'ok') + '">' + esc(AC.msg) + '</div>' : '') +
       '<div class="kpis"><div class="kpi"><div class="v">' + (k.review || 0) + '</div><div class="muted">WAITING FOR APPROVAL</div></div><div class="kpi"><div class="v">' + (k.needsKyc || 0) + '</div><div class="muted">APPLICATION NOT FINISHED</div></div><div class="kpi"><div class="v">' + (k.refsWaiting || 0) + '</div><div class="muted">REFERENCES STILL OPEN</div></div><div class="kpi"><div class="v">' + (k.approved || 0) + '</div><div class="muted">APPROVED LOGINS</div></div></div>' +
-      '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h2 style="margin:0;flex:1">ACCOUNTS · KYC · REFERENCES</h2><button class="b" data-ac="jot"' + (AC.busy ? ' disabled' : '') + '>CHECK JOTFORM NOW</button><button class="b" data-ac="mc"' + (AC.busy ? ' disabled' : '') + '>PULL MAILCHIMP CLICKS</button><button class="b" data-ac="fun">' + (AC.fun ? 'HIDE FORM ANALYTICS' : 'FORM ANALYTICS') + '</button><button class="b" data-ac="ins">' + (AC.ins ? 'HIDE SIGNUP INSIGHTS' : 'SIGNUP INSIGHTS') + '</button><button class="b" data-ac="set">' + (AC.showSet ? 'HIDE SETTINGS' : 'SETTINGS') + '</button><button class="b" data-ac="reload">REFRESH</button></div>' +
+      '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h2 style="margin:0;flex:1">NEW ACCOUNTS · REFERENCES <span class="was">kyc</span></h2><button class="b" data-ac="jot"' + (AC.busy ? ' disabled' : '') + '>CHECK JOTFORM NOW</button><button class="b" data-ac="mc"' + (AC.busy ? ' disabled' : '') + '>PULL MAILCHIMP CLICKS</button><button class="b" data-ac="fun">' + (AC.fun ? 'HIDE FORM ANALYTICS' : 'FORM ANALYTICS') + '</button><button class="b" data-ac="ins">' + (AC.ins ? 'HIDE SIGNUP INSIGHTS' : 'SIGNUP INSIGHTS') + '</button><button class="b" data-ac="set">' + (AC.showSet ? 'HIDE SETTINGS' : 'SETTINGS') + '</button><button class="b" data-ac="reload">REFRESH</button></div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' + chips.map(function (c) { return '<button class="b' + (AF(c[0]) ? ' pri' : '') + '" data-acf2="' + c[0] + '">' + c[1] + (c[2] != null ? ' · ' + c[2] : '') + '</button>'; }).join('') + '<input class="in" id="sjAcQ" placeholder="Search company, email, account #" value="' + esc(AC.q) + '" style="flex:1;min-width:200px"></div>' +
       (rows ? '<div class="muted" style="margin-bottom:6px"><span style="color:#2F8F5B">●</span> ready for you &nbsp; <span style="color:#D9A400">●</span> waiting on references &nbsp; <span style="color:#C0392B">●</span> no reply — chase &nbsp; <span style="color:#C3CFCC">●</span> waiting on them · sorted by what needs you first</div><div class="tw"><table><thead><tr><th></th><th>COMPANY · CONTACT</th><th>NEXT FOR US</th><th>REFERENCES · LAST TOUCH</th><th>SINCE</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="muted">Nobody here right now.</div>') + '</div>' +
       acctInsights() + acctFunnel() + acctSettings() + acctDetail();
@@ -764,7 +765,8 @@
     else if (k === 'refadd') acctDo({ act: 'ref_add', email: em, name: fd.name, company: fd.company, refEmail: fd.refEmail, refPhone: fd.refPhone, kind: fd.kind }, 'Reference added.');
     else if (k === 'settings') { var d = { act: 'settings', refsRequired: fd.refsRequired, remSetup1: fd.remSetup1, remSetup2: fd.remSetup2, remInfo1: fd.remInfo1, remInfo2: fd.remInfo2, remRef1: fd.remRef1, remRef2: fd.remRef2, remMax: fd.remMax, ackAuto: !!fd.ackAuto, refAuto: !!fd.refAuto, kycNudge: !!fd.kycNudge, kycNudgeDays: fd.kycNudgeDays, kycRemindDays: fd.kycRemindDays, refRemindDays: fd.refRemindDays, refGiveUpDays: fd.refGiveUpDays, refQuestions: String(fd.refQuestions || '').split('\n'), jotformId: fd.jotformId, kycUrl: fd.kycUrl, rewardOn: !!fd.rewardOn, rewardWhen: fd.rewardWhen || 'accept', rewardText: fd.rewardText || '' }; if (fd.jotKey) d.jotKey = fd.jotKey; if (fd.turnstileSite != null) d.turnstileSite = fd.turnstileSite; if (fd.turnstileSecret) d.turnstileSecret = fd.turnstileSecret; if (fd.twSid || fd.twTok || fd.twVsid) d.twilio = { sid: fd.twSid || null, token: fd.twTok || null, verifySid: fd.twVsid || null }; acctDo(d, 'Settings saved.'); }
   }, true);
-  function body() {
+  function body() { return sjbSwitch() + body0(); }
+  function body0() {
     if (S.tab === 'today') return todayView();
     if (S.tab === 'vendors') return vendorsView();
     if (S.tab === 'accounts') return acctView();
@@ -785,12 +787,14 @@
     if (S.tab === 'pages') return pagesView();
     if (S.tab === 'insights') { if (S.sub === 'ux') return subBar() + uxView(); if (S.sub === 'pop') return subBar() + popView(); }
     var d = S.data;
+    if (S.tab === 'overview') return sjbHome(d);
     if (!d) return (S.tab === 'insights' ? subBar() : '') + '<div class="muted">' + (S.busy ? 'Loading analytics…' : 'No analytics loaded yet. Press REFRESH.') + '</div>';
     if (S.tab === 'overview') return overview(d);
     if (S.tab === 'insights') return subBar() + (S.sub === 'search' ? searchView(d) : S.sub === 'stones' ? stones(d) : usage(d));
     return '';
   }
-  function kpis(d) {
+  function kpis(d) { return sjxKpis(d); }
+  function kpis0(d) {
     var k = d.kpis;
     var t = [[N(k.sessions), 'SESSIONS'], [N(k.visitors), 'UNIQUE VISITORS'], [k.returningPct + '%', 'RETURNING'], [k.avgMinutes + ' min', 'AVG TIME ON PAGE'], [k.bouncePct + '%', 'LEFT WITHOUT SEARCHING'], [N(k.searches), 'SEARCHES TYPED'], [k.zeroSearchPct + '%', 'SEARCHES WITH 0 RESULTS'], [N(k.orders), 'ORDER REQUESTS'], [$(k.orderValue), 'REQUESTED VALUE'], [N(k.sourcing), 'SOURCING REQUESTS']];
     return '<div class="kpis">' + t.map(function (x) { return '<div class="kpi"><div class="v">' + x[0] + '</div><div class="l">' + x[1] + '</div></div>'; }).join('') + '</div>';
@@ -799,11 +803,11 @@
     if (!recs || !recs.length) return '<div class="muted">No buying signals yet. Recommendations appear once buyers have searched and filtered for a few days.</div>';
     return recs.map(function (r) { return '<div class="rec"><span class="lvl ' + esc(r.level) + '">' + ({ high: 'BUY', med: 'WATCH', low: 'FYI' }[r.level] || '') + '</span><div><b>' + esc(r.title) + '</b><span>' + esc(r.text) + '</span></div></div>'; }).join('');
   }
-  function dayChart(d) { var lab = d.byDay.map(function (x) { return x[0].slice(5); }); return cols(d.byDay.map(function (x) { return x[1]; }), lab, Math.ceil(lab.length / 10)); }
+  function dayChart(d) { var lab = d.byDay.map(function (x) { var p = String(x[0]).slice(5).split('-'); return p.length === 2 ? (+p[0]) + '/' + (+p[1]) : x[0]; }); return cols(d.byDay.map(function (x) { return x[1]; }), lab, Math.ceil(lab.length / 10)); }
   function overview(d) {
     var empty = !d.kpis.sessions ? '<div class="note">No visitor activity in this range yet. Data starts flowing as soon as buyers use the live page.</div>' : '';
     var o = S.ops, todo = '';
-    if (o) { var nw = o.orders.filter(function (x) { return x.status === 'New'; }).length, rd = o.waitlist.filter(function (w) { return w.status === 'Available'; }).length; todo = '<div class="card" style="grid-column:1/-1;border-color:' + (nw || rd ? '#B8860B' : '#3f2a57') + '"><h2>TODAY</h2><div style="display:flex;gap:10px;flex-wrap:wrap">' + (nw ? '<button class="b pri" data-tab="orders">' + nw + ' NEW ORDER' + (nw === 1 ? '' : 'S') + ' TO REPLY TO</button>' : '<span class="muted">No new orders waiting.</span>') + (rd ? '<button class="b pri" data-tab="follow">' + rd + ' BUYER' + (rd === 1 ? '' : 'S') + ' TO FOLLOW UP (STONE AVAILABLE AGAIN)</button>' : '') + (S.sync && S.sync.issues && S.sync.issues.length ? '<button class="b danger" data-tab="inventory">' + S.sync.issues.length + ' SHEET VALUE' + (S.sync.issues.length === 1 ? '' : 'S') + ' NEED CLARIFYING</button>' : '') + (S.sync && S.sync.health !== 'ok' ? '<button class="b danger" data-tab="inventory">INVENTORY SYNC: ' + esc(S.sync.health).toUpperCase() + '</button>' : '') + '</div></div>'; }
+    if (o) todo = sjxTodo();
     return empty + kpis(d) + '<div class="grid">' + todo + '<div class="card" style="grid-column:1/-1"><h2>WHAT TO BUY / RESTOCK · RECOMMENDATIONS</h2>' + recList(d.recs) + '</div>' +
       '<div class="card"><h2>SESSIONS PER DAY</h2>' + dayChart(d) + '</div><div class="card"><h2>WHERE BUYERS DROP OFF</h2>' + bars(d.dropStage) + '</div>' +
       '<div class="card"><h2>TOP SEARCHES</h2>' + bars(d.searches.slice(0, 8).map(function (s) { return [s[0], s[1], s[2] ? s[2] + '× zero' : '']; })) + '</div><div class="card"><h2>MOST USED FILTERS</h2>' + bars(d.filterCats.slice(0, 8)) + '</div><div class="card"><h2>SHAPES · CLICKS VS STOCK</h2>' + optionBars((d.options || {}).shapes, 'shape') + '</div></div>';
@@ -812,7 +816,7 @@
     var H = []; for (var i = 0; i < 24; i++) H.push(i === 0 ? '12a' : i < 12 ? i + 'a' : i === 12 ? '12p' : (i - 12) + 'p');
     var f = d.funnel, f0 = f[0][1] || 1;
     var fun = f.map(function (s, i) { var prev = i ? f[i - 1][1] : s[1]; var drop = i && prev ? Math.round((1 - s[1] / prev) * 100) : 0; return '<div class="row"><div><div class="lb">' + esc(s[0]) + (i ? ' <span class="pill">' + drop + '% drop</span>' : '') + '</div><div class="bar"><i style="width:' + (s[1] / f0 * 100) + '%"></i></div></div><div class="n">' + N(s[1]) + '</div></div>'; }).join('');
-    return kpis(d) + '<div class="grid"><div class="card" style="grid-column:1/-1"><h2>SESSIONS PER DAY</h2>' + dayChart(d) + '</div>' +
+    return kpis(d) + '<div class="grid"><div class="card" style="grid-column:1/-1"><h2>WHAT TO BUY / RESTOCK · RECOMMENDATIONS</h2>' + recList(d.recs) + '</div><div class="card" style="grid-column:1/-1"><h2>VISITS PER DAY <span class="was">sessions</span></h2>' + dayChart(d) + '</div>' +
       '<div class="card"><h2>TIME OF DAY (LOS ANGELES)</h2>' + cols(d.byHour, H, 3) + '</div><div class="card"><h2>DAY OF WEEK</h2>' + cols(d.byWeekday, ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], 1) + '</div>' +
       '<div class="card"><h2>FUNNEL</h2>' + fun + '</div><div class="card"><h2>HOW FAR EACH SESSION GOT</h2>' + bars(d.dropStage) + '</div>' +
       '<div class="card"><h2>LAST THING THEY DID BEFORE LEAVING</h2>' + bars(d.lastEvent.map(function (x) { return [EVN[x[0]] || x[0], x[1]]; })) + '</div><div class="card"><h2>LAST STEP (EXIT LOG)</h2>' + bars(d.lastStep) + '</div>' +
@@ -850,7 +854,7 @@
     h += '<div class="card"><h2>PAGE ERRORS (SESSIONS)</h2>' + bars(u.errors, { empty: 'No errors recorded.' }) + '</div></div>';
     return h;
   }
-  function loadUx() { if (!S.token || !API()) return; S.uxBusy = true; post('admin_ux', { days: S.days }).then(function (j) { S.uxBusy = false; if (j.ok) S.ux = j; if (S.tab === 'ux') render(); }).catch(function () { S.uxBusy = false; }); }
+  function loadUx() { if (!S.token || !API()) return; S.uxBusy = true; var onUx = function () { return S.tab === 'insights' && S.sub === 'ux'; }; if (onUx() && !S.ux) render(); post('admin_ux', { days: S.days }).then(function (j) { S.uxBusy = false; if (j.ok) S.ux = j; if (onUx()) render(); }).catch(function () { S.uxBusy = false; if (onUx()) render(); }); }
   function stones(d) { return '<div class="grid"><div class="card"><h2>MOST ADDED TO ORDERS</h2>' + stoneTable(d.added) + '</div><div class="card"><h2>MOST OPENED (DETAILS)</h2>' + stoneTable(d.viewed) + '</div></div>'; }
   function requests(d) {
     var r = d.requests || [];
@@ -908,7 +912,7 @@
   /* ---------- ORDERS · FOLLOW-UPS · CUSTOMERS · SETTINGS (orders backend) ---------- */
   var STC = { 'New': '#B8860B', 'Contacted': '#9A8A1F', 'Confirmed': '#2E8B57', 'Paused': '#7A4FB3', 'In progress': '#2F6FB3', 'Fulfilled': '#C9CDD2', 'Not fulfilled': '#E88C8C', 'Cancelled': '#9A93A8' };
   function pill(st) { return '<span class="pill" style="border-color:' + (STC[st] || '#6d497e') + ';color:' + (STC[st] || '#C9CDD2') + '">' + esc(st).toUpperCase() + '</span>'; }
-  function loadOrders(cb) { if (!S.token || !API() || !(has('requests') || salesOnly())) return; try { loadBoard(); if (!VD.list) loadVendors(); } catch (x) {} if (!S.ops) { var c0 = cGet('ops'); if (c0) S.ops = c0; } S.opsBusy = true; var t0 = Date.now(); post('admin_orders').then(function (j) { S.opsBusy = false; try { if (!AC.list && !AC.busy) loadAccts(); } catch (x) {} if (j.ok && S.opsAt && S.opsAt > t0) { /* a save landed while this list was loading — keep the newer data */ } else if (j.ok) { S.ops = j; S.opsAt = Date.now(); cPut('ops', j); } else S.msg = j.error; if (cb) cb(j); if (['orders', 'follow', 'customers', 'settings', 'outbox', 'emails'].indexOf(S.tab) >= 0) { render(); if (S.tab === 'emails') tplPreview(); if (S.tab === 'outbox' && S.obDetail) fillFrame(S.obDetail.html); } }).catch(function () { S.opsBusy = false; }); }
+  function loadOrders(cb) { if (!S.token || !API() || !(has('requests') || salesOnly())) return; try { loadBoard(); if (!VD.list) loadVendors(); } catch (x) {} if (!S.ops) { var c0 = cGet('ops'); if (c0) S.ops = c0; } S.opsBusy = true; var t0 = Date.now(); post('admin_orders').then(function (j) { S.opsBusy = false; try { if (!AC.list && !AC.busy) loadAccts(); } catch (x) {} if (j.ok && S.opsAt && S.opsAt > t0) { /* a save landed while this list was loading — keep the newer data */ } else if (j.ok) { S.ops = j; S.opsAt = Date.now(); cPut('ops', j); } else S.msg = j.error; if (cb) cb(j); if (['orders', 'follow', 'customers', 'settings', 'outbox', 'emails', 'overview', 'today'].indexOf(S.tab) >= 0) { render(); if (S.tab === 'emails') tplPreview(); if (S.tab === 'outbox' && S.obDetail) fillFrame(S.obDetail.html); } }).catch(function () { S.opsBusy = false; }); }
   function loadOrdersIfStale() { if (S.ops && S.opsAt && Date.now() - S.opsAt < 60000) { render(); if (S.tab === 'emails') tplPreview(); return; } loadOrders(); }
   function opsAct(type, data, after) { S.busy = true; render(); post(type, data).then(function (j) { S.busy = false; if (j.ok) { if (j.orders) { S.ops = j; S.opsAt = Date.now(); cPut('ops', j); } else if (j.patch && S.ops) { S.ops.orders.forEach(function (x) { if (x.ref === j.patch.ref) Object.keys(j.patch).forEach(function (k) { x[k] = j.patch[k]; }); }); S.opsAt = Date.now(); cPut('ops', S.ops); } S.opsMsg = j.msg || 'Saved.'; S.opsErr = false; if (after) after(j); } else { S.opsMsg = j.error || 'Failed.'; S.opsErr = true; } render(); if (S.tab === 'outbox' && S.obDetail) fillFrame(S.obDetail.html); }).catch(function (e) { S.busy = false; if (!(e && e.message === 'auth')) { S.opsMsg = 'The server did not answer (' + ((e && e.name === 'AbortError') ? 'timed out after 60 s' : 'network error') + ') — nothing was saved. Try again.'; S.opsErr = true; } render(); }); }
   /* ---- VIDEO MATCHES: white diamonds with no video of their own; twins/good matches show a similar diamond's photo + video
@@ -1011,16 +1015,16 @@
     var f = S.ordF || 'open', q = (S.ordQ || '').toLowerCase();
     var OPEN = ['Awaiting account', 'Awaiting approval', 'New', 'Contacted', 'Confirmed', 'Paused', 'In progress', 'Awaiting signature', 'Invoiced', 'Payment claimed', 'Paid', 'Ready to ship', 'Partially shipped'];
     var QN = {}; (o.queues || []).forEach(function (q) { QN[q[0]] = q[1]; });
-    var list = o.orders.filter(function (x) { return f === 'all' || (f === 'open' ? OPEN.indexOf(x.status) >= 0 : f === 'mine' ? x.owner === S.user && OPEN.indexOf(x.status) >= 0 : f === 'sourcing' ? x.type === 'Sourcing' : QN[f] ? x.queue === f && x.type !== 'Sourcing' && x.type !== 'Question' : x.status === f); })
+    var list = o.orders.filter(function (x) { return f === 'all' || (f === 'open' ? OPEN.indexOf(x.status) >= 0 : f === 'mine' ? x.owner === S.user && OPEN.indexOf(x.status) >= 0 : f === 'sourcing' ? x.type === 'Sourcing' : f === 'newco' ? (x.status === 'Awaiting account' || x.status === 'Awaiting approval') : QN[f] ? x.queue === f && x.type !== 'Sourcing' && x.type !== 'Question' : x.status === f); })
       .filter(function (x) { return !q || (x.ref + ' ' + x.company + ' ' + x.contact + ' ' + x.email + ' ' + x.phone + ' ' + x.diamonds + ' ' + x.gems).toLowerCase().indexOf(q) >= 0; });
     var counts = {}; o.orders.forEach(function (x) { counts[x.status] = (counts[x.status] || 0) + 1; });
-    var open = o.orders.filter(function (x) { return OPEN.indexOf(x.status) >= 0; }).length;
-    var k = [[N(counts['New'] || 0), 'NEW · CALL THEM'], [N(o.orders.filter(function (x) { return x.stale >= 2; }).length), 'WAITING 2+ DAYS'], [N(open), 'OPEN ORDERS'], [N(counts['Fulfilled'] || 0), 'FULFILLED'], [N(o.waitlist.filter(function (w) { return w.status === 'Available'; }).length), 'FOLLOW-UPS READY'], [N(o.holds.filter(function (h) { return h.status === 'Active'; }).length), 'STONES ON HOLD'], [Object.keys(o.channels).map(function (c) { return c + ' ' + o.channels[c]; }).join(' · ') || '—', 'HOW THEY SENT IT']];
+    var open = o.orders.filter(function (x) { return OPEN.indexOf(x.status) >= 0; }).length; counts.newco = (counts['Awaiting account'] || 0) + (counts['Awaiting approval'] || 0);
+    var k = [[N(counts['New'] || 0), 'NEW · CALL THEM'], [N(counts.newco), 'NEW COMPANY REQUESTS'], [N(o.orders.filter(function (x) { return x.stale >= 2; }).length), 'WAITING 2+ DAYS'], [N(open), 'OPEN ORDERS'], [N(counts['Fulfilled'] || 0), 'FULFILLED'], [N(o.waitlist.filter(function (w) { return w.status === 'Available'; }).length), 'FOLLOW-UPS READY'], [N(o.holds.filter(function (h) { return h.status === 'Active'; }).length), 'STONES ON HOLD'], [Object.keys(o.channels).map(function (c) { return c + ' ' + o.channels[c]; }).join(' · ') || '—', 'HOW THEY SENT IT']];
     var h = '<div class="kpis">' + k.map(function (x) { return '<div class="kpi"><div class="v" style="font-size:' + (String(x[0]).length > 8 ? '14px' : '26px') + '">' + esc(x[0]) + '</div><div class="l">' + x[1] + '</div></div>'; }).join('') + '</div>';
     if (S.opsMsg) h += '<div class="note ' + (S.opsErr ? 'err' : 'ok') + '">' + esc(S.opsMsg) + '</div>';
-    var tabs = [['open', 'OPEN'], ['mine', 'MINE'], ['New', 'NEW'], ['Contacted', 'CONTACTED'], ['Confirmed', 'CONFIRMED'], ['Paused', 'PAUSED'], ['In progress', 'IN PROGRESS'], ['Awaiting signature', 'AWAITING SIGNATURE'], ['Invoiced', 'INVOICED'], ['Payment claimed', 'PAYMENT REPORTED'], ['Paid', 'PAID'], ['Ready to ship', 'READY TO SHIP'], ['Shipped', 'SHIPPED'], ['Fulfilled', 'COMPLETED'], ['Not fulfilled', 'NOT FULFILLED'], ['Cancelled', 'CANCELLED'], ['sourcing', 'SOURCING'], ['all', 'ALL']];
+    var tabs = [['open', 'OPEN'], ['mine', 'MINE'], ['New', 'NEW'], ['newco', 'NEW COMPANY REQUESTS'], ['Awaiting account', 'AWAITING ACCOUNT'], ['Awaiting approval', 'AWAITING APPROVAL'], ['Contacted', 'CONTACTED'], ['Confirmed', 'CONFIRMED'], ['Paused', 'PAUSED'], ['In progress', 'IN PROGRESS'], ['Awaiting signature', 'AWAITING SIGNATURE'], ['Invoiced', 'INVOICED'], ['Payment claimed', 'PAYMENT REPORTED'], ['Paid', 'PAID'], ['Ready to ship', 'READY TO SHIP'], ['Shipped', 'SHIPPED'], ['Fulfilled', 'COMPLETED'], ['Not fulfilled', 'NOT FULFILLED'], ['Cancelled', 'CANCELLED'], ['sourcing', 'SOURCING'], ['all', 'ALL']];
     var qc = {}; o.orders.forEach(function (x) { if (x.type !== 'Sourcing' && x.type !== 'Question' && x.queue) qc[x.queue] = (qc[x.queue] || 0) + 1; });
-    h += '<div class="card" style="margin-bottom:10px"><div class="muted" style="font-size:10px;letter-spacing:1.5px;margin-bottom:6px">QUEUES</div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (o.queues || []).map(function (q) { return '<button class="b ' + (f === q[0] ? 'pri' : '') + '" data-ordf="' + q[0] + '">' + esc(q[1].toUpperCase()) + (qc[q[0]] ? ' · ' + qc[q[0]] : '') + '</button>'; }).join('') + '</div></div>';
+    h += '<div class="card" style="margin-bottom:10px"><div class="muted" style="font-size:10px;letter-spacing:1.5px;margin-bottom:6px">WHERE EACH REQUEST STANDS <span class="was">queues</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (o.queues || []).map(function (q) { return '<button class="b ' + (f === q[0] ? 'pri' : '') + '" data-ordf="' + q[0] + '">' + esc(q[1].toUpperCase()) + (qc[q[0]] ? ' · ' + qc[q[0]] : '') + '</button>'; }).join('') + '</div></div>';
     h += '<div class="card" style="margin-bottom:16px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' + tabs.map(function (t) { return '<button class="b ' + (f === t[0] ? 'pri' : '') + '" data-ordf="' + t[0] + '">' + t[1] + (t[0] !== 'open' && t[0] !== 'all' && t[0] !== 'sourcing' && counts[t[0]] ? ' · ' + counts[t[0]] : '') + '</button>'; }).join('') + '<input class="in" id="sjOrdQ" placeholder="Search ref, company, email, stock #" value="' + esc(S.ordQ || '') + '" style="flex:1;min-width:200px"></div>';
     if (!list.length) h += '<div class="muted" style="margin-top:12px">Nothing here' + (f === 'open' ? ' — no open orders. 🎉' : '.') + '</div>';
     else h += '<div class="tw" style="margin-top:12px"><table><tr><th>REF</th><th>STATUS</th><th>WHEN</th><th>CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>VIA</th><th>OWNER</th><th></th></tr>' + list.map(function (x) {
@@ -1158,7 +1162,7 @@
     if (S.role === 'owner') h += '<div class="card"><h2>MAILCHIMP</h2><div class="muted" style="margin-bottom:8px">Lets the page recognise visitors who arrive from your Mailchimp campaigns (even if they never fill in the form) and lets you push page customers into your audience. Mailchimp → Account → Extras → API keys → create a key.</div><form data-form="mailchimp" style="display:grid;gap:8px"><input class="in" id="sjMcKey" type="password" autocomplete="off" placeholder="' + (s.mcSet ? 'API key saved — paste a new one to replace' : 'API key, e.g. 0123…abcd-us21') + '" style="width:100%"><div style="display:flex;gap:6px;flex-wrap:wrap"><input class="in" id="sjMcList" value="' + esc(s.mcList) + '" placeholder="Audience ID (or press TEST and pick)" style="flex:1;min-width:160px"><input class="in" id="sjMcListName" value="' + esc(s.mcListName) + '" placeholder="Audience name" style="flex:1;min-width:140px"></div>' + (S.mcLists && S.mcLists.length ? '<select id="sjMcPick">' + S.mcLists.map(function (l) { return '<option value="' + esc(l.id) + '|' + esc(l.name) + '">' + esc(l.name) + ' (' + l.members + ')</option>'; }).join('') + '</select>' : '') + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b pri" type="submit">SAVE</button><button class="b" type="button" data-a="mctest">TEST CONNECTION</button><button class="b" type="button" data-a="mcsync" data-on="' + (s.mcSync === false ? '1' : '0') + '">' + (s.mcSync === false ? 'SYNC IS PAUSED · TURN ON' : 'WEBSITE → AUDIENCE SYNC: ON') + '</button><button class="b" type="button" data-a="mcbackfill"' + (s.mcSet && s.mcList ? '' : ' disabled') + '>SYNC ALL EXISTING ACCOUNTS NOW</button></div><div class="muted">With the key and an audience set, every new website login is added to the audience automatically (status <b>subscribed</b> only if they ticked the offers box, otherwise <b>transactional</b> — never inferred), tagged Signed up / KYC submitted / Approved / Buying group. Customers can opt out from their Profile and Mailchimp follows.</div><div class="muted">Campaign links must keep Mailchimp’s standard <code>?mc_cid=…&amp;mc_eid=…</code> parameters (they are added automatically when you link to the page from a campaign).</div></form></div>';
     { var TABS = [['Client accounts', 'One row per login: email, name, company, role, verified, consent, saved searches', 'accounts'], ['Companies', 'One row per company: domain, owner, approval, RJO #/status, purchasing rules', 'companies'], ['Signups', 'Every signup with source, UTM, device, path (for the insights view)', 'signups'], ['Orders', 'Every order request incl. who placed it and the company', 'orders'], ['Info requests', '“A quick update needed” tasks and their answers/files', 'requests'], ['User activity', 'Searches, views, bag changes, orders per signed-in user', 'activity'], ['KYC applications', 'Scrubbed applications (no SSN / bank / signature — those stay in Jotform)', 'kyc'], ['References', 'Trade references and their answers', 'refs'], ['Account log', 'The per-account timeline', 'alog'], ['RJO members', 'Every member row ever imported from an RJO export', 'rjo'], ['EmailLog · Outbox', 'Every email sent, skipped or waiting', 'emails']];
       h += '<div class="card"><h2>WHERE THE DATA LIVES</h2><div class="muted" style="margin-bottom:8px">Everything is in the Google Sheet behind this admin — open it any time, filter, pivot, share a tab, or download a tab here as CSV. Secrets (passwords, API keys) are never in the sheet.</div><div class="tw"><table><thead><tr><th>TAB</th><th>WHAT’S IN IT</th><th></th></tr></thead><tbody>' + TABS.map(function (x) { return '<tr><td><b>' + esc(x[0]) + '</b></td><td class="muted">' + esc(x[1]) + '</td><td><button class="b" data-export="' + x[2] + '">CSV</button></td></tr>'; }).join('') + '</tbody></table></div>' + (S.status && S.status.sheetUrl ? '<div style="margin-top:8px"><a class="b" href="' + esc(S.status.sheetUrl) + '" target="_blank" rel="noopener">OPEN THE GOOGLE SHEET</a></div>' : '') + '</div>'; }
-    { var J = S.jobs; h += '<div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">SCHEDULED JOBS & FAILURES</h2><button class="b" data-a="jobs">' + (J ? 'REFRESH' : 'SHOW') + '</button></div>' + (J ? '<div class="grid" style="margin-top:10px"><div><h2>RUNS ON ITS OWN</h2>' + (J.jobs.length ? J.jobs.map(function (x) { return '<div class="row"><div class="lb">' + esc(x.label) + ' <span class="muted">' + esc(x.fn) + '</span></div><div class="n">' + esc(x.type) + '</div></div>'; }).join('') : '<div class="muted">No triggers installed — run installSyncTrigger and installV13Triggers once in Apps Script.</div>') + '<div class="muted" style="margin-top:6px">Gmail sends left today: ' + esc(J.mailLeft == null ? '?' : J.mailLeft) + '</div></div><div><h2>RECENT FAILURES</h2>' + (J.failures.length || J.emailsFailed.length ? (J.failures.map(function (x) { return '<div class="row"><div class="lb">' + esc(x.at) + ' · ' + esc(x.what) + ' ' + esc(x.target) + '<div class="muted">' + esc(x.detail) + '</div></div></div>'; }).join('') + J.emailsFailed.map(function (x) { return '<div class="row"><div class="lb">' + esc(x.at) + ' · email ' + esc(x.kind) + ' → ' + esc(x.to) + '<div class="muted">' + esc(x.result) + '</div></div></div>'; }).join('')) : '<div class="muted">Nothing failed recently.</div>') + '</div></div>' : '') + '</div>'; }
+    { var J = S.jobs; h += '<div class="card"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h2 style="margin:0;flex:1">SCHEDULED JOBS & FAILURES' + sjxFailNote() + '</h2><button class="b" data-a="jobs">' + (J ? 'REFRESH' : 'SHOW') + '</button></div>' + (J ? '<div class="grid" style="margin-top:10px"><div><h2>RUNS ON ITS OWN</h2>' + (J.jobs.length ? J.jobs.map(function (x) { return '<div class="row"><div class="lb">' + esc(x.label) + ' <span class="muted">' + esc(x.fn) + '</span></div><div class="n">' + esc(x.type) + '</div></div>'; }).join('') : '<div class="muted">No triggers installed — run installSyncTrigger and installV13Triggers once in Apps Script.</div>') + '<div class="muted" style="margin-top:6px">Gmail sends left today: ' + esc(J.mailLeft == null ? '?' : J.mailLeft) + '</div></div><div><h2>RECENT FAILURES</h2>' + (J.failures.length || J.emailsFailed.length ? (J.failures.map(function (x) { return '<div class="row"><div class="lb">' + esc(x.at) + ' · ' + esc(x.what) + ' ' + esc(x.target) + '<div class="muted">' + esc(x.detail) + '</div></div></div>'; }).join('') + J.emailsFailed.map(function (x) { return '<div class="row"><div class="lb">' + esc(x.at) + ' · email ' + esc(x.kind) + ' → ' + esc(x.to) + '<div class="muted">' + esc(x.result) + '</div></div></div>'; }).join('')) : '<div class="muted">Nothing failed recently.</div>') + '</div></div>' : '') + '</div>'; }
     h += '<div class="card"><h2>SEND A TEST EMAIL</h2><div class="muted" style="margin-bottom:8px">Emails are sent from your Google account (the one that owns the script), with reply-to set above.</div><form data-form="testmail" style="display:grid;gap:8px"><select id="sjTKind">' + Object.keys(TPLN).map(function (k) { return '<option value="' + k + '">' + TPLN[k] + '</option>'; }).join('') + '</select><input class="in" id="sjTTo" placeholder="your@email.com"><button class="b" type="submit">SEND TEST</button></form>' +
       (S.role === 'owner' ? '<h2 style="margin-top:20px">SPARKLING INTELLIGENCE · API KEY</h2><div class="muted" style="margin-bottom:8px">Lets your other app read orders, customers, follow-ups, emails, holds and insights (read-only). POST to the script URL with <code>{"type":"api_export","key":"…","what":"all"}</code>.' + (S.apiStatus ? (S.apiStatus.hasKey ? ' <b style="color:#2E8B57">A key is active</b> (made by ' + esc(S.apiStatus.meta.by) + ').' : ' No key yet.') : '') + '</div>' + (S.apiKey ? '<div class="note ok">Copy it now — it won’t be shown again:<div class="code" style="font-size:13px;letter-spacing:1px;word-break:break-all">' + esc(S.apiKey) + '</div></div>' : '') + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b" data-a="apikey">CREATE / REPLACE KEY</button>' + (S.apiStatus && S.apiStatus.hasKey ? '<button class="b danger" data-a="apioff">REVOKE</button>' : '') + '</div>' : '') + '</div>';
     if (S.role === 'owner') h += '<div class="card" style="grid-column:1/-1"><h2>POSTHOG (OPTIONAL · ON TOP OF THE SHEET TRACKING)</h2><form data-form="posthog" style="display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">' +
@@ -1195,8 +1199,8 @@
     if (p.dashboard) h += '<div class="card" style="margin-top:16px"><h2>YOUR POSTHOG DASHBOARD</h2><iframe class="ph" src="' + esc(p.dashboard.replace('/shared/', '/embedded/')) + '" allowfullscreen></iframe></div>';
     return h;
   }
-  function loadPH() { if (!has('reports')) return; S.phBusy = true; post('admin_posthog', { days: S.days }).then(function (j) { S.phBusy = false; if (j.ok) S.ph = j; else S.msg = j.error; if (S.tab === 'posthog') render(); }).catch(function () { S.phBusy = false; }); }
-  function loadPop() { S.popBusy = true; post('admin_popular').then(function (j) { S.popBusy = false; if (j.ok) S.pop = j; if (S.tab === 'insights' && S.sub === 'pop') render(); }).catch(function () { S.popBusy = false; }); }
+  function loadPH() { if (!has('reports')) return; S.phBusy = true; if (S.tab === 'posthog' && !S.ph) render(); post('admin_posthog', { days: S.days }).then(function (j) { S.phBusy = false; if (j.ok) S.ph = j; else S.msg = j.error; if (S.tab === 'posthog') render(); }).catch(function () { S.phBusy = false; }); }
+  function loadPop() { S.popBusy = true; if (S.tab === 'insights' && S.sub === 'pop' && !S.pop) render(); post('admin_popular').then(function (j) { S.popBusy = false; if (j.ok) S.pop = j; if (S.tab === 'insights' && S.sub === 'pop') render(); }).catch(function () { S.popBusy = false; }); }
   /* ---------- INVENTORY · value fixes + gemstones ---------- */
   var FLD = { shape: 'Shape code', color: 'Color', clarity: 'Clarity', lab: 'Lab', cut: 'Cut', pol: 'Polish', sym: 'Symmetry', fl: 'Fluorescence', loc: 'Location', growth: 'Growth', fcol: 'Fancy color', fint: 'Fancy intensity', gtype: 'Gemstone type', gshape: 'Gemstone shape' };
   function loadMaps() { if (!has('reports')) return; S.mapsBusy = true; post('admin_maps').then(function (j) { S.mapsBusy = false; if (j.ok) S.maps = j; if (S.tab === 'inventory') render(); }).catch(function () { S.mapsBusy = false; }); }
@@ -1511,7 +1515,7 @@
     var rlg = t.closest('[data-rjolinkgo]'); if (rlg) { var no0 = rlg.getAttribute('data-rjolinkgo'); var sel = document.querySelector('[data-rjolink="' + no0 + '"]'); if (!sel || !sel.value) { CO.msg = 'Pick a company first.'; CO.err = true; render(); return; } coDo({ act: 'rjo_link', no: no0, id: sel.value }).then(function () { post('admin_companies', { act: 'rjo_unmatched' }).then(function (j) { CO.unm = j.members || []; render(); }); }); return; }
     var exb = t.closest('[data-export]'); if (exb) { exb.disabled = true; post('admin_export', { tab: exb.getAttribute('data-export') }).then(function (j) { exb.disabled = false; if (!j.ok) { S.opsMsg = j.error; S.opsErr = true; render(); return; } var blob = new Blob([j.csv], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = j.name + '.csv'; document.body.appendChild(a); a.click(); a.remove(); }).catch(function () { exb.disabled = false; }); return; }
     var aub = t.closest('[data-au]'); if (aub) { var aa = aub.getAttribute('data-au'); if (aa === 'refresh') loadAutos(); else autoDo({ act: aa, id: aub.getAttribute('data-id'), to: (document.getElementById('sjAuTo') || {}).value || '' }); return; }
-    var tb = t.closest('[data-tab]'); if (tb) { if (tb.hasAttribute('data-tpl')) S.tplK = tb.getAttribute('data-tpl'); S.tab = tb.getAttribute('data-tab'); S.msg = ''; S.acctMsg = ''; S.opsMsg = ''; render(); if (S.tab === 'inventory') { loadStatus(); loadSync(); loadMaps(); } if (S.tab === 'insights') { if (S.sub === 'ux') loadUx(); if (S.sub === 'pop') loadPop(); } if (S.tab === 'posthog') loadPH(); if (S.tab === 'emails') loadEmailInfo(); if (S.tab === 'promos') { loadPromos(); loadPcat(); } if (S.tab === 'pricing') { loadOrdersIfStale(); loadPricing(); } if (S.tab === 'team') loadTeam(); if (S.tab === 'pages') loadPages(); if (S.tab === 'settings' && !S.status) loadStatus(); if (S.tab === 'settings') post('admin_import', { act: 'status' }).then(function (j) { if (j.ok) { S.imp = j; if (S.tab === 'settings') render(); } }).catch(function () {}); if (S.tab === 'customers') loadCarts(); if (S.tab === 'accounts') loadAccts(); if (S.tab === 'companies') loadCos(); if (S.tab === 'autos') loadAutos(); if (['orders', 'follow', 'customers', 'settings', 'outbox', 'emails'].indexOf(S.tab) >= 0) { loadOrdersIfStale(); if (S.tab === 'settings' && S.role === 'owner') post('admin_api_status').then(function (j) { if (j.ok) { S.apiStatus = j; render(); } }).catch(function () {}); } return; }
+    var tb = t.closest('[data-tab]'); if (tb) { if (tb.hasAttribute('data-tpl')) S.tplK = tb.getAttribute('data-tpl'); S.tab = tb.getAttribute('data-tab'); S.msg = ''; S.acctMsg = ''; S.opsMsg = ''; if (tb.hasAttribute('data-sjf')) sjxApplyF(tb.getAttribute('data-sjf')); render(); if (S.tab === 'inventory') { loadStatus(); loadSync(); loadMaps(); } if (S.tab === 'insights') { if (S.sub === 'ux') loadUx(); if (S.sub === 'pop') loadPop(); } if (S.tab === 'posthog') loadPH(); if (S.tab === 'emails') loadEmailInfo(); if (S.tab === 'promos') { loadPromos(); loadPcat(); } if (S.tab === 'pricing') { loadOrdersIfStale(); loadPricing(); } if (S.tab === 'team') loadTeam(); if (S.tab === 'pages') loadPages(); if (S.tab === 'settings' && !S.status) loadStatus(); if (S.tab === 'settings') sjxJobsLoad(); if (S.tab === 'settings') post('admin_import', { act: 'status' }).then(function (j) { if (j.ok) { S.imp = j; if (S.tab === 'settings') render(); } }).catch(function () {}); if (S.tab === 'customers') loadCarts(); if (S.tab === 'accounts') loadAccts(); if (S.tab === 'companies') loadCos(); if (S.tab === 'autos') loadAutos(); if (['orders', 'follow', 'customers', 'settings', 'outbox', 'emails'].indexOf(S.tab) >= 0) { loadOrdersIfStale(); if (S.tab === 'settings' && S.role === 'owner') post('admin_api_status').then(function (j) { if (j.ok) { S.apiStatus = j; render(); } }).catch(function () {}); } return; }
     var vmb = t.closest('[data-vm]'); if (vmb && !vmb.disabled) { var va = vmb.getAttribute('data-vm'), vid = vmb.getAttribute('data-id'), vd = vmb.getAttribute('data-donor') || ''; if (va === 'undo') vmSet(vid, '', 'undo'); else vmSet(vid, vd, 'set', va === 'use' || (va === 'flip' && vmb.getAttribute('data-use') === '1')); return; }
     if (t.closest('[data-a="mbtest"]')) { MB.msg = 'Sending…'; render(); post('admin_mailbox', { act: 'test' }).then(function (j) { MB.msg = j.ok ? 'Test sent — check your inbox (and that a reply comes back to you).' : (j.error || 'Not sent.'); render(); }).catch(function () {}); return; }
     if (t.closest('[data-a="mbclear"]')) { if (!confirm('Unlink your inbox? Emails will go out from the company address only.')) return; post('admin_mailbox', { act: 'set', email: '' }).then(function (j) { if (j.ok) { MB.d = j; MB.msg = 'Inbox unlinked.'; } render(); }).catch(function () {}); return; }
@@ -1792,6 +1796,302 @@
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root && root.style.display !== 'none') close(); });
   (function () { var m = String(window.__sjSetupHash || location.hash).match(/sjsetup=([a-z0-9._-]+)\.([A-Za-z0-9-]+)/); window.__sjSetupHash = ''; if (!m) return; S.loginUser = m[1]; S.prefillCode = m[2]; S.stage = 'setup'; S.token = null; try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) {} setTimeout(open, 600); })();
+
+  /* ===== ADMINFIX (commit A) · "things she could miss" — helpers used by the replacements in adminfix_patch.py =====
+     Lives inside the admin tool's own closure (it reads S, BD, AC, VD, render, post, has, esc, N, $). Ids/classes start "sjx". */
+  (function () { var st = document.createElement('style'); st.textContent = [
+    '#sjA .sjxcap{font-size:11px;line-height:1.4;color:#5B5470;font-weight:400;letter-spacing:0;text-transform:none;margin-top:5px}',
+    '#sjA h2 + .sjxcap{margin:-7px 0 12px}',
+    '#sjA .kpis + .sjxcap{margin:-8px 0 16px}',
+    '#sjA button.kpi{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:0;transition:border-color .15s,background .15s}',
+    '#sjA .kpis.sjxk{grid-template-columns:repeat(auto-fit,minmax(168px,1fr))}',
+    '#sjA button.kpi:hover{background:#FAF8FC;border-color:#6d497e;border-top-color:#261d3d}',
+    '#sjA button.kpi .go{display:block;margin-top:8px;font-size:10px;font-weight:700;letter-spacing:1.2px;color:#6d497e}',
+    '#sjA :focus-visible{outline:2px solid #6d497e;outline-offset:2px}',
+    '#sjA .tabs .cnt.co{background:#fff;color:#261d3d;border:1px solid #6d497e;margin-left:4px;white-space:nowrap;font-size:9px;letter-spacing:.6px;padding:1px 5px}',
+    '#sjA .tabs .cnt + .cnt.co{margin-left:4px}',
+    '#sjA .sjxtodo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}',
+    '#sjA .sjxtodo .it{display:block;text-align:left;font:inherit;cursor:pointer;background:#fff;border:1px solid #BAAEC6;padding:12px 14px;color:#261d3d;min-width:0}',
+    '#sjA .sjxtodo .it:hover{border-color:#261d3d;background:#FAF8FC}',
+    '#sjA .sjxtodo .it b{display:block;font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}',
+    '#sjA .sjxtodo .it .t{display:block;font-size:10px;font-weight:700;letter-spacing:1.3px;margin-top:5px}',
+    '#sjA .sjxtodo .it.zero{opacity:.6}#sjA .sjxtodo .it.zero b{color:#6B6478}',
+    '#sjA .sjxtodo .it.bad{border-color:#C8554F}#sjA .sjxtodo .it.bad b,#sjA .sjxtodo .it.bad .t{color:#B3261E}',
+    '#sjA #sjAcD,#sjA #sjCoD{scroll-margin-top:120px}#sjA #sjAcD:focus,#sjA #sjCoD:focus{outline:0}',
+    '#sjA .sjxopen{box-shadow:0 0 0 2px #6d497e}',
+    /* account panel: columns keep their own text; the approve form's boxes stay inside their column */
+    '#sjA .sjxroute>div{min-width:0;overflow-wrap:anywhere;white-space:normal}#sjA .sjxroute b{display:block;white-space:normal}',
+    '#sjA form[data-acf=approve]{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important}',
+    '#sjA form[data-acf=approve] label{min-width:0}#sjA form[data-acf=approve] .in{width:100%;min-width:0}',
+    '#sjA form[data-acf=approve] label.sjxchk{white-space:nowrap;align-self:center;min-height:38px}',
+    /* chart dates: a label may run past its own narrow column instead of being cut */
+    '#sjA .axis span{overflow:visible;white-space:nowrap;text-align:left}',
+    '@media(max-width:760px){#sjA .top [data-a=refresh]{display:inline-block;order:-1;border-color:#C9CDD2}#sjA .top [data-a=tour]{display:none}#sjA #sjAcD,#sjA #sjCoD{scroll-margin-top:150px}}'
+  ].join('\n'); document.head.appendChild(st); })();
+
+  var SJX_NEWCO = ['Awaiting account', 'Awaiting approval'];
+  function sjxOrders() { return (S.ops && S.ops.orders) || []; }
+  /* requests with status New (orders, stone questions and sourcing forms) */
+  function sjxNew() { return sjxOrders().filter(function (x) { return x.status === 'New'; }).length; }
+  /* requests from companies that have no approved account yet: they never reach New until the account is approved */
+  function sjxNewCo() { return sjxOrders().filter(function (x) { return SJX_NEWCO.indexOf(x.status) >= 0; }).length; }
+  function sjxOutbox() { return ((S.ops && S.ops.outbox) || []).filter(function (x) { return x.status === 'Pending'; }).length; }
+  function sjxApps() { return AC.counts ? (AC.counts.review || 0) : 0; }
+  /* failed sends: rows ending FAILED in the email log the Orders reply already carries (its newest 150 lines) + Outbox emails marked Failed.
+     Once SCHEDULED JOBS & FAILURES has loaded, its own list (newest 30 failures) is used instead when it is longer. */
+  function sjxFails() {
+    var n = 0, o = S.ops;
+    if (o) { (o.emails || []).forEach(function (r) { if (/FAILED/.test(String(r[7] || ''))) n++; }); (o.outbox || []).forEach(function (x) { if (x.status === 'Failed') n++; }); }
+    if (S.jobs && S.jobs.emailsFailed && S.jobs.emailsFailed.length > n) n = S.jobs.emailsFailed.length;
+    return n;
+  }
+  function sjxPl(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  /* left-menu badge. ORDERS shows two numbers: New, and new-company requests with their own label */
+  function sjxCnt(t) {
+    if (t[0] === 'orders' && S.ops) { var a = sjxNew(), b = sjxNewCo(); return (a ? '<span class="cnt" title="' + sjxPl(a, 'new request', 'new requests') + ' to reply to">' + a + '</span>' : '') + (b ? '<span class="cnt co' + (a ? '' : ' solo') + '"' + (a ? '' : ' style="margin-left:auto"') + ' title="New company requests: ' + b + ' waiting for the company’s account">' + b + ' NEW CO.</span>' : ''); }
+    return t[2] ? '<span class="cnt">' + t[2] + '</span>' : '';
+  }
+  /* HOME · the box of open work (was "TODAY"). Every number says what it counts. */
+  function sjxTodo() {
+    var o = S.ops; if (!o) return '';
+    var it = function (n, label, cap, tab, f, bad) { return '<button class="it' + (n ? '' : ' zero') + (bad && n ? ' bad' : '') + '" data-tab="' + tab + '"' + (f ? ' data-sjf="' + f + '"' : '') + '><b>' + n + '</b><span class="t">' + label + '</span><span class="sjxcap">' + cap + '</span></button>'; };
+    var nw = sjxNew(), nc = sjxNewCo(), rd = o.waitlist.filter(function (w) { return w.status === 'Available'; }).length, ob = sjxOutbox(), fl = sjxFails();
+    var obFail = (o.outbox || []).some(function (x) { return x.status === 'Failed'; });
+    var h = it(nw, nw === 1 ? 'NEW REQUEST TO REPLY TO' : 'NEW REQUESTS TO REPLY TO', 'Orders, stone questions and sourcing forms with status New', 'orders', 'ordf=New') +
+      it(nc, nc === 1 ? 'NEW COMPANY REQUEST' : 'NEW COMPANY REQUESTS', 'Waiting for the company’s account. They are not in NEW until the account is approved', 'orders', 'ordf=newco') +
+      (has('requests') ? it(sjxApps(), sjxApps() === 1 ? 'APPLICATION WAITING' : 'APPLICATIONS WAITING', 'New accounts ready for your decision', 'accounts', '') : '') +
+      it(ob, ob === 1 ? 'EMAIL WAITING IN OUTBOX' : 'EMAILS WAITING IN OUTBOX', 'Not sent until someone approves them', 'outbox', 'obf=Pending') +
+      it(fl, fl === 1 ? 'EMAIL FAILED TO SEND' : 'EMAILS FAILED TO SEND', fl ? 'In the newest 150 emails. Open the list and look for FAILED' : 'None in the newest 150 emails', obFail ? 'outbox' : 'follow', obFail ? 'obf=Failed' : 'scroll=EMAILS SENT', true) +
+      it(rd, rd === 1 ? 'BUYER TO FOLLOW UP' : 'BUYERS TO FOLLOW UP', 'A stone they asked about is available again', 'follow', '') +
+      (S.sync && S.sync.issues && S.sync.issues.length ? it(S.sync.issues.length, S.sync.issues.length === 1 ? 'SHEET VALUE NEEDS CLARIFYING' : 'SHEET VALUES NEED CLARIFYING', 'New words in the inventory sheet the page cannot place', 'inventory', '', true) : '') +
+      (S.sync && S.sync.health !== 'ok' ? '<button class="it bad" data-tab="inventory"><b style="font-size:16px;line-height:1.6">' + esc(S.sync.health).toUpperCase() + '</b><span class="t">INVENTORY SYNC</span><span class="sjxcap">The page may show stones that are sold</span></button>' : '');
+    return '<div class="card" style="grid-column:1/-1;border-color:' + (nw || nc || rd || ob || fl ? '#6d497e' : '#E3DDEA') + '"><h2>WAITING FOR YOU</h2><div class="sjxcap">Everything still open, of any age · from the Orders list, the Outbox and New accounts · as of ' + sjxAgo() + '</div><div class="sjxtodo">' + h + '</div></div>';
+  }
+  function sjxAgo() { var t = S.opsAt; if (!t) return 'the last time this browser loaded it'; var m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m === 1 ? '1 minute ago' : m < 60 ? m + ' minutes ago' : Math.round(m / 60) + ' h ago'; }
+  /* TODAY · one more tile, beside "NEW · CALL THEM" */
+  function sjxNewCoTile(tile) { return S.ops ? tile(sjxNewCo(), 'NEW COMPANY REQUESTS', 'newco') : ''; }
+  /* the 10 visitor numbers: each one says its time window and where it comes from, and opens the section that explains it */
+  function sjxKpis(d) {
+    var k = d.kpis, W = 'last ' + S.days + ' days · ';
+    var t = [
+      [N(k.sessions), 'VISITS <span class="was">sessions</span>', W + 'page opens, includes your team', 'insights', 'sub=usage'],
+      [N(k.visitors), 'UNIQUE VISITORS', W + 'different browsers, includes your team', 'insights', 'sub=usage'],
+      [k.returningPct + '%', 'RETURNING', W + 'share of visits from a browser seen before', 'insights', 'sub=usage'],
+      [k.avgMinutes + ' min', 'AVG TIME ON PAGE', W + 'until the tab is first hidden', 'insights', 'sub=usage'],
+      [k.bouncePct + '%', 'LEFT WITHOUT SEARCHING', W + 'visits with no search, filter or stone opened', 'insights', 'sub=usage'],
+      [N(k.searches), 'SEARCHES TYPED', W + 'the search box only, not filters', 'insights', 'sub=search'],
+      [k.zeroSearchPct + '%', 'SEARCHES WITH 0 RESULTS', W + 'share of typed searches', 'insights', 'sub=search'],
+      [N(k.orders), 'ORDER REQUESTS', W + 'visits where send was pressed on the site. The Orders list is the true count', has('requests') || salesOnly() ? 'orders' : '', 'ordf=all'],
+      [$(k.orderValue), 'REQUESTED VALUE', W + 'cart totals when send was pressed. Not sales', has('requests') || salesOnly() ? 'orders' : '', 'ordf=all'],
+      [N(k.sourcing), 'SOURCING REQUESTS', W + 'sourcing forms received', has('requests') || salesOnly() ? 'orders' : '', 'ordf=sourcing']];
+    return '<div class="kpis sjxk">' + t.map(function (x) { var inner = '<div class="v">' + x[0] + '</div><div class="l">' + x[1] + '</div><div class="sjxcap">' + x[2] + '</div>'; var same = S.tab === x[3] && (x[3] !== 'insights' || (S.sub || 'usage') === x[4].slice(4)); return x[3] && !same ? '<button class="kpi" data-tab="' + x[3] + '" data-sjf="' + x[4] + '" title="Open the section that explains this number">' + inner + '</button>' : '<div class="kpi">' + inner + '</div>'; }).join('') + '</div>';
+  }
+  /* a link that carries a filter with it: read right after the tab is switched, before the screen is drawn */
+  function sjxApplyF(f) {
+    String(f || '').split(';').forEach(function (p) { var i = p.indexOf('='); if (i < 0) return; var k = p.slice(0, i), v = p.slice(i + 1);
+      if (k === 'ordf') { S.ordF = v; S.ordQ = ''; } else if (k === 'sub') S.sub = v; else if (k === 'obf') S.obF = v; else if (k === 'acf') AC.f = v; else if (k === 'scroll') S.sjxScroll = v; });
+  }
+  /* opened account / company: bring the panel into view and put the keyboard on it, so the click never looks dead */
+  function sjxReveal(id) {
+    var go = function () { var d = document.getElementById(id); if (!d || !root) return; d.setAttribute('tabindex', '-1'); d.classList.add('sjxopen'); try { d.scrollIntoView({ block: 'start' }); } catch (e) {} try { d.focus({ preventScroll: true }); } catch (e) {} };
+    S.sjxFocus = id; S.sjxFocusAt = Date.now(); go(); setTimeout(go, 60);
+  }
+  /* captions: the time window and the source under every number and chart on HOME, INSIGHTS, POSTHOG, TODAY and ORDERS */
+  function sjxCapFor(title) {
+    var W = 'last ' + S.days + ' days · ', T = String(title || '').toUpperCase();
+    if (S.tab === 'posthog') return W + 'PostHog, a separate tracker · up to 15 min old · your team left out';
+    if (S.tab === 'insights' && S.sub === 'ux') return W + 'page-use tracking · your team left out';
+    if (S.tab === 'insights' && S.sub === 'pop') return 'last 45 days · visitor tracking, includes your team';
+    if (/WHAT TO BUY/.test(T)) return W + 'from searches, filters and stone views · includes your team';
+    if (/SEARCHES/.test(T)) return W + 'the search box only · includes your team';
+    if (/CLICKS? VS|VS WHAT YOU STOCK/.test(T)) return W + 'dark = buyer clicks · silver = stones in stock right now';
+    if (/TIME OF DAY|DAY OF WEEK/.test(T)) return W + 'when visits start, Los Angeles time · includes your team';
+    if (/EXIT LOG/.test(T)) return W + 'from the note the page sends when a buyer leaves';
+    if (/FILTER|COMBOS|SORTS|MOST PICKED/.test(T)) return W + 'filter and sort clicks, not people · includes your team';
+    return W + 'site visits, includes your team';
+  }
+  function sjxAfterRender() {
+    if (!root || !S.token) return; var wrap = root.querySelector('.wrap'); if (!wrap) return;
+    var cap = function (txt) { var c = document.createElement('div'); c.className = 'sjxcap'; c.textContent = txt; return c; };
+    if (S.tab === 'overview' || S.tab === 'insights' || S.tab === 'posthog') {
+      [].forEach.call(wrap.querySelectorAll('.card > h2, .card > div > h2'), function (h) { if (h.closest('.sjxnocap') || (h.nextElementSibling && h.nextElementSibling.classList.contains('sjxcap')) || /^WAITING FOR YOU/.test(h.textContent)) return; var card = h.closest('.card'); if (!card || card.querySelector('form, input, textarea, select')) return; h.parentNode.insertBefore(cap(sjxCapFor(h.textContent)), h.nextSibling); });
+      [].forEach.call(wrap.querySelectorAll('.kpi'), function (k) { if (k.querySelector('.sjxcap') || k.closest('.sjxnocap')) return; k.appendChild(cap(sjxCapFor(''))); });
+    }
+    if (S.tab === 'today') { var h2 = wrap.querySelector('.card > div > h2, .card > h2'); if (h2 && /WHAT NEEDS YOU/.test(h2.textContent) && !wrap.querySelector('.sjxcap')) { var c1 = cap('Everything still open, of any age · from the Orders list (its newest 600) · NEW leaves out new-company requests, they have their own number'); c1.style.margin = '6px 0 0'; h2.parentNode.parentNode.insertBefore(c1, h2.parentNode.nextSibling); } }
+    if (S.tab === 'orders') { var ks = wrap.querySelector('.kpis'); if (ks && !(ks.nextElementSibling && ks.nextElementSibling.classList.contains('sjxcap'))) ks.parentNode.insertBefore(cap('From the Orders list (its newest 600 by last change), any age · as of ' + sjxAgo() + ' · NEW COMPANY REQUESTS wait for an account and are not in NEW'), ks.nextSibling); }
+    if (S.sjxScroll) { var want = S.sjxScroll; var hit = [].filter.call(wrap.querySelectorAll('h2'), function (h) { return h.textContent.toUpperCase().indexOf(want) >= 0; })[0]; if (hit) { S.sjxScroll = ''; setTimeout(function () { try { hit.scrollIntoView({ block: 'start' }); } catch (e) {} }, 40); } }
+    /* a list that finishes loading redraws the screen: the opened panel keeps the keyboard (for 4 s, and only if nothing else has it) */
+    if (S.sjxFocus && Date.now() - (S.sjxFocusAt || 0) < 4000 && (!document.activeElement || document.activeElement === document.body)) { var fp = document.getElementById(S.sjxFocus); if (fp) { fp.setAttribute('tabindex', '-1'); fp.classList.add('sjxopen'); try { fp.focus({ preventScroll: true }); } catch (e) {} } }
+    var rb = root.querySelector('.top [data-a=refresh]'); if (rb && S.opsAt) rb.title = 'Orders list loaded ' + sjxAgo() + '. Nothing updates by itself.';
+  }
+  /* AUTOMATION & SETTINGS: the jobs-and-failures list loads with the section; its heading says how many emails failed */
+  function sjxJobsLoad() { if (S.jobs || S.sjxJobsBusy || !has('requests')) return; S.sjxJobsBusy = true; post('admin_jobs').then(function (j) { S.sjxJobsBusy = false; if (j && j.ok) { S.jobs = j; if (S.tab === 'settings' || S.tab === 'overview') render(); } }).catch(function () { S.sjxJobsBusy = false; }); }
+  function sjxFailNote() { var n = sjxFails(); return S.ops || S.jobs ? ' <span class="pill" style="' + (n ? 'border-color:#C8554F;color:#B3261E' : '') + '">' + (n ? sjxPl(n, 'EMAIL', 'EMAILS') + ' FAILED TO SEND' : 'NO FAILED EMAILS') + '</span>' : ''; }
+  /* ACCOUNT MANAGER: the known team logins as suggestions, so a typo is less likely */
+  function sjxRepList() { var u = (S.ops && S.ops.users) || VD.users || []; return '<datalist id="sjxReps">' + u.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>'; }
+
+
+  /* ===== ADMINHOME (commit B) · new HOME + six-group menu — used by the replacements in adminhome_patch.py =====
+     Needs ADMINFIX (commit A) above it: it reads sjxNew / sjxNewCo / sjxOutbox / sjxApps / sjxFails / sjxAgo / sjxPl.
+     Ids/classes start "sjb". Drop this file and adminhome_patch.py (two lines in build.py) and the admin is back to commit A. */
+  (function () { var st = document.createElement('style'); st.textContent = [
+    '#sjA .tabs button i,#sjA .was{font-style:normal;font-weight:500;font-size:9.5px;letter-spacing:.3px;text-transform:lowercase;color:#857C96;margin-left:6px;white-space:nowrap}',
+    '#sjA .top .was{color:#B4ABC2}#sjA h2 .was{font-size:10.5px;letter-spacing:.4px}',
+    '#sjA .tabs button .lbl{min-width:0}#sjA .tabs button .lbl i{display:block;margin:2px 0 0}',
+    '#sjA .tabs .grp{color:#6B6478}',
+    '#sjA .sjbsw{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #E3DDEA}',
+    '#sjA .sjbupd{font-weight:500;letter-spacing:.4px;margin-left:6px;color:#C9CDD2}',
+    '#sjA .sjbh{margin:0 0 16px}#sjA .sjbh h1{font-family:var(--font-display,inherit);font-size:16px;letter-spacing:3px;font-weight:800;margin:0 0 4px;color:#261d3d}#sjA .sjbh p{margin:0;font-size:14px;color:#5B5470}',
+    '#sjA .sjbnow{background:#261d3d;color:#E9E6EE;border-top:3px solid #C9CDD2;padding:20px 20px 18px;margin-bottom:26px}',
+    '#sjA .sjbnow h2{color:#E9E6EE;letter-spacing:3px;margin:0 0 4px}#sjA .sjbnow .sub{font-size:12px;color:#C9C2D6;margin-bottom:14px}',
+    '#sjA .sjbboxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}',
+    '#sjA .sjbbox{background:#3f2a57;border:1px solid #6d497e;padding:16px 16px 14px;display:flex;flex-direction:column;min-width:0}',
+    '#sjA .sjbbox .n{font-family:var(--font-display,inherit);font-size:42px;line-height:1;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}',
+    '#sjA .sjbbox .t{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#fff;margin:10px 0 6px}',
+    '#sjA .sjbbox .w{font-size:13px;line-height:1.45;color:#DDD6E8;flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}#sjA .sjbbox .w b{color:#fff;font-weight:700;white-space:normal}',
+    '#sjA .sjbbox .go{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}',
+    '#sjA .sjbbox .go button{background:none;border:0;padding:6px 0;color:#fff;font-size:10px;font-weight:800;letter-spacing:1.5px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#C9CDD2}',
+    '#sjA .sjbbox .go button:hover{color:#C9CDD2}#sjA .sjbnow :focus-visible{outline-color:#C9CDD2}',
+    '#sjA .sjbbox.zero{background:transparent;border-color:#4d3a66}#sjA .sjbbox.zero .n{color:#9A8FB0}#sjA .sjbbox.zero .t{color:#C9C2D6}#sjA .sjbbox.zero .w{color:#B4ABC2}#sjA .sjbbox.zero .go button{color:#C9C2D6}',
+    '#sjA .sjbbox.bad{border-color:#E9A29D}#sjA .sjbbox.bad .n{color:#FFD9D6}',
+    '#sjA .sjbalso{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:12px;color:#C9C2D6}',
+    '#sjA .sjbalso button{background:none;border:1px solid #6d497e;color:#E9E6EE;font-size:10px;font-weight:700;letter-spacing:1.2px;padding:7px 10px;cursor:pointer}#sjA .sjbalso button:hover{background:#3f2a57}#sjA .sjbalso button.bad{border-color:#E9A29D;color:#FFD9D6}',
+    '#sjA .sjbsec{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 10px}#sjA .sjbsec h2{margin:0}#sjA .sjbsec span{font-size:12px;color:#5B5470}',
+    '#sjA .sjbreq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:26px}',
+    '#sjA .sjbreq .kpi .v{font-size:30px}#sjA .sjbreq .kpi .d{font-size:13px;color:#261d3d;margin-top:8px;line-height:1.4}',
+    '#sjA .sjbfun{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid #E3DDEA;margin-bottom:8px}',
+    '#sjA .sjbfun>div{padding:16px 16px 14px;border-left:1px solid #EFE9F4;min-width:0}#sjA .sjbfun>div:first-child{border-left:0}',
+    '#sjA .sjbfun .v{font-family:var(--font-display,inherit);font-size:24px;font-weight:800;color:#261d3d;font-variant-numeric:tabular-nums}',
+    '#sjA .sjbfun .l{font-size:10px;font-weight:700;letter-spacing:1.4px;color:#5B5470;margin:4px 0 8px}',
+    '#sjA .sjbfun .bar i{background:#6d497e}#sjA .sjbfun .p{font-size:12px;color:#5B5470;margin-top:6px}',
+    '#sjA .sjbtwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-bottom:18px}',
+    '#sjA .sjbli{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #EFE9F4;font-size:14px;color:#261d3d}#sjA .sjbli:first-of-type{border-top:0}#sjA .sjbli b{font-variant-numeric:tabular-nums;white-space:nowrap}#sjA .sjbli span{min-width:0;overflow-wrap:anywhere}',
+    '#sjA .sjbmore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid #E3DDEA;padding-top:14px;font-size:13px;color:#5B5470}',
+    '@media(max-width:900px){#sjA .sjbfun{grid-template-columns:repeat(2,minmax(0,1fr))}#sjA .sjbfun>div{border-left:0;border-top:1px solid #EFE9F4}#sjA .sjbfun>div:first-child{grid-column:1/-1;border-top:0}}',
+    '@media(max-width:760px){#sjA .tabs button .lbl i{display:none}#sjA .tabs .grp{display:flex;align-items:center;flex:0 0 auto;padding:0 6px 0 12px;font-size:9px;white-space:nowrap;border-left:1px solid #E3DDEA}#sjA .sjbnow{padding:16px 12px}#sjA .sjbbox{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:10px;padding:12px 12px 8px}#sjA .sjbbox .n{font-size:34px;grid-row:1/4}#sjA .sjbbox .t{margin:2px 0 4px}#sjA .sjbbox .go{margin-top:4px}#sjA .sjbupd{display:none}}'
+  ].join('\n'); document.head.appendChild(st); })();
+
+  /* ---------- the menu: 21 sections in 6 numbered groups, in the order of a working day ---------- */
+  var SJB_GROUPS = [
+    ['1 · REQUESTS', ['orders', 'today', 'follow', 'vendors']],
+    ['2 · CUSTOMERS', ['accounts', 'customers', 'companies']],
+    ['3 · EMAIL', ['outbox', 'emails', 'autos']],
+    ['4 · STOCK & PRICES', ['inventory', 'promos', 'pricing', 'vmatch']],
+    ['5 · NUMBERS', ['insights', 'posthog']],
+    ['6 · SETUP', ['team', 'settings', 'pages']]];
+  /* one menu line that holds two old sections: the second one is reached from the switch at the top of the screen */
+  var SJB_MERGE = { emails: ['emails', 'autos'], promos: ['promos', 'pricing'], insights: ['insights', 'posthog'] };
+  var SJB_SWITCH = { emails: 'DESIGN & WORDING', autos: 'TIMING · WHAT SENDS BY ITSELF', promos: 'PROMOTIONS & SALE', pricing: 'PRICING · GROUPS · BUNDLES', insights: 'SITE TRACKING', posthog: 'POSTHOG' };
+  /* new plain label, with the old term kept small beside it */
+  var SJB_LABEL = { today: ['DEADLINES & SHIPPING', 'today'], vendors: ['JOBS & VENDORS', ''], accounts: ['NEW ACCOUNTS', 'kyc'], companies: ['COMPANIES & BUYING GROUPS', 'teams · rjo'], outbox: ['OUTBOX', 'approve emails'],
+    emails: ['EMAIL SETTINGS', 'design · automations'], promos: ['PRICES & PROMOS', 'promotions · pricing · bundles'], insights: ['VISITORS & DEMAND', 'insights · posthog'], settings: ['SETTINGS', 'automation'] };
+  function sjbHeadOf(id) { for (var k in SJB_MERGE) if (SJB_MERGE[k].indexOf(id) >= 0) return k; return id; }
+  function sjbMenu(T) {
+    var by = {}; T.forEach(function (t) { if (t[0] !== '_g') by[t[0]] = t; });
+    var lab = function (t) { var L = SJB_LABEL[t[0]]; if (t[0] === 'team' && S.role === 'owner') L = ['TEAM & LOGINS', 'security']; return L ? '<span class="lbl">' + L[0] + (L[1] ? '<i>' + L[1] + '</i>' : '') + '</span>' : t[1]; };
+    var out = [], all = {}; T.forEach(function (t) { all[t[0]] = 1; }); if (by.overview) out.push(['overview', 'HOME', sjbNeeds().total]);
+    SJB_GROUPS.forEach(function (g) {
+      var ids = g[1].filter(function (id) { return by[id]; }); if (!ids.length) return; out.push(['_g', g[0]]);
+      ids.forEach(function (id) { var t = by[id], head = sjbHeadOf(id); if (head !== id && all[head]) { out.push([id, t[1], 0, { hide: true }]); return; }
+        var n = t[2] || 0; (SJB_MERGE[id] || []).forEach(function (m) { if (m !== id && by[m]) n += by[m][2] || 0; }); out.push([id, lab(t), n]); delete by[id]; });
+    });
+    T.forEach(function (t) { if (t[0] !== '_g' && t[0] !== 'overview' && by[t[0]] && !out.some(function (o) { return o[0] === t[0]; })) out.push(t); });   /* anything not placed above stays reachable */
+    return out;
+  }
+  function sjbOn(id) { return S.tab === id || sjbHeadOf(S.tab) === id; }
+  function sjbSwitch() {
+    var head = sjbHeadOf(S.tab), m = SJB_MERGE[head]; if (!m) return '';
+    var have = m.filter(function (id) { return tabsFor().some(function (t) { return t[0] === id; }); }); if (have.length < 2) return '';
+    return '<div class="sjbsw">' + have.map(function (id) { return '<button class="b' + (S.tab === id ? ' pri' : '') + '" data-tab="' + id + '">' + SJB_SWITCH[id] + '</button>'; }).join('') + '</div>';
+  }
+
+  /* ---------- what needs her now ---------- */
+  function sjbNeeds() {
+    var O = sjxOrders(), o = S.ops || {};
+    var q = O.filter(function (x) { return x.status === 'New' && x.type === 'Question'; });
+    var nw = O.filter(function (x) { return x.status === 'New' && x.type !== 'Question'; });
+    var nc = O.filter(function (x) { return SJX_NEWCO.indexOf(x.status) >= 0; });
+    var ob = (o.outbox || []).filter(function (x) { return x.status === 'Pending'; });
+    var ac = (AC.list || []).filter(function (a) { return a.approval !== 'approved' && a.approval !== 'declined' && a.urgency >= 3; });
+    var r = { q: q, nw: nw, nc: nc, ob: ob, ac: ac, apps: sjxApps(), fails: sjxFails() };
+    r.total = S.ops ? nw.length + nc.length + r.apps + ob.length + q.length + r.fails : 0;
+    return r;
+  }
+  function sjbAge(ms) { var h = Math.round(ms / 3600e3); return h < 1 ? 'less than an hour' : h < 24 ? sjxPl(h, 'hour', 'hours') : sjxPl(Math.round(h / 24), 'day', 'days'); }
+  function sjbNow() {
+    var o = S.ops; if (!o) return '<div class="sjbnow"><h2>NEEDS YOU NOW</h2><div class="sub">' + (S.opsBusy || !(has('requests') || salesOnly()) ? (has('requests') || salesOnly() ? 'Loading the Orders list…' : 'Your login does not include requests.') : 'Not loaded yet. Press REFRESH.') + '</div></div>';
+    var R = sjbNeeds(), names = function (list, key) { var u = []; list.forEach(function (x) { var v = x[key] || x.email; if (v && u.indexOf(v) < 0) u.push(v); }); return u.length ? '<b>' + esc(u.slice(0, 2).join(' · ')) + '</b>' + (u.length > 2 ? ' and ' + (u.length - 2) + ' more' : '') : ''; };
+    var go = function (label, tab, f) { return '<button data-tab="' + tab + '"' + (f ? ' data-sjf="' + f + '"' : '') + '>' + label + '</button>'; };
+    var box = function (n, title, who, links, bad) { return '<div class="sjbbox' + (n ? '' : ' zero') + (bad && n ? ' bad' : '') + '"><div class="n">' + n + '</div><div class="t">' + title + '</div><div class="w">' + who + '</div><div class="go">' + links + '</div></div>'; };
+    var a = R.nw.length, b = R.nc.length, obFail = (o.outbox || []).some(function (x) { return x.status === 'Failed'; });
+    var oldest = R.ob.reduce(function (m, x) { return x.ts && x.ts < m ? x.ts : m; }, Date.now());
+    var h = box(a + b, 'NEW REQUESTS', a + b ? '<b>' + a + '</b> from buyers with an account<br><b>' + b + '</b> new company ' + (b === 1 ? 'request' : 'requests') + ', waiting for an account' : 'No new request is waiting.', go('OPEN NEW', 'orders', 'ordf=New') + (b ? go('OPEN NEW COMPANY', 'orders', 'ordf=newco') : '')) +
+      (has('requests') ? box(R.apps, 'ACCOUNTS TO DECIDE', R.apps ? (names(R.ac, 'company') || 'Applications ready for your decision.') : 'No application is waiting on you.', go('OPEN NEW ACCOUNTS', 'accounts', '')) : '') +
+      box(R.ob.length, 'EMAILS WAITING', R.ob.length ? 'Not sent until someone approves them. The oldest has waited ' + sjbAge(Date.now() - oldest) + '.' : 'The Outbox is clear.', go('OPEN OUTBOX', 'outbox', 'obf=Pending')) +
+      box(R.q.length, 'QUESTIONS TO ANSWER', R.q.length ? names(R.q, 'company') + (R.q.length === 1 && R.q[0].diamonds ? ' asked about ' + esc(R.q[0].diamonds) : ' asked about a stone') + '. They carry a QUESTION tag in NEW.' : 'No stone question is waiting.', go('OPEN QUESTIONS', 'orders', 'ordf=New')) +
+      box(R.fails, 'FAILED SENDS', R.fails ? 'In the newest 150 emails. Look for FAILED in the list, then send again.' : 'No email failed in the newest 150.', go('SEE THE LOG', obFail ? 'outbox' : 'follow', obFail ? 'obf=Failed' : 'scroll=EMAILS SENT'), true);
+    var c = (BD.d && BD.d.counts) || {}, rd = (o.waitlist || []).filter(function (w) { return w.status === 'Available'; }).length, also = [];
+    var chip = function (n, label, tab, f, bad) { if (n) also.push('<button' + (bad ? ' class="bad"' : '') + ' data-tab="' + tab + '"' + (f ? ' data-sjf="' + f + '"' : '') + '>' + n + ' ' + label + '</button>'); };
+    chip(c.overdue, 'PAST DEADLINE', 'today', '', true); chip(c.payClaimed, 'PAYMENT TO CONFIRM', 'today', ''); chip(c.ready, 'READY TO SHIP', 'today', ''); chip(c.toSign, 'WAITING FOR SIGNATURE', 'today', ''); chip(rd, rd === 1 ? 'BUYER TO FOLLOW UP' : 'BUYERS TO FOLLOW UP', 'follow', '');
+    if (S.sync && S.sync.issues && S.sync.issues.length) chip(S.sync.issues.length, S.sync.issues.length === 1 ? 'SHEET VALUE NEEDS CLARIFYING' : 'SHEET VALUES NEED CLARIFYING', 'inventory', '', true);
+    if (S.sync && S.sync.health !== 'ok') also.push('<button class="bad" data-tab="inventory">INVENTORY SYNC: ' + esc(S.sync.health).toUpperCase() + '</button>');
+    return '<div class="sjbnow"><h2>NEEDS YOU NOW</h2><div class="sub">Everything still open, of any age · from the Orders list, the Outbox and New accounts · loaded ' + sjxAgo() + '</div><div class="sjbboxes">' + h + '</div>' + (also.length ? '<div class="sjbalso"><span>Also open:</span>' + also.join('') + '</div>' : '') + '</div>';
+  }
+
+  /* ---------- requests, counted from the Orders list ---------- */
+  /* the list gives "Dec 3, 4:12 PM" (Los Angeles time, no year). Days ago = Los Angeles calendar days; a date that would be in the future belongs to last year. */
+  function sjbDaysAgo(str) {
+    var m = String(str || '').match(/^([A-Z][a-z]{2}) (\d{1,2})\b/); if (!m) return null; var mi = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(m[1]); if (mi < 0) return null;
+    var la; try { la = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()); } catch (e) { return null; }
+    var g = function (k) { return +(la.filter(function (p) { return p.type === k; })[0] || {}).value; }; var today = Date.UTC(g('year'), g('month') - 1, g('day')), d = Date.UTC(g('year'), mi, +m[2]);
+    if (d > today + 864e5) d = Date.UTC(g('year') - 1, mi, +m[2]);
+    return Math.round((today - d) / 864e5);
+  }
+  function sjbRequests() {
+    var o = S.ops; if (!o) return '';
+    var L = o.orders.filter(function (x) { return x.type !== 'Question' && x.type !== 'Sourcing'; }).map(function (x) { return { x: x, d: sjbDaysAgo(x.created) }; }).filter(function (r) { return r.d != null; });
+    var inD = function (a, b) { return L.filter(function (r) { return r.d >= a && r.d < b; }); };
+    var t0 = inD(0, 1).length, w = inD(0, 7), w0 = inD(7, 14).length, m = inD(0, 30), val = w.reduce(function (s, r) { return s + (Number(r.x.total) || 0); }, 0);
+    var cos = {}; m.forEach(function (r) { var k = String(r.x.email || r.x.company || '').toLowerCase(); if (k) cos[k] = r.x; });
+    var before = Object.keys(cos).filter(function (k) { var c = (o.customers || []).filter(function (c) { return String(c.email || '').toLowerCase() === k; })[0]; return c && c.orders > 1; }).length;
+    var stale = o.orders.filter(function (x) { return x.stale >= 2; }).length, dv = w.length - w0;
+    var tile = function (v, l, d, cap, tab, f) { return '<button class="kpi" data-tab="' + tab + '" data-sjf="' + f + '"><div class="v">' + v + '</div><div class="l">' + l + '</div><div class="d">' + d + '</div><div class="sjxcap">' + cap + '</div></button>'; };
+    return '<div class="sjbsec"><h2>REQUESTS</h2><span>from the Orders list, not from visitor tracking · orders only, questions and sourcing forms are left out</span></div><div class="sjbreq sjxnocap">' +
+      tile(N(t0), 'REQUESTS TODAY', '<b>' + w.length + '</b> in the last 7 days · ' + (dv > 0 ? '+' + dv : dv < 0 ? '−' + Math.abs(dv) : 'same as') + (dv ? ' vs' : '') + ' the 7 days before', 'today in Los Angeles', 'orders', 'ordf=all') +
+      tile($(val), 'REQUESTED · LAST 7 DAYS', 'Stones only, before shipping', 'what buyers asked for. Not sales', 'orders', 'ordf=all') +
+      tile(N(m.length), 'REQUESTS · LAST 30 DAYS', '<b>' + Object.keys(cos).length + '</b> ' + (Object.keys(cos).length === 1 ? 'company' : 'companies') + ' · <b>' + before + '</b> ' + (before === 1 ? 'has' : 'have') + ' ordered before', 'the list holds its newest 600', 'orders', 'ordf=all') +
+      tile(N(stale), stale === 1 ? 'REQUEST WAITING 2+ DAYS' : 'REQUESTS WAITING 2+ DAYS', 'New or Contacted, and nobody has replied yet', 'time to first reply is not recorded yet', 'orders', 'ordf=open') + '</div>';
+  }
+
+  /* ---------- visit → cart → request, and what buyers want (visitor tracking) ---------- */
+  function sjbFunnel(d) {
+    var W = 'last ' + S.days + ' days';
+    if (!d) return '<div class="sjbsec"><h2>VISIT → CART → REQUEST</h2><span>' + W + '</span></div><div class="muted" style="margin-bottom:26px">' + (S.busy ? 'Loading visitor numbers…' : 'Visitor numbers are not loaded yet. Press REFRESH.') + '</div>';
+    var f = d.funnel || [], f0 = (f[0] && f[0][1]) || 0, cart = (f[3] && f[3][1]) || 0, NAMES = ['VISITS', 'SEARCHED OR FILTERED', 'OPENED A STONE', 'ADDED TO CART', 'SENT A REQUEST'];
+    var pc = function (a, b) { return b ? Math.round(a / b * 100) + '%' : '—'; };
+    return '<div class="sjbsec"><h2>VISIT → CART → REQUEST</h2><span>' + W + ' · visitor tracking · includes your team · each step is counted on its own</span></div>' + (!f0 ? '<div class="note">No visits in this range yet.</div>' : '') +
+      '<div class="sjbfun">' + f.slice(0, 5).map(function (s, i) { var n = s[1] || 0; return '<div><div class="v">' + N(n) + '</div><div class="l">' + (NAMES[i] || esc(s[0]).toUpperCase()) + '</div><div class="bar"><i style="width:' + (f0 ? Math.max(1, Math.min(100, n / f0 * 100)) : 0) + '%"></i></div><div class="p">' + (i === 0 ? N(d.kpis.visitors) + ' different browsers' : i === 4 ? pc(n, f0) + ' of visits · ' + pc(n, cart) + ' of carts' : pc(n, f0) + ' of visits') + '</div></div>'; }).join('') + '</div>' +
+      '<div class="sjxcap" style="margin:0 0 26px">SENT A REQUEST counts presses of the send button on the site. The Orders list above is the true count.</div>';
+  }
+  function sjbWant(d) {
+    if (!d) return '';
+    var li = function (a, b) { return '<div class="sjbli"><span>' + a + '</span><b>' + b + '</b></div>'; };
+    var v = (d.viewed || []).slice(0, 5).map(function (s) { return li('<b>' + esc(s[0]) + '</b>' + (s[3] ? ' · ' + esc(String(s[3]).split(' · ')[0]) : '') + (s[2] && !/^in stock$/i.test(s[2]) ? ' · ' + esc(String(s[2]).toLowerCase()) : ''), N(s[1]) + (s[1] === 1 ? ' view' : ' views')); }).join('');
+    var miss = (d.searches || []).filter(function (s) { return s[2] > 0; }).map(function (s) { return ['“' + esc(s[0]) + '”', s[2]]; }).concat((d.zeroCombos || []).map(function (s) { return [esc(s[0]), s[1]]; })).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5);
+    var W = 'last ' + S.days + ' days';
+    return '<div class="sjbsec"><h2>WHAT BUYERS WANT</h2><span>' + W + ' · visitor tracking · includes your team</span></div><div class="sjbtwo sjxnocap">' +
+      '<div class="card"><h2>MOST VIEWED STONES</h2>' + (v || '<div class="muted">No stone has been opened in this range.</div>') + (v ? '<button class="link" data-tab="insights" data-sjf="sub=stones">See all stones</button>' : '') + '</div>' +
+      '<div class="card"><h2>SEARCHED FOR, NOT FOUND</h2>' + (miss.length ? miss.map(function (s) { return li(s[0], s[1] + (s[1] === 1 ? ' time' : ' times')); }).join('') : '<div class="muted">Every search and filter found a stone.</div>') + (miss.length ? '<button class="link" data-tab="insights" data-sjf="sub=search">See all searches and filters</button>' : '') + '</div></div>';
+  }
+  function sjbHome(d) {
+    var canOrders = has('requests') || salesOnly();
+    return '<div class="sjbh"><h1>HOME</h1><p>What needs you first. Then how the site is doing.</p></div>' + (canOrders ? sjbNow() + sjbRequests() : '') + sjbFunnel(d) + sjbWant(d) +
+      '<div class="sjbmore"><span>Buy and restock tips, visits per day, time on page, filters and shapes are in</span><button class="b" data-tab="insights" data-sjf="sub=usage">VISITORS & DEMAND</button></div>';
+  }
+  /* "REFRESH · 2 min ago": when the Orders list was last loaded; the text is kept current without redrawing the screen */
+  function sjbUpd() { var e = root && root.querySelector('#sjbUpd'); if (!e) return; var t = S.opsAt; if (!t) { e.textContent = ''; return; } var m = Math.round((Date.now() - t) / 60000); e.textContent = '· ' + (m < 1 ? 'JUST NOW' : m < 60 ? m + ' MIN AGO' : Math.round(m / 60) + ' H AGO'); }
+  setInterval(function () { try { sjbUpd(); } catch (e) {} }, 30000);
+
   if (/[?&]admin=1/.test(location.search)) setTimeout(open, 600);
 })();
 
