@@ -266,7 +266,7 @@
     if (has('requests')) T.push(['emails', 'EMAIL DESIGN'], ['autos', 'EMAIL AUTOMATIONS', AU.list ? AU.list.reduce(function (a, x) { return a + (x.pending || 0); }, 0) : 0], ['settings', 'AUTOMATION & SETTINGS']);
     if (has('inventory')) T.push(['pages', 'PAGE DESIGNS']);
     T.push(['team', S.role === 'owner' ? 'TEAM & SECURITY' : 'MY ACCOUNT']);
-    return T;
+    return sjbMenu(T);
   }
   var SUBS = [['usage', 'USAGE & DROP-OFF'], ['search', 'SEARCHES & FILTERS'], ['stones', 'STONES'], ['ux', 'PAGE UX'], ['pop', 'SMART SUGGESTIONS']];
   function subBar() { S.sub = S.sub || 'usage'; return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">' + SUBS.map(function (t) { return '<button class="b ' + (S.sub === t[0] ? 'pri' : '') + '" data-sub="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>'; }
@@ -274,11 +274,11 @@
     if (!root) return;
     if (!S.token || S.stage === 'enroll' || S.stage === 'first' || S.stage === 'email') { root.innerHTML = topBar() + (S.stage === 'email' ? emailView() : S.stage === 'first' ? firstView() : S.stage === 'enroll' ? enrollView() : S.stage === 'setup' ? setupView() : S.stage === 'recover' ? recoverView() : S.stage === 'forgot' ? forgotView() : S.stage === 'request' ? requestView() : loginView()); drawQR(); var f = root.querySelector('#sjA form input:not([disabled]):not([readonly])'); if (f) f.focus(); return; }
     var range = '<select data-a="days">' + [7, 30, 90, 365].map(function (d) { return '<option value="' + d + '"' + (S.days === d ? ' selected' : '') + '>Last ' + d + ' days</option>'; }).join('') + '</select>';
-    var extra = range + '<button class="b" data-a="tour" title="A 2-minute walk through every section">TAKE THE TOUR</button><button class="b" data-a="ksearch" title="Search everything (⌘K)">⌘K SEARCH</button><button class="b" data-a="rap" title="Rapaport price check">RAPNET</button><button class="b" data-a="refresh">REFRESH</button>' + (S.sheetUrl ? '<a class="b" style="display:flex;align-items:center;text-decoration:none" href="' + esc(S.sheetUrl) + '" target="_blank" rel="noopener">OPEN GOOGLE SHEET</a>' : '') + '<button class="b" data-a="logout">LOG OUT</button>';
+    var extra = range + '<button class="b" data-a="tour" title="A 2-minute walk through every section">TAKE THE TOUR</button><button class="b" data-a="ksearch" title="Search everything (⌘K)">⌘K SEARCH</button><button class="b" data-a="rap" title="Rapaport price check">PRICE CHECK<span class="was">rapnet</span></button><button class="b" data-a="refresh">REFRESH<span class="sjbupd" id="sjbUpd"></span></button>' + (S.sheetUrl ? '<a class="b" style="display:flex;align-items:center;text-decoration:none" href="' + esc(S.sheetUrl) + '" target="_blank" rel="noopener">OPEN GOOGLE SHEET</a>' : '') + '<button class="b" data-a="logout">LOG OUT</button>';
     var T = tabsFor().filter(function (t) { return t[0] !== '_g'; }); if (!T.some(function (t) { return t[0] === S.tab; })) S.tab = T[0][0];
-    root.innerHTML = topBar(extra) + '<div class="layout"><nav class="tabs">' + tabsFor().map(function (t) { return t[0] === '_g' ? '<div class="grp">' + t[1] + '</div>' : '<button data-tab="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '">' + t[1] + sjxCnt(t) + '</button>' + kView(); if (S.kOpen) renderK(); }).join('') + '</nav><div class="wrap">' + (S.msg ? '<div class="note">' + esc(S.msg) + '</div>' : '') + body() + '</div></div>';
+    root.innerHTML = topBar(extra) + '<div class="layout"><nav class="tabs">' + tabsFor().filter(function (t) { return !(t[3] && t[3].hide); }).map(function (t) { return t[0] === '_g' ? '<div class="grp">' + t[1] + '</div>' : '<button data-tab="' + t[0] + '" class="' + (sjbOn(t[0]) ? 'on' : '') + '">' + t[1] + sjxCnt(t) + '</button>' + kView(); if (S.kOpen) renderK(); }).join('') + '</nav><div class="wrap">' + (S.msg ? '<div class="note">' + esc(S.msg) + '</div>' : '') + body() + '</div></div>';
     try { var onTab = root.querySelector('.tabs button.on'); if (onTab && window.innerWidth <= 760) onTab.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {}
-    try { sjxAfterRender(); } catch (e) {}
+    try { sjxAfterRender(); } catch (e) {} try { sjbUpd(); } catch (e) {}
     tourDraw();
   }
   function loginView() {
@@ -436,7 +436,7 @@
       '<label class="muted" style="display:grid;gap:4px">MEMBER #<input class="in" name="groupNo" value="' + esc(a.groupNo || '') + '"></label>' +
       '<label class="muted" style="display:grid;gap:4px">BILL TO<select class="in" name="billTo"><option value=""' + (!a.billTo ? ' selected' : '') + '>' + (hasGrp && String(a.group).toUpperCase() === 'RJO' ? 'RJO (group billing)' : 'Customer') + '</option><option' + (a.billTo === 'Customer' ? ' selected' : '') + '>Customer</option><option' + (a.billTo === 'RJO' ? ' selected' : '') + '>RJO</option></select></label>';
     var appr = '<form data-acf="approve" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-top:14px;padding:12px;background:#F7F5FA;border:1px solid #E3DDEA">' +
-      '<label class="muted" style="display:grid;gap:4px">ACCOUNT # (ERP)<input class="in" name="accountNo" value="' + esc(a.accountNo || '') + '" placeholder="e.g. C-10021"></label>' +
+      '<label class="muted" style="display:grid;gap:4px">CUSTOMER NUMBER (ERP #)<input class="in" name="accountNo" value="' + esc(a.accountNo || '') + '" placeholder="e.g. C-10021"></label>' +
       '<label class="muted" style="display:grid;gap:4px">ACCOUNT MANAGER<input class="in" name="rep" list="sjxReps" autocomplete="off" placeholder="pick a team login" value="' + esc(a.rep || '') + '">' + sjxRepList() + '</label>' +
       '<label class="muted" style="display:grid;gap:4px">TERMS<select class="in" name="terms">' + ['COD', 'Net 15', 'Net 30', 'Net 60', 'Memo OK'].map(function (t) { return '<option' + (String(a.terms || 'COD').indexOf(t) === 0 ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label>' +
       '<label class="muted" style="display:grid;gap:4px">CREDIT LIMIT $ (blank = none)<input class="in" name="limit" inputmode="numeric" value="' + esc((String(a.terms || '').match(/\$([\d,]+)/) || ['', ''])[1].replace(/,/g, '')) + '" placeholder="e.g. 25000"></label>' +
@@ -623,7 +623,7 @@
     var orders = (c.orders || []).slice(0, 30).map(function (o) { return '<tr><td><b>#' + esc(o.ref) + '</b></td><td>' + esc(o.status) + '</td><td>' + esc(o.created) + '</td><td>' + esc(o.byName || o.by || '—') + '</td><td>' + esc(o.items) + '</td><td>' + (o.total ? '$' + Number(o.total).toLocaleString() : '') + '</td></tr>'; }).join('');
     var act = (c.activity || []).slice(0, 60).map(function (a) { return '<tr><td class="muted">' + esc(a.at) + '</td><td>' + esc(a.email) + '</td><td><b>' + esc(a.type) + '</b> ' + esc(a.detail || '') + '</td></tr>'; }).join('');
     return '<div class="card" id="sjCoD" style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><div><h2 style="margin-bottom:4px">' + esc(co.name) + '</h2><div class="muted">' + esc(co.id) + (co.domain ? ' · @' + esc(co.domain) : '') + ' · owner ' + esc(co.owner || '—') + ' · since ' + esc(co.since) + '</div><div style="margin-top:6px">' + acPill(co.approval) + ' ' + rjoPill(co) + (co.accountNo ? ' <span class="pill">ACCOUNT #' + esc(co.accountNo) + '</span>' : '') + '</div></div><button class="b" data-coclose="1">CLOSE</button></div>' +
-      '<form data-cof="set" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;align-items:end;margin-top:14px;padding:12px;background:#F7F5FA;border:1px solid #E3DDEA"><label class="muted" style="display:grid;gap:4px">LEGAL NAME<input class="in" name="name" value="' + esc(co.name) + '"></label><label class="muted" style="display:grid;gap:4px">EMAIL DOMAIN<input class="in" name="domain" value="' + esc(co.domain || '') + '" placeholder="yourstore.com"></label><label class="muted" style="display:grid;gap:4px">OWNER EMAIL<input class="in" name="owner" value="' + esc(co.owner || '') + '"></label><label class="muted" style="display:grid;gap:4px">ACCOUNT # (ERP)<input class="in" name="accountNo" value="' + esc(co.accountNo || '') + '"></label><label class="muted" style="display:grid;gap:4px">RJO MEMBER #<input class="in" name="rjo" value="' + esc(co.rjo || '') + '"></label><label class="muted" style="display:grid;gap:4px">RJO STATUS<select class="in" name="rjoStatus">' + ['', 'Active', 'On Hold', 'On Pause', 'Inactive'].map(function (x) { return '<option value="' + x + '"' + (x === (co.rjoStatus || '') ? ' selected' : '') + '>' + (x || '—') + '</option>'; }).join('') + '</select></label><label class="muted" style="display:grid;gap:4px">RJO TIER<input class="in" name="rjoTier" value="' + esc(co.rjoTier || '') + '"></label><label class="muted" style="display:grid;gap:4px;grid-column:1/-1">NOTES (internal)<input class="in" name="notes" value="' + esc(co.notes || '') + '"></label><div><button class="b pri"' + (CO.busy ? ' disabled' : '') + '>SAVE COMPANY</button> <span class="muted">RJO last updated ' + esc(co.rjoUpdated || '—') + '</span></div></form>' +
+      '<form data-cof="set" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;align-items:end;margin-top:14px;padding:12px;background:#F7F5FA;border:1px solid #E3DDEA"><label class="muted" style="display:grid;gap:4px">LEGAL NAME<input class="in" name="name" value="' + esc(co.name) + '"></label><label class="muted" style="display:grid;gap:4px">EMAIL DOMAIN<input class="in" name="domain" value="' + esc(co.domain || '') + '" placeholder="yourstore.com"></label><label class="muted" style="display:grid;gap:4px">OWNER EMAIL<input class="in" name="owner" value="' + esc(co.owner || '') + '"></label><label class="muted" style="display:grid;gap:4px">CUSTOMER NUMBER (ERP #)<input class="in" name="accountNo" value="' + esc(co.accountNo || '') + '"></label><label class="muted" style="display:grid;gap:4px">RJO MEMBER #<input class="in" name="rjo" value="' + esc(co.rjo || '') + '"></label><label class="muted" style="display:grid;gap:4px">RJO STATUS<select class="in" name="rjoStatus">' + ['', 'Active', 'On Hold', 'On Pause', 'Inactive'].map(function (x) { return '<option value="' + x + '"' + (x === (co.rjoStatus || '') ? ' selected' : '') + '>' + (x || '—') + '</option>'; }).join('') + '</select></label><label class="muted" style="display:grid;gap:4px">RJO TIER<input class="in" name="rjoTier" value="' + esc(co.rjoTier || '') + '"></label><label class="muted" style="display:grid;gap:4px;grid-column:1/-1">NOTES (internal)<input class="in" name="notes" value="' + esc(co.notes || '') + '"></label><div><button class="b pri"' + (CO.busy ? ' disabled' : '') + '>SAVE COMPANY</button> <span class="muted">RJO last updated ' + esc(co.rjoUpdated || '—') + '</span></div></form>' +
       '<form data-cof="rules" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:10px;padding:10px;background:#F7F5FA;border:1px solid #E3DDEA"><b style="font-size:11px;letter-spacing:1.4px">PURCHASING RULES</b><label class="muted" style="display:grid;gap:4px">BUYERS NEED THE OWNER’S OK ABOVE $<input class="in" name="limit" type="number" min="0" value="' + esc(co.limit || '') + '" placeholder="0 = none" style="width:140px"></label><label class="opt' + (co.requireApproval ? ' on' : '') + '" style="margin:0"><input type="checkbox" name="approval"' + (co.requireApproval ? ' checked' : '') + '><span><b>Every buyer order needs the owner’s OK</b></span></label><button class="b">SAVE RULES</button></form>' +
       '<h3 style="margin:16px 0 6px">PEOPLE · ' + (c.users || []).length + '</h3><div class="tw"><table><thead><tr><th>PERSON</th><th>ROLE</th><th></th></tr></thead><tbody>' + users + inv + '</tbody></table></div><div class="muted" style="margin-top:6px">Owner invites people, sets roles, sees every order · Buyer orders and sees company history · Viewer browses without prices. Changing a role here takes effect on their next page load.</div>' +
       '<form data-cof="move" style="display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-top:10px"><label class="muted" style="display:grid;gap:4px;flex:1;min-width:220px">MOVE A LOGIN INTO THIS COMPANY<input class="in" name="email" type="email" placeholder="their@email.com"></label><label class="muted" style="display:grid;gap:4px">AS<select class="in" name="role"><option value="buyer">Buyer</option><option value="viewer">Viewer</option><option value="owner">Owner</option></select></label><button class="b">MOVE</button></form>' +
@@ -636,7 +636,7 @@
     var rows = list.slice(0, 400).map(function (c) { return '<tr data-coopen="' + esc(c.id) + '" style="cursor:pointer' + (CO.cur && CO.cur.company && CO.cur.company.id === c.id ? ';background:#F3EEF7' : '') + '"><td><b>' + esc(c.name) + '</b><div class="muted">' + esc(c.domain ? '@' + c.domain : c.id) + ' · owner ' + esc(c.owner || '—') + '</div></td><td>' + acPill(c.approval) + '</td><td>' + c.users + '</td><td>' + (rjoPill(c) || '<span class="muted">—</span>') + '</td><td>' + esc(c.accountNo || '') + '</td><td class="muted">' + esc(c.since) + '</td></tr>'; }).join('');
     var rl = CO.rjoLast; var chips = [['all', 'ALL'], ['rjo', 'RJO MEMBERS'], ['hold', 'ON HOLD / PAUSE'], ['merged', 'MERGED']];
     return (CO.msg ? '<div class="note ' + (CO.err ? 'err' : 'ok') + '">' + esc(CO.msg) + '</div>' : '') +
-      '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h2 style="margin:0;flex:1">COMPANIES · TEAMS · RJO</h2><button class="b" data-co="refresh"' + (CO.busy ? ' disabled' : '') + '>REFRESH</button></div><div class="muted" style="margin-bottom:10px">One company → many logins. Each login has a role (Owner / Buyer / Viewer) that the company owner or you can change any time. Every order remembers which person placed it.</div>' +
+      '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h2 style="margin:0;flex:1">COMPANIES & BUYING GROUPS <span class="was">teams · rjo</span></h2><button class="b" data-co="refresh"' + (CO.busy ? ' disabled' : '') + '>REFRESH</button></div><div class="muted" style="margin-bottom:10px">One company → many logins. Each login has a role (Owner / Buyer / Viewer) that the company owner or you can change any time. Every order remembers which person placed it.</div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' + chips.map(function (x) { return '<button class="b' + (CO.f === x[0] ? ' pri' : '') + '" data-cof2="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '<input class="in" id="sjCoQ" placeholder="Search company, domain, owner, RJO #" value="' + esc(CO.q) + '" style="flex:1;min-width:200px"></div>' +
       (rows ? '<div class="tw"><table><thead><tr><th>COMPANY</th><th>STATUS</th><th>PEOPLE</th><th>RJO</th><th>ACCOUNT #</th><th>SINCE</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="muted">No companies yet — they appear as buyers create logins.</div>') + '</div>' +
       '<div class="card" style="margin-top:12px"><h2>RJO MEMBERSHIP · LIVE FROM THEIR EMAILS</h2><div class="muted" style="margin-bottom:8px">Tell it which RJO addresses send the membership supplements. Every day it reads new emails from them — the attached list (CSV/Excel) or the lists in the email itself (New members · On hold · Terminated · Reinstated) — and updates every member: new ones are recognised at signup without a KYC, on-hold/paused members get a friendly note and RJO checkout pauses, terminated ones lose the RJO path. Nothing else about their account changes. You can also drop a file here.</div>' +
@@ -675,7 +675,7 @@
     }).join('');
     return (AC.msg ? '<div class="note ' + (AC.err ? 'err' : 'ok') + '">' + esc(AC.msg) + '</div>' : '') +
       '<div class="kpis"><div class="kpi"><div class="v">' + (k.review || 0) + '</div><div class="muted">WAITING FOR APPROVAL</div></div><div class="kpi"><div class="v">' + (k.needsKyc || 0) + '</div><div class="muted">APPLICATION NOT FINISHED</div></div><div class="kpi"><div class="v">' + (k.refsWaiting || 0) + '</div><div class="muted">REFERENCES STILL OPEN</div></div><div class="kpi"><div class="v">' + (k.approved || 0) + '</div><div class="muted">APPROVED LOGINS</div></div></div>' +
-      '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h2 style="margin:0;flex:1">ACCOUNTS · KYC · REFERENCES</h2><button class="b" data-ac="jot"' + (AC.busy ? ' disabled' : '') + '>CHECK JOTFORM NOW</button><button class="b" data-ac="mc"' + (AC.busy ? ' disabled' : '') + '>PULL MAILCHIMP CLICKS</button><button class="b" data-ac="fun">' + (AC.fun ? 'HIDE FORM ANALYTICS' : 'FORM ANALYTICS') + '</button><button class="b" data-ac="ins">' + (AC.ins ? 'HIDE SIGNUP INSIGHTS' : 'SIGNUP INSIGHTS') + '</button><button class="b" data-ac="set">' + (AC.showSet ? 'HIDE SETTINGS' : 'SETTINGS') + '</button><button class="b" data-ac="reload">REFRESH</button></div>' +
+      '<div class="card"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px"><h2 style="margin:0;flex:1">NEW ACCOUNTS · REFERENCES <span class="was">kyc</span></h2><button class="b" data-ac="jot"' + (AC.busy ? ' disabled' : '') + '>CHECK JOTFORM NOW</button><button class="b" data-ac="mc"' + (AC.busy ? ' disabled' : '') + '>PULL MAILCHIMP CLICKS</button><button class="b" data-ac="fun">' + (AC.fun ? 'HIDE FORM ANALYTICS' : 'FORM ANALYTICS') + '</button><button class="b" data-ac="ins">' + (AC.ins ? 'HIDE SIGNUP INSIGHTS' : 'SIGNUP INSIGHTS') + '</button><button class="b" data-ac="set">' + (AC.showSet ? 'HIDE SETTINGS' : 'SETTINGS') + '</button><button class="b" data-ac="reload">REFRESH</button></div>' +
       '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">' + chips.map(function (c) { return '<button class="b' + (AF(c[0]) ? ' pri' : '') + '" data-acf2="' + c[0] + '">' + c[1] + (c[2] != null ? ' · ' + c[2] : '') + '</button>'; }).join('') + '<input class="in" id="sjAcQ" placeholder="Search company, email, account #" value="' + esc(AC.q) + '" style="flex:1;min-width:200px"></div>' +
       (rows ? '<div class="muted" style="margin-bottom:6px"><span style="color:#2F8F5B">●</span> ready for you &nbsp; <span style="color:#D9A400">●</span> waiting on references &nbsp; <span style="color:#C0392B">●</span> no reply — chase &nbsp; <span style="color:#C3CFCC">●</span> waiting on them · sorted by what needs you first</div><div class="tw"><table><thead><tr><th></th><th>COMPANY · CONTACT</th><th>NEXT FOR US</th><th>REFERENCES · LAST TOUCH</th><th>SINCE</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<div class="muted">Nobody here right now.</div>') + '</div>' +
       acctInsights() + acctFunnel() + acctSettings() + acctDetail();
@@ -765,7 +765,8 @@
     else if (k === 'refadd') acctDo({ act: 'ref_add', email: em, name: fd.name, company: fd.company, refEmail: fd.refEmail, refPhone: fd.refPhone, kind: fd.kind }, 'Reference added.');
     else if (k === 'settings') { var d = { act: 'settings', refsRequired: fd.refsRequired, remSetup1: fd.remSetup1, remSetup2: fd.remSetup2, remInfo1: fd.remInfo1, remInfo2: fd.remInfo2, remRef1: fd.remRef1, remRef2: fd.remRef2, remMax: fd.remMax, ackAuto: !!fd.ackAuto, refAuto: !!fd.refAuto, kycNudge: !!fd.kycNudge, kycNudgeDays: fd.kycNudgeDays, kycRemindDays: fd.kycRemindDays, refRemindDays: fd.refRemindDays, refGiveUpDays: fd.refGiveUpDays, refQuestions: String(fd.refQuestions || '').split('\n'), jotformId: fd.jotformId, kycUrl: fd.kycUrl, rewardOn: !!fd.rewardOn, rewardWhen: fd.rewardWhen || 'accept', rewardText: fd.rewardText || '' }; if (fd.jotKey) d.jotKey = fd.jotKey; if (fd.turnstileSite != null) d.turnstileSite = fd.turnstileSite; if (fd.turnstileSecret) d.turnstileSecret = fd.turnstileSecret; if (fd.twSid || fd.twTok || fd.twVsid) d.twilio = { sid: fd.twSid || null, token: fd.twTok || null, verifySid: fd.twVsid || null }; acctDo(d, 'Settings saved.'); }
   }, true);
-  function body() {
+  function body() { return sjbSwitch() + body0(); }
+  function body0() {
     if (S.tab === 'today') return todayView();
     if (S.tab === 'vendors') return vendorsView();
     if (S.tab === 'accounts') return acctView();
@@ -786,6 +787,7 @@
     if (S.tab === 'pages') return pagesView();
     if (S.tab === 'insights') { if (S.sub === 'ux') return subBar() + uxView(); if (S.sub === 'pop') return subBar() + popView(); }
     var d = S.data;
+    if (S.tab === 'overview') return sjbHome(d);
     if (!d) return (S.tab === 'insights' ? subBar() : '') + '<div class="muted">' + (S.busy ? 'Loading analytics…' : 'No analytics loaded yet. Press REFRESH.') + '</div>';
     if (S.tab === 'overview') return overview(d);
     if (S.tab === 'insights') return subBar() + (S.sub === 'search' ? searchView(d) : S.sub === 'stones' ? stones(d) : usage(d));
@@ -814,7 +816,7 @@
     var H = []; for (var i = 0; i < 24; i++) H.push(i === 0 ? '12a' : i < 12 ? i + 'a' : i === 12 ? '12p' : (i - 12) + 'p');
     var f = d.funnel, f0 = f[0][1] || 1;
     var fun = f.map(function (s, i) { var prev = i ? f[i - 1][1] : s[1]; var drop = i && prev ? Math.round((1 - s[1] / prev) * 100) : 0; return '<div class="row"><div><div class="lb">' + esc(s[0]) + (i ? ' <span class="pill">' + drop + '% drop</span>' : '') + '</div><div class="bar"><i style="width:' + (s[1] / f0 * 100) + '%"></i></div></div><div class="n">' + N(s[1]) + '</div></div>'; }).join('');
-    return kpis(d) + '<div class="grid"><div class="card" style="grid-column:1/-1"><h2>SESSIONS PER DAY</h2>' + dayChart(d) + '</div>' +
+    return kpis(d) + '<div class="grid"><div class="card" style="grid-column:1/-1"><h2>WHAT TO BUY / RESTOCK · RECOMMENDATIONS</h2>' + recList(d.recs) + '</div><div class="card" style="grid-column:1/-1"><h2>VISITS PER DAY <span class="was">sessions</span></h2>' + dayChart(d) + '</div>' +
       '<div class="card"><h2>TIME OF DAY (LOS ANGELES)</h2>' + cols(d.byHour, H, 3) + '</div><div class="card"><h2>DAY OF WEEK</h2>' + cols(d.byWeekday, ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], 1) + '</div>' +
       '<div class="card"><h2>FUNNEL</h2>' + fun + '</div><div class="card"><h2>HOW FAR EACH SESSION GOT</h2>' + bars(d.dropStage) + '</div>' +
       '<div class="card"><h2>LAST THING THEY DID BEFORE LEAVING</h2>' + bars(d.lastEvent.map(function (x) { return [EVN[x[0]] || x[0], x[1]]; })) + '</div><div class="card"><h2>LAST STEP (EXIT LOG)</h2>' + bars(d.lastStep) + '</div>' +
@@ -1022,7 +1024,7 @@
     if (S.opsMsg) h += '<div class="note ' + (S.opsErr ? 'err' : 'ok') + '">' + esc(S.opsMsg) + '</div>';
     var tabs = [['open', 'OPEN'], ['mine', 'MINE'], ['New', 'NEW'], ['newco', 'NEW COMPANY REQUESTS'], ['Awaiting account', 'AWAITING ACCOUNT'], ['Awaiting approval', 'AWAITING APPROVAL'], ['Contacted', 'CONTACTED'], ['Confirmed', 'CONFIRMED'], ['Paused', 'PAUSED'], ['In progress', 'IN PROGRESS'], ['Awaiting signature', 'AWAITING SIGNATURE'], ['Invoiced', 'INVOICED'], ['Payment claimed', 'PAYMENT REPORTED'], ['Paid', 'PAID'], ['Ready to ship', 'READY TO SHIP'], ['Shipped', 'SHIPPED'], ['Fulfilled', 'COMPLETED'], ['Not fulfilled', 'NOT FULFILLED'], ['Cancelled', 'CANCELLED'], ['sourcing', 'SOURCING'], ['all', 'ALL']];
     var qc = {}; o.orders.forEach(function (x) { if (x.type !== 'Sourcing' && x.type !== 'Question' && x.queue) qc[x.queue] = (qc[x.queue] || 0) + 1; });
-    h += '<div class="card" style="margin-bottom:10px"><div class="muted" style="font-size:10px;letter-spacing:1.5px;margin-bottom:6px">QUEUES</div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (o.queues || []).map(function (q) { return '<button class="b ' + (f === q[0] ? 'pri' : '') + '" data-ordf="' + q[0] + '">' + esc(q[1].toUpperCase()) + (qc[q[0]] ? ' · ' + qc[q[0]] : '') + '</button>'; }).join('') + '</div></div>';
+    h += '<div class="card" style="margin-bottom:10px"><div class="muted" style="font-size:10px;letter-spacing:1.5px;margin-bottom:6px">WHERE EACH REQUEST STANDS <span class="was">queues</span></div><div style="display:flex;gap:8px;flex-wrap:wrap">' + (o.queues || []).map(function (q) { return '<button class="b ' + (f === q[0] ? 'pri' : '') + '" data-ordf="' + q[0] + '">' + esc(q[1].toUpperCase()) + (qc[q[0]] ? ' · ' + qc[q[0]] : '') + '</button>'; }).join('') + '</div></div>';
     h += '<div class="card" style="margin-bottom:16px"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' + tabs.map(function (t) { return '<button class="b ' + (f === t[0] ? 'pri' : '') + '" data-ordf="' + t[0] + '">' + t[1] + (t[0] !== 'open' && t[0] !== 'all' && t[0] !== 'sourcing' && counts[t[0]] ? ' · ' + counts[t[0]] : '') + '</button>'; }).join('') + '<input class="in" id="sjOrdQ" placeholder="Search ref, company, email, stock #" value="' + esc(S.ordQ || '') + '" style="flex:1;min-width:200px"></div>';
     if (!list.length) h += '<div class="muted" style="margin-top:12px">Nothing here' + (f === 'open' ? ' — no open orders. 🎉' : '.') + '</div>';
     else h += '<div class="tw" style="margin-top:12px"><table><tr><th>REF</th><th>STATUS</th><th>WHEN</th><th>CUSTOMER</th><th>ITEMS</th><th>TOTAL</th><th>VIA</th><th>OWNER</th><th></th></tr>' + list.map(function (x) {
@@ -1872,7 +1874,7 @@
   function sjxKpis(d) {
     var k = d.kpis, W = 'last ' + S.days + ' days · ';
     var t = [
-      [N(k.sessions), 'SESSIONS', W + 'site visits, includes your team', 'insights', 'sub=usage'],
+      [N(k.sessions), 'VISITS <span class="was">sessions</span>', W + 'page opens, includes your team', 'insights', 'sub=usage'],
       [N(k.visitors), 'UNIQUE VISITORS', W + 'different browsers, includes your team', 'insights', 'sub=usage'],
       [k.returningPct + '%', 'RETURNING', W + 'share of visits from a browser seen before', 'insights', 'sub=usage'],
       [k.avgMinutes + ' min', 'AVG TIME ON PAGE', W + 'until the tab is first hidden', 'insights', 'sub=usage'],
@@ -1927,6 +1929,168 @@
   function sjxFailNote() { var n = sjxFails(); return S.ops || S.jobs ? ' <span class="pill" style="' + (n ? 'border-color:#C8554F;color:#B3261E' : '') + '">' + (n ? sjxPl(n, 'EMAIL', 'EMAILS') + ' FAILED TO SEND' : 'NO FAILED EMAILS') + '</span>' : ''; }
   /* ACCOUNT MANAGER: the known team logins as suggestions, so a typo is less likely */
   function sjxRepList() { var u = (S.ops && S.ops.users) || VD.users || []; return '<datalist id="sjxReps">' + u.map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist>'; }
+
+
+  /* ===== ADMINHOME (commit B) · new HOME + six-group menu — used by the replacements in adminhome_patch.py =====
+     Needs ADMINFIX (commit A) above it: it reads sjxNew / sjxNewCo / sjxOutbox / sjxApps / sjxFails / sjxAgo / sjxPl.
+     Ids/classes start "sjb". Drop this file and adminhome_patch.py (two lines in build.py) and the admin is back to commit A. */
+  (function () { var st = document.createElement('style'); st.textContent = [
+    '#sjA .tabs button i,#sjA .was{font-style:normal;font-weight:500;font-size:9.5px;letter-spacing:.3px;text-transform:lowercase;color:#857C96;margin-left:6px;white-space:nowrap}',
+    '#sjA .top .was{color:#B4ABC2}#sjA h2 .was{font-size:10.5px;letter-spacing:.4px}',
+    '#sjA .tabs button .lbl{min-width:0}#sjA .tabs button .lbl i{display:block;margin:2px 0 0}',
+    '#sjA .tabs .grp{color:#6B6478}',
+    '#sjA .sjbsw{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid #E3DDEA}',
+    '#sjA .sjbupd{font-weight:500;letter-spacing:.4px;margin-left:6px;color:#C9CDD2}',
+    '#sjA .sjbh{margin:0 0 16px}#sjA .sjbh h1{font-family:var(--font-display,inherit);font-size:16px;letter-spacing:3px;font-weight:800;margin:0 0 4px;color:#261d3d}#sjA .sjbh p{margin:0;font-size:14px;color:#5B5470}',
+    '#sjA .sjbnow{background:#261d3d;color:#E9E6EE;border-top:3px solid #C9CDD2;padding:20px 20px 18px;margin-bottom:26px}',
+    '#sjA .sjbnow h2{color:#E9E6EE;letter-spacing:3px;margin:0 0 4px}#sjA .sjbnow .sub{font-size:12px;color:#C9C2D6;margin-bottom:14px}',
+    '#sjA .sjbboxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}',
+    '#sjA .sjbbox{background:#3f2a57;border:1px solid #6d497e;padding:16px 16px 14px;display:flex;flex-direction:column;min-width:0}',
+    '#sjA .sjbbox .n{font-family:var(--font-display,inherit);font-size:42px;line-height:1;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}',
+    '#sjA .sjbbox .t{font-size:11px;font-weight:800;letter-spacing:1.8px;color:#fff;margin:10px 0 6px}',
+    '#sjA .sjbbox .w{font-size:13px;line-height:1.45;color:#DDD6E8;flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere}#sjA .sjbbox .w b{color:#fff;font-weight:700;white-space:normal}',
+    '#sjA .sjbbox .go{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px}',
+    '#sjA .sjbbox .go button{background:none;border:0;padding:6px 0;color:#fff;font-size:10px;font-weight:800;letter-spacing:1.5px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#C9CDD2}',
+    '#sjA .sjbbox .go button:hover{color:#C9CDD2}#sjA .sjbnow :focus-visible{outline-color:#C9CDD2}',
+    '#sjA .sjbbox.zero{background:transparent;border-color:#4d3a66}#sjA .sjbbox.zero .n{color:#9A8FB0}#sjA .sjbbox.zero .t{color:#C9C2D6}#sjA .sjbbox.zero .w{color:#B4ABC2}#sjA .sjbbox.zero .go button{color:#C9C2D6}',
+    '#sjA .sjbbox.bad{border-color:#E9A29D}#sjA .sjbbox.bad .n{color:#FFD9D6}',
+    '#sjA .sjbalso{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:12px;color:#C9C2D6}',
+    '#sjA .sjbalso button{background:none;border:1px solid #6d497e;color:#E9E6EE;font-size:10px;font-weight:700;letter-spacing:1.2px;padding:7px 10px;cursor:pointer}#sjA .sjbalso button:hover{background:#3f2a57}#sjA .sjbalso button.bad{border-color:#E9A29D;color:#FFD9D6}',
+    '#sjA .sjbsec{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 10px}#sjA .sjbsec h2{margin:0}#sjA .sjbsec span{font-size:12px;color:#5B5470}',
+    '#sjA .sjbreq{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-bottom:26px}',
+    '#sjA .sjbreq .kpi .v{font-size:30px}#sjA .sjbreq .kpi .d{font-size:13px;color:#261d3d;margin-top:8px;line-height:1.4}',
+    '#sjA .sjbfun{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid #E3DDEA;margin-bottom:8px}',
+    '#sjA .sjbfun>div{padding:16px 16px 14px;border-left:1px solid #EFE9F4;min-width:0}#sjA .sjbfun>div:first-child{border-left:0}',
+    '#sjA .sjbfun .v{font-family:var(--font-display,inherit);font-size:24px;font-weight:800;color:#261d3d;font-variant-numeric:tabular-nums}',
+    '#sjA .sjbfun .l{font-size:10px;font-weight:700;letter-spacing:1.4px;color:#5B5470;margin:4px 0 8px}',
+    '#sjA .sjbfun .bar i{background:#6d497e}#sjA .sjbfun .p{font-size:12px;color:#5B5470;margin-top:6px}',
+    '#sjA .sjbtwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:10px;margin-bottom:18px}',
+    '#sjA .sjbli{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid #EFE9F4;font-size:14px;color:#261d3d}#sjA .sjbli:first-of-type{border-top:0}#sjA .sjbli b{font-variant-numeric:tabular-nums;white-space:nowrap}#sjA .sjbli span{min-width:0;overflow-wrap:anywhere}',
+    '#sjA .sjbmore{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid #E3DDEA;padding-top:14px;font-size:13px;color:#5B5470}',
+    '@media(max-width:900px){#sjA .sjbfun{grid-template-columns:repeat(2,minmax(0,1fr))}#sjA .sjbfun>div{border-left:0;border-top:1px solid #EFE9F4}#sjA .sjbfun>div:first-child{grid-column:1/-1;border-top:0}}',
+    '@media(max-width:760px){#sjA .tabs button .lbl i{display:none}#sjA .tabs .grp{display:flex;align-items:center;flex:0 0 auto;padding:0 6px 0 12px;font-size:9px;white-space:nowrap;border-left:1px solid #E3DDEA}#sjA .sjbnow{padding:16px 12px}#sjA .sjbbox{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:10px;padding:12px 12px 8px}#sjA .sjbbox .n{font-size:34px;grid-row:1/4}#sjA .sjbbox .t{margin:2px 0 4px}#sjA .sjbbox .go{margin-top:4px}#sjA .sjbupd{display:none}}'
+  ].join('\n'); document.head.appendChild(st); })();
+
+  /* ---------- the menu: 21 sections in 6 numbered groups, in the order of a working day ---------- */
+  var SJB_GROUPS = [
+    ['1 · REQUESTS', ['orders', 'today', 'follow', 'vendors']],
+    ['2 · CUSTOMERS', ['accounts', 'customers', 'companies']],
+    ['3 · EMAIL', ['outbox', 'emails', 'autos']],
+    ['4 · STOCK & PRICES', ['inventory', 'promos', 'pricing', 'vmatch']],
+    ['5 · NUMBERS', ['insights', 'posthog']],
+    ['6 · SETUP', ['team', 'settings', 'pages']]];
+  /* one menu line that holds two old sections: the second one is reached from the switch at the top of the screen */
+  var SJB_MERGE = { emails: ['emails', 'autos'], promos: ['promos', 'pricing'], insights: ['insights', 'posthog'] };
+  var SJB_SWITCH = { emails: 'DESIGN & WORDING', autos: 'TIMING · WHAT SENDS BY ITSELF', promos: 'PROMOTIONS & SALE', pricing: 'PRICING · GROUPS · BUNDLES', insights: 'SITE TRACKING', posthog: 'POSTHOG' };
+  /* new plain label, with the old term kept small beside it */
+  var SJB_LABEL = { today: ['DEADLINES & SHIPPING', 'today'], vendors: ['JOBS & VENDORS', ''], accounts: ['NEW ACCOUNTS', 'kyc'], companies: ['COMPANIES & BUYING GROUPS', 'teams · rjo'], outbox: ['OUTBOX', 'approve emails'],
+    emails: ['EMAIL SETTINGS', 'design · automations'], promos: ['PRICES & PROMOS', 'promotions · pricing · bundles'], insights: ['VISITORS & DEMAND', 'insights · posthog'], settings: ['SETTINGS', 'automation'] };
+  function sjbHeadOf(id) { for (var k in SJB_MERGE) if (SJB_MERGE[k].indexOf(id) >= 0) return k; return id; }
+  function sjbMenu(T) {
+    var by = {}; T.forEach(function (t) { if (t[0] !== '_g') by[t[0]] = t; });
+    var lab = function (t) { var L = SJB_LABEL[t[0]]; if (t[0] === 'team' && S.role === 'owner') L = ['TEAM & LOGINS', 'security']; return L ? '<span class="lbl">' + L[0] + (L[1] ? '<i>' + L[1] + '</i>' : '') + '</span>' : t[1]; };
+    var out = [], all = {}; T.forEach(function (t) { all[t[0]] = 1; }); if (by.overview) out.push(['overview', 'HOME', sjbNeeds().total]);
+    SJB_GROUPS.forEach(function (g) {
+      var ids = g[1].filter(function (id) { return by[id]; }); if (!ids.length) return; out.push(['_g', g[0]]);
+      ids.forEach(function (id) { var t = by[id], head = sjbHeadOf(id); if (head !== id && all[head]) { out.push([id, t[1], 0, { hide: true }]); return; }
+        var n = t[2] || 0; (SJB_MERGE[id] || []).forEach(function (m) { if (m !== id && by[m]) n += by[m][2] || 0; }); out.push([id, lab(t), n]); delete by[id]; });
+    });
+    T.forEach(function (t) { if (t[0] !== '_g' && t[0] !== 'overview' && by[t[0]] && !out.some(function (o) { return o[0] === t[0]; })) out.push(t); });   /* anything not placed above stays reachable */
+    return out;
+  }
+  function sjbOn(id) { return S.tab === id || sjbHeadOf(S.tab) === id; }
+  function sjbSwitch() {
+    var head = sjbHeadOf(S.tab), m = SJB_MERGE[head]; if (!m) return '';
+    var have = m.filter(function (id) { return tabsFor().some(function (t) { return t[0] === id; }); }); if (have.length < 2) return '';
+    return '<div class="sjbsw">' + have.map(function (id) { return '<button class="b' + (S.tab === id ? ' pri' : '') + '" data-tab="' + id + '">' + SJB_SWITCH[id] + '</button>'; }).join('') + '</div>';
+  }
+
+  /* ---------- what needs her now ---------- */
+  function sjbNeeds() {
+    var O = sjxOrders(), o = S.ops || {};
+    var q = O.filter(function (x) { return x.status === 'New' && x.type === 'Question'; });
+    var nw = O.filter(function (x) { return x.status === 'New' && x.type !== 'Question'; });
+    var nc = O.filter(function (x) { return SJX_NEWCO.indexOf(x.status) >= 0; });
+    var ob = (o.outbox || []).filter(function (x) { return x.status === 'Pending'; });
+    var ac = (AC.list || []).filter(function (a) { return a.approval !== 'approved' && a.approval !== 'declined' && a.urgency >= 3; });
+    var r = { q: q, nw: nw, nc: nc, ob: ob, ac: ac, apps: sjxApps(), fails: sjxFails() };
+    r.total = S.ops ? nw.length + nc.length + r.apps + ob.length + q.length + r.fails : 0;
+    return r;
+  }
+  function sjbAge(ms) { var h = Math.round(ms / 3600e3); return h < 1 ? 'less than an hour' : h < 24 ? sjxPl(h, 'hour', 'hours') : sjxPl(Math.round(h / 24), 'day', 'days'); }
+  function sjbNow() {
+    var o = S.ops; if (!o) return '<div class="sjbnow"><h2>NEEDS YOU NOW</h2><div class="sub">' + (S.opsBusy || !(has('requests') || salesOnly()) ? (has('requests') || salesOnly() ? 'Loading the Orders list…' : 'Your login does not include requests.') : 'Not loaded yet. Press REFRESH.') + '</div></div>';
+    var R = sjbNeeds(), names = function (list, key) { var u = []; list.forEach(function (x) { var v = x[key] || x.email; if (v && u.indexOf(v) < 0) u.push(v); }); return u.length ? '<b>' + esc(u.slice(0, 2).join(' · ')) + '</b>' + (u.length > 2 ? ' and ' + (u.length - 2) + ' more' : '') : ''; };
+    var go = function (label, tab, f) { return '<button data-tab="' + tab + '"' + (f ? ' data-sjf="' + f + '"' : '') + '>' + label + '</button>'; };
+    var box = function (n, title, who, links, bad) { return '<div class="sjbbox' + (n ? '' : ' zero') + (bad && n ? ' bad' : '') + '"><div class="n">' + n + '</div><div class="t">' + title + '</div><div class="w">' + who + '</div><div class="go">' + links + '</div></div>'; };
+    var a = R.nw.length, b = R.nc.length, obFail = (o.outbox || []).some(function (x) { return x.status === 'Failed'; });
+    var oldest = R.ob.reduce(function (m, x) { return x.ts && x.ts < m ? x.ts : m; }, Date.now());
+    var h = box(a + b, 'NEW REQUESTS', a + b ? '<b>' + a + '</b> from buyers with an account<br><b>' + b + '</b> new company ' + (b === 1 ? 'request' : 'requests') + ', waiting for an account' : 'No new request is waiting.', go('OPEN NEW', 'orders', 'ordf=New') + (b ? go('OPEN NEW COMPANY', 'orders', 'ordf=newco') : '')) +
+      (has('requests') ? box(R.apps, 'ACCOUNTS TO DECIDE', R.apps ? (names(R.ac, 'company') || 'Applications ready for your decision.') : 'No application is waiting on you.', go('OPEN NEW ACCOUNTS', 'accounts', '')) : '') +
+      box(R.ob.length, 'EMAILS WAITING', R.ob.length ? 'Not sent until someone approves them. The oldest has waited ' + sjbAge(Date.now() - oldest) + '.' : 'The Outbox is clear.', go('OPEN OUTBOX', 'outbox', 'obf=Pending')) +
+      box(R.q.length, 'QUESTIONS TO ANSWER', R.q.length ? names(R.q, 'company') + (R.q.length === 1 && R.q[0].diamonds ? ' asked about ' + esc(R.q[0].diamonds) : ' asked about a stone') + '. They carry a QUESTION tag in NEW.' : 'No stone question is waiting.', go('OPEN QUESTIONS', 'orders', 'ordf=New')) +
+      box(R.fails, 'FAILED SENDS', R.fails ? 'In the newest 150 emails. Look for FAILED in the list, then send again.' : 'No email failed in the newest 150.', go('SEE THE LOG', obFail ? 'outbox' : 'follow', obFail ? 'obf=Failed' : 'scroll=EMAILS SENT'), true);
+    var c = (BD.d && BD.d.counts) || {}, rd = (o.waitlist || []).filter(function (w) { return w.status === 'Available'; }).length, also = [];
+    var chip = function (n, label, tab, f, bad) { if (n) also.push('<button' + (bad ? ' class="bad"' : '') + ' data-tab="' + tab + '"' + (f ? ' data-sjf="' + f + '"' : '') + '>' + n + ' ' + label + '</button>'); };
+    chip(c.overdue, 'PAST DEADLINE', 'today', '', true); chip(c.payClaimed, 'PAYMENT TO CONFIRM', 'today', ''); chip(c.ready, 'READY TO SHIP', 'today', ''); chip(c.toSign, 'WAITING FOR SIGNATURE', 'today', ''); chip(rd, rd === 1 ? 'BUYER TO FOLLOW UP' : 'BUYERS TO FOLLOW UP', 'follow', '');
+    if (S.sync && S.sync.issues && S.sync.issues.length) chip(S.sync.issues.length, S.sync.issues.length === 1 ? 'SHEET VALUE NEEDS CLARIFYING' : 'SHEET VALUES NEED CLARIFYING', 'inventory', '', true);
+    if (S.sync && S.sync.health !== 'ok') also.push('<button class="bad" data-tab="inventory">INVENTORY SYNC: ' + esc(S.sync.health).toUpperCase() + '</button>');
+    return '<div class="sjbnow"><h2>NEEDS YOU NOW</h2><div class="sub">Everything still open, of any age · from the Orders list, the Outbox and New accounts · loaded ' + sjxAgo() + '</div><div class="sjbboxes">' + h + '</div>' + (also.length ? '<div class="sjbalso"><span>Also open:</span>' + also.join('') + '</div>' : '') + '</div>';
+  }
+
+  /* ---------- requests, counted from the Orders list ---------- */
+  /* the list gives "Dec 3, 4:12 PM" (Los Angeles time, no year). Days ago = Los Angeles calendar days; a date that would be in the future belongs to last year. */
+  function sjbDaysAgo(str) {
+    var m = String(str || '').match(/^([A-Z][a-z]{2}) (\d{1,2})\b/); if (!m) return null; var mi = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(m[1]); if (mi < 0) return null;
+    var la; try { la = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date()); } catch (e) { return null; }
+    var g = function (k) { return +(la.filter(function (p) { return p.type === k; })[0] || {}).value; }; var today = Date.UTC(g('year'), g('month') - 1, g('day')), d = Date.UTC(g('year'), mi, +m[2]);
+    if (d > today + 864e5) d = Date.UTC(g('year') - 1, mi, +m[2]);
+    return Math.round((today - d) / 864e5);
+  }
+  function sjbRequests() {
+    var o = S.ops; if (!o) return '';
+    var L = o.orders.filter(function (x) { return x.type !== 'Question' && x.type !== 'Sourcing'; }).map(function (x) { return { x: x, d: sjbDaysAgo(x.created) }; }).filter(function (r) { return r.d != null; });
+    var inD = function (a, b) { return L.filter(function (r) { return r.d >= a && r.d < b; }); };
+    var t0 = inD(0, 1).length, w = inD(0, 7), w0 = inD(7, 14).length, m = inD(0, 30), val = w.reduce(function (s, r) { return s + (Number(r.x.total) || 0); }, 0);
+    var cos = {}; m.forEach(function (r) { var k = String(r.x.email || r.x.company || '').toLowerCase(); if (k) cos[k] = r.x; });
+    var before = Object.keys(cos).filter(function (k) { var c = (o.customers || []).filter(function (c) { return String(c.email || '').toLowerCase() === k; })[0]; return c && c.orders > 1; }).length;
+    var stale = o.orders.filter(function (x) { return x.stale >= 2; }).length, dv = w.length - w0;
+    var tile = function (v, l, d, cap, tab, f) { return '<button class="kpi" data-tab="' + tab + '" data-sjf="' + f + '"><div class="v">' + v + '</div><div class="l">' + l + '</div><div class="d">' + d + '</div><div class="sjxcap">' + cap + '</div></button>'; };
+    return '<div class="sjbsec"><h2>REQUESTS</h2><span>from the Orders list, not from visitor tracking · orders only, questions and sourcing forms are left out</span></div><div class="sjbreq sjxnocap">' +
+      tile(N(t0), 'REQUESTS TODAY', '<b>' + w.length + '</b> in the last 7 days · ' + (dv > 0 ? '+' + dv : dv < 0 ? '−' + Math.abs(dv) : 'same as') + (dv ? ' vs' : '') + ' the 7 days before', 'today in Los Angeles', 'orders', 'ordf=all') +
+      tile($(val), 'REQUESTED · LAST 7 DAYS', 'Stones only, before shipping', 'what buyers asked for. Not sales', 'orders', 'ordf=all') +
+      tile(N(m.length), 'REQUESTS · LAST 30 DAYS', '<b>' + Object.keys(cos).length + '</b> ' + (Object.keys(cos).length === 1 ? 'company' : 'companies') + ' · <b>' + before + '</b> ' + (before === 1 ? 'has' : 'have') + ' ordered before', 'the list holds its newest 600', 'orders', 'ordf=all') +
+      tile(N(stale), stale === 1 ? 'REQUEST WAITING 2+ DAYS' : 'REQUESTS WAITING 2+ DAYS', 'New or Contacted, and nobody has replied yet', 'time to first reply is not recorded yet', 'orders', 'ordf=open') + '</div>';
+  }
+
+  /* ---------- visit → cart → request, and what buyers want (visitor tracking) ---------- */
+  function sjbFunnel(d) {
+    var W = 'last ' + S.days + ' days';
+    if (!d) return '<div class="sjbsec"><h2>VISIT → CART → REQUEST</h2><span>' + W + '</span></div><div class="muted" style="margin-bottom:26px">' + (S.busy ? 'Loading visitor numbers…' : 'Visitor numbers are not loaded yet. Press REFRESH.') + '</div>';
+    var f = d.funnel || [], f0 = (f[0] && f[0][1]) || 0, cart = (f[3] && f[3][1]) || 0, NAMES = ['VISITS', 'SEARCHED OR FILTERED', 'OPENED A STONE', 'ADDED TO CART', 'SENT A REQUEST'];
+    var pc = function (a, b) { return b ? Math.round(a / b * 100) + '%' : '—'; };
+    return '<div class="sjbsec"><h2>VISIT → CART → REQUEST</h2><span>' + W + ' · visitor tracking · includes your team · each step is counted on its own</span></div>' + (!f0 ? '<div class="note">No visits in this range yet.</div>' : '') +
+      '<div class="sjbfun">' + f.slice(0, 5).map(function (s, i) { var n = s[1] || 0; return '<div><div class="v">' + N(n) + '</div><div class="l">' + (NAMES[i] || esc(s[0]).toUpperCase()) + '</div><div class="bar"><i style="width:' + (f0 ? Math.max(1, Math.min(100, n / f0 * 100)) : 0) + '%"></i></div><div class="p">' + (i === 0 ? N(d.kpis.visitors) + ' different browsers' : i === 4 ? pc(n, f0) + ' of visits · ' + pc(n, cart) + ' of carts' : pc(n, f0) + ' of visits') + '</div></div>'; }).join('') + '</div>' +
+      '<div class="sjxcap" style="margin:0 0 26px">SENT A REQUEST counts presses of the send button on the site. The Orders list above is the true count.</div>';
+  }
+  function sjbWant(d) {
+    if (!d) return '';
+    var li = function (a, b) { return '<div class="sjbli"><span>' + a + '</span><b>' + b + '</b></div>'; };
+    var v = (d.viewed || []).slice(0, 5).map(function (s) { return li('<b>' + esc(s[0]) + '</b>' + (s[3] ? ' · ' + esc(String(s[3]).split(' · ')[0]) : '') + (s[2] && !/^in stock$/i.test(s[2]) ? ' · ' + esc(String(s[2]).toLowerCase()) : ''), N(s[1]) + (s[1] === 1 ? ' view' : ' views')); }).join('');
+    var miss = (d.searches || []).filter(function (s) { return s[2] > 0; }).map(function (s) { return ['“' + esc(s[0]) + '”', s[2]]; }).concat((d.zeroCombos || []).map(function (s) { return [esc(s[0]), s[1]]; })).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 5);
+    var W = 'last ' + S.days + ' days';
+    return '<div class="sjbsec"><h2>WHAT BUYERS WANT</h2><span>' + W + ' · visitor tracking · includes your team</span></div><div class="sjbtwo sjxnocap">' +
+      '<div class="card"><h2>MOST VIEWED STONES</h2>' + (v || '<div class="muted">No stone has been opened in this range.</div>') + (v ? '<button class="link" data-tab="insights" data-sjf="sub=stones">See all stones</button>' : '') + '</div>' +
+      '<div class="card"><h2>SEARCHED FOR, NOT FOUND</h2>' + (miss.length ? miss.map(function (s) { return li(s[0], s[1] + (s[1] === 1 ? ' time' : ' times')); }).join('') : '<div class="muted">Every search and filter found a stone.</div>') + (miss.length ? '<button class="link" data-tab="insights" data-sjf="sub=search">See all searches and filters</button>' : '') + '</div></div>';
+  }
+  function sjbHome(d) {
+    var canOrders = has('requests') || salesOnly();
+    return '<div class="sjbh"><h1>HOME</h1><p>What needs you first. Then how the site is doing.</p></div>' + (canOrders ? sjbNow() + sjbRequests() : '') + sjbFunnel(d) + sjbWant(d) +
+      '<div class="sjbmore"><span>Buy and restock tips, visits per day, time on page, filters and shapes are in</span><button class="b" data-tab="insights" data-sjf="sub=usage">VISITORS & DEMAND</button></div>';
+  }
+  /* "REFRESH · 2 min ago": when the Orders list was last loaded; the text is kept current without redrawing the screen */
+  function sjbUpd() { var e = root && root.querySelector('#sjbUpd'); if (!e) return; var t = S.opsAt; if (!t) { e.textContent = ''; return; } var m = Math.round((Date.now() - t) / 60000); e.textContent = '· ' + (m < 1 ? 'JUST NOW' : m < 60 ? m + ' MIN AGO' : Math.round(m / 60) + ' H AGO'); }
+  setInterval(function () { try { sjbUpd(); } catch (e) {} }, 30000);
 
   if (/[?&]admin=1/.test(location.search)) setTimeout(open, 600);
 })();
