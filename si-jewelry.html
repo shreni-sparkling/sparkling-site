@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jewelry Collection · Sparkling Jewelry</title>
+<meta name="description" content="Wholesale lab-grown diamond jewelry from Sparkling Jewelry, Los Angeles &amp; New York. Browse styles, pick a metal, send an inquiry.">
+<meta name="theme-color" content="#181320">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+<link rel="stylesheet" href="assets/si-jewelry.css">
+<!-- The Supabase URL and the (public) anon key live in this one file. See the comment inside it. -->
+<script src="assets/si-config.js"></script>
+<script>
+  /* Warm up the connection to Supabase early (only when a key is configured, i.e. live mode). */
+  (function () {
+    var c = window.SI_CONFIG || {};
+    if (!c.SUPABASE_URL || !c.SUPABASE_ANON_KEY) return;
+    var l = document.createElement('link');
+    l.rel = 'preconnect'; l.href = String(c.SUPABASE_URL).replace(/\/+$/, ''); l.crossOrigin = 'anonymous';
+    document.head.appendChild(l);
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#grid">Skip to the jewelry</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="star" viewBox="0 0 100 100"><path d="M50 0 C54 34 66 46 100 50 C66 54 54 66 50 100 C46 66 34 54 0 50 C34 46 46 34 50 0Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="site-top">
+  <a class="logo" href="index.html" aria-label="Sparkling Jewelry, home"><img src="logo.png" alt="Sparkling Jewelry" width="107" height="34"></a>
+  <nav class="top-r" aria-label="Contact">
+    <a class="top-phone" href="tel:+18886231817">+1 (888) 623-1817</a>
+  </nav>
+</header>
+
+<div id="sample-banner" class="sample-banner" role="note" hidden>
+  <strong>SAMPLE</strong>
+  <span>Preview data, not real inventory or prices. Paste the Supabase anon key into <code>assets/si-config.js</code> to go live.</span>
+</div>
+
+<section class="hero" aria-labelledby="hero-h">
+  <svg class="hero-star s1" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="hero-star s2" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="hero-star s3" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="hero-star s4" aria-hidden="true"><use href="#star"/></svg>
+  <svg class="hero-star s5" aria-hidden="true"><use href="#star"/></svg>
+  <div class="hero-in">
+    <p class="eyebrow">Lab-grown diamond jewelry · Wholesale</p>
+    <h1 id="hero-h">Brilliant to look at.<br><span class="silver">Easy to sell.</span></h1>
+    <p class="hero-sub">Wholesale prices that do half your selling for you. Choose a style, pick a metal, tell us how many.</p>
+    <p class="hero-count" id="hero-count" aria-hidden="true"></p>
+  </div>
+</section>
+
+<section class="bar" aria-label="Find a piece">
+  <form class="bar-in" id="filters" role="search" autocomplete="off">
+    <div class="bar-row">
+      <label class="search">
+        <span class="sr">Search by title or style number</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Search title or style no." enterkeyhint="search" spellcheck="false">
+      </label>
+      <button type="button" id="ftoggle" class="btn-ghost" aria-expanded="false" aria-controls="fpanel">
+        <svg class="ico" aria-hidden="true"><use href="#i-filter"/></svg><span>Filters</span><b id="fcount" hidden></b>
+      </button>
+      <label class="sort">
+        <span class="sr">Sort by</span>
+        <select id="sort">
+          <option value="featured">Featured</option>
+          <option value="new">Newest</option>
+          <option value="plow">Price: low to high</option>
+          <option value="phigh">Price: high to low</option>
+        </select>
+      </label>
+    </div>
+    <div id="fpanel" class="panel">
+      <fieldset class="grp g-tags"><legend>Category</legend><div id="f-tags" class="chips"></div></fieldset>
+      <fieldset class="grp g-metal"><legend>Metal</legend><div id="f-metal" class="chips"></div></fieldset>
+      <fieldset class="grp g-price"><legend>Price <span class="hint" id="price-hint"></span></legend>
+        <div class="price-in">
+          <label><span class="sr">Minimum price in US dollars</span><span class="cur" aria-hidden="true">$</span><input id="pmin" type="number" inputmode="numeric" min="0" step="50" placeholder="Min"></label>
+          <span class="dash" aria-hidden="true">–</span>
+          <label><span class="sr">Maximum price in US dollars</span><span class="cur" aria-hidden="true">$</span><input id="pmax" type="number" inputmode="numeric" min="0" step="50" placeholder="Max"></label>
+        </div>
+      </fieldset>
+      <fieldset class="grp g-mode"><legend>Availability</legend>
+        <div id="f-mode" class="seg">
+          <button type="button" data-mode="" aria-pressed="true">All</button>
+          <button type="button" data-mode="stock" aria-pressed="false">In stock</button>
+          <button type="button" data-mode="mto" aria-pressed="false">Made to order</button>
+        </div>
+      </fieldset>
+      <button type="button" id="clear" class="linkbtn" hidden>Clear all</button>
+    </div>
+  </form>
+</section>
+
+<main class="wrap" id="main">
+  <p class="count" id="count" role="status" aria-live="polite"></p>
+  <ul class="grid" id="grid" role="list" aria-busy="true"></ul>
+  <div class="state" id="state" hidden></div>
+</main>
+
+<footer class="foot">
+  <img src="assets/sparkling-logo-primary-white.png" alt="Sparkling Jewelry" width="123" height="39" loading="lazy">
+  <p>Los Angeles &amp; New York · <a href="tel:+18886231817">+1 (888) 623-1817</a> · <a href="mailto:sales@sparklingjewelry.com">sales@sparklingjewelry.com</a></p>
+</footer>
+
+<dialog id="detail" class="sheet" aria-labelledby="d-title">
+  <div class="sheet-in" id="d-body"></div>
+</dialog>
+
+<noscript><p class="state" style="display:block">The jewelry collection needs JavaScript. Prefer email? <a href="mailto:sales@sparklingjewelry.com">sales@sparklingjewelry.com</a></p></noscript>
+
+<script src="assets/si-jewelry.js"></script>
+</body>
+</html>

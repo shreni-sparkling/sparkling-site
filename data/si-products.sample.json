@@ -1,0 +1,294 @@
+[
+  {
+    "style_no": "SR-2041",
+    "title": "Lozenge Cut Lab-Grown Diamond Solitaire Ring",
+    "description": "A kite-shaped lab-grown diamond set north to south between channel-set baguettes. Statement shape, calm silhouette. IGI-certified center stone.",
+    "images": [
+      {
+        "path": "data/sample-images/sr-2041-white-1.jpg",
+        "metal": "white",
+        "view": "front",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/sr-2041-white-2.jpg",
+        "metal": "white",
+        "view": "detail",
+        "role": "view"
+      },
+      {
+        "path": "data/sample-images/sr-2041-yellow-1.jpg",
+        "metal": "yellow",
+        "view": "front",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/sr-2041-yellow-2.jpg",
+        "metal": "yellow",
+        "view": "detail",
+        "role": "view"
+      },
+      {
+        "path": "data/sample-images/sr-2041-rose-1.jpg",
+        "metal": "rose",
+        "view": "front",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/sr-2041-rose-2.jpg",
+        "metal": "rose",
+        "view": "detail",
+        "role": "view"
+      }
+    ],
+    "videos": [],
+    "metals_in_stock": [
+      "white",
+      "yellow",
+      "rose"
+    ],
+    "metals_made_to_order": [],
+    "price": 2450.0,
+    "sale_mode": "stock",
+    "lead_time": null,
+    "tags": [
+      "rings",
+      "engagement",
+      "specialty-cuts"
+    ],
+    "stock_state": "in_stock",
+    "last_one_left": false,
+    "top_seller": true,
+    "final_sale": true,
+    "updated_at": "2026-12-02T18:20:00+00:00"
+  },
+  {
+    "style_no": "SR-2057",
+    "title": "Hexagon Bezel Ring with Tapered Baguettes",
+    "description": "An elongated hexagon lab-grown diamond in a smooth bezel, flanked by tapered baguettes. Made to order in your choice of metal.",
+    "images": [
+      {
+        "path": "data/sample-images/sr-2057-white-1.jpg",
+        "metal": "white",
+        "view": "front",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/sr-2057-white-2.jpg",
+        "metal": "white",
+        "view": "detail",
+        "role": "view"
+      },
+      {
+        "path": "data/sample-images/sr-2057-yellow-1.jpg",
+        "metal": "yellow",
+        "view": "front",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/sr-2057-yellow-2.jpg",
+        "metal": "yellow",
+        "view": "detail",
+        "role": "view"
+      },
+      {
+        "path": "data/sample-images/sr-2057-rose-1.jpg",
+        "metal": "rose",
+        "view": "front",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/sr-2057-rose-2.jpg",
+        "metal": "rose",
+        "view": "detail",
+        "role": "view"
+      }
+    ],
+    "videos": [],
+    "metals_in_stock": [],
+    "metals_made_to_order": [
+      "white",
+      "yellow",
+      "rose"
+    ],
+    "price": 3180.0,
+    "sale_mode": "made_to_order",
+    "lead_time": "3–4 weeks",
+    "tags": [
+      "rings",
+      "engagement",
+      "specialty-cuts",
+      "bezel"
+    ],
+    "stock_state": "in_stock",
+    "last_one_left": false,
+    "top_seller": false,
+    "final_sale": true,
+    "updated_at": "2026-12-01T21:05:00+00:00"
+  },
+  {
+    "style_no": "SR-2063",
+    "title": "Kite Trillion Accent Ring",
+    "description": "A step-cut center stone nested in a kite-shaped frame with trillion side stones. Clean lines, plenty of fire.",
+    "images": [
+      {
+        "path": "data/sample-images/sr-2063-yellow-1.jpg",
+        "metal": "yellow",
+        "view": "front",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/sr-2063-yellow-2.jpg",
+        "metal": "yellow",
+        "view": "detail",
+        "role": "view"
+      },
+      {
+        "path": "data/sample-images/sr-2063-white-1.jpg",
+        "metal": "white",
+        "view": "front",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/sr-2063-white-2.jpg",
+        "metal": "white",
+        "view": "detail",
+        "role": "view"
+      }
+    ],
+    "videos": [],
+    "metals_in_stock": [
+      "yellow",
+      "white"
+    ],
+    "metals_made_to_order": [],
+    "price": 1890.0,
+    "sale_mode": "stock",
+    "lead_time": null,
+    "tags": [
+      "rings",
+      "engagement",
+      "specialty-cuts"
+    ],
+    "stock_state": "in_stock",
+    "last_one_left": true,
+    "top_seller": false,
+    "final_sale": true,
+    "updated_at": "2026-12-03T09:40:00+00:00"
+  },
+  {
+    "style_no": "SR-2078",
+    "title": "Hexagon Six-Prong Ring with Baguette Shoulders",
+    "description": "A hexagon-cut lab-grown diamond held by six slim prongs, with baguettes stepping down the shank.",
+    "images": [
+      {
+        "path": "data/sample-images/sr-2078-yellow-1.jpg",
+        "metal": "yellow",
+        "view": "front",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/sr-2078-yellow-2.jpg",
+        "metal": "yellow",
+        "view": "detail",
+        "role": "view"
+      }
+    ],
+    "videos": [],
+    "metals_in_stock": [
+      "yellow"
+    ],
+    "metals_made_to_order": [],
+    "price": 2720.0,
+    "sale_mode": "stock",
+    "lead_time": null,
+    "tags": [
+      "rings",
+      "engagement",
+      "specialty-cuts"
+    ],
+    "stock_state": "on_memo",
+    "last_one_left": false,
+    "top_seller": false,
+    "final_sale": true,
+    "updated_at": "2026-11-30T16:10:00+00:00"
+  },
+  {
+    "style_no": "SE-1102",
+    "title": "Round Brilliant Diamond Stud Earrings",
+    "description": "Matched round lab-grown diamonds in classic four-prong settings with screw backs. The pair that goes with everything.",
+    "images": [
+      {
+        "path": "data/sample-images/se-1102-white-1.jpg",
+        "metal": "white",
+        "view": "worn",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/se-1102-white-2.jpg",
+        "metal": "white",
+        "view": "pair",
+        "role": "view"
+      }
+    ],
+    "videos": [
+      {
+        "path": "data/sample-images/se-1102-white.mp4",
+        "metal": "white",
+        "view": "spin"
+      }
+    ],
+    "metals_in_stock": [
+      "white"
+    ],
+    "metals_made_to_order": [],
+    "price": 1150.0,
+    "sale_mode": "stock",
+    "lead_time": null,
+    "tags": [
+      "earrings",
+      "studs"
+    ],
+    "stock_state": "in_stock",
+    "last_one_left": false,
+    "top_seller": true,
+    "final_sale": true,
+    "updated_at": "2026-12-02T12:00:00+00:00"
+  },
+  {
+    "style_no": "SN-3310",
+    "title": "Layered Diamond Tennis Necklace",
+    "description": "Two graduated lines of lab-grown diamonds that sit together as if they were always a set. Price on request while we confirm carat weight.",
+    "images": [
+      {
+        "path": "data/sample-images/sn-3310-white-1.jpg",
+        "metal": "white",
+        "view": "worn",
+        "role": "cover"
+      },
+      {
+        "path": "data/sample-images/sn-3310-white-2.jpg",
+        "metal": "white",
+        "view": "styled",
+        "role": "view"
+      }
+    ],
+    "videos": [],
+    "metals_in_stock": [
+      "white"
+    ],
+    "metals_made_to_order": [],
+    "price": null,
+    "sale_mode": "stock",
+    "lead_time": null,
+    "tags": [
+      "necklaces",
+      "tennis"
+    ],
+    "stock_state": "in_stock",
+    "last_one_left": false,
+    "top_seller": false,
+    "final_sale": true,
+    "updated_at": "2026-11-29T10:30:00+00:00"
+  }
+]
