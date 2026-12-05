@@ -1,0 +1,87 @@
+/* Polish pass: account surfaces (portal, order tracking). Self-contained: injects its own CSS, decorates DOM.
+   The page swaps its whole document after load, so state lives on window and the style tag is re-added when missing. */
+(function () {
+  if (window.__sjPolAcct) return; window.__sjPolAcct = 1;
+  var P = '#sjPortal:not(#sjPolX)', T = '#sjTrack:not(#sjPolX)', css = [];
+  var add = function (s) { css.push(s); };
+  /* ---------- buttons: one height, one radius, nowrap ---------- */
+  add(P + ' .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;white-space:nowrap}');
+  add(P + ' .pill{white-space:nowrap}');
+  add(P + ' .act{display:flex;flex-wrap:wrap;gap:10px;align-items:center}');
+  /* ---------- order rows: one column definition for every row ---------- */
+  add(P + ' .ord{display:grid;grid-template-columns:minmax(0,1fr) 190px;column-gap:24px;row-gap:10px;align-items:start;padding:18px 0}');
+  add(P + ' .ord>div:first-child{min-width:0;container-type:inline-size}');
+  add(P + ' .ord>div:nth-child(2){min-width:0;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:6px}');
+  add(P + ' .ord>div:nth-child(2)>div:first-child{font-variant-numeric:tabular-nums;white-space:nowrap}');
+  add(P + ' .ord .sjOrdAct{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}');
+  add(P + ' .ord .sjOrdAct button{min-height:44px;padding:0 18px;box-sizing:border-box;white-space:nowrap}');
+  /* step strip: 7 equal tracks on wide rows, a segmented bar plus one line of text when narrow */
+  add(P + ' .ord .stpN{font-size:12px;letter-spacing:.4px;font-weight:700;color:#3f2a57;margin:10px 0 6px}');
+  add(P + ' .ord .steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0}');
+  add(P + ' .ord .steps span{box-sizing:border-box;text-align:center;font-size:10px;letter-spacing:.6px;padding:6px 2px;overflow:hidden;text-overflow:clip;white-space:nowrap}');
+  add(P + ' .ord .steps span.bad{grid-column:1/-1;text-align:left;padding:6px 10px}');
+  add('@container (max-width:520px){' + P + ' .ord .steps span:not(.bad){font-size:0;letter-spacing:0;padding:0;height:6px}' + P + ' .ord .stpN{margin-top:8px}}');
+  /* documents: label, link, date on shared tracks */
+  add(P + ' .odocs{display:grid;gap:8px;margin-top:12px}');
+  add(P + ' .odoc{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:4px 12px;align-items:center;min-width:0}');
+  add(P + ' .odoc .k{text-align:center;box-sizing:border-box;width:84px}');
+  add(P + ' .odoc>span:nth-child(2),' + P + ' .odoc>a{min-width:0;overflow-wrap:anywhere}');
+  add(P + ' .odoc>.muted{font-variant-numeric:tabular-nums;white-space:nowrap}');
+  add(P + ' .osign{max-width:560px;width:100%;box-sizing:border-box}');
+  add(P + ' .osign canvas.sjSigPad{width:100%;height:140px;display:block;box-sizing:border-box}');
+  add(P + ' .osign input[type=text],' + P + ' .osign select{width:100%;box-sizing:border-box;min-height:44px}');
+  /* dashboard recent requests */
+  add(P + ' .rqi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}');
+  /* history, team and profile tables */
+  add(P + ' table.t{width:100%;table-layout:auto;border-collapse:collapse}');
+  add(P + ' table.t th,' + P + ' table.t td{padding:10px 12px;vertical-align:middle}');
+  add(P + ' table.t td select.in{width:100%;min-width:110px}');
+  add(P + ' .card{overflow-wrap:anywhere}');
+  add(P + ' .card>table.t{display:table}');
+  /* touch: stand-alone link buttons get a real target */
+  add('@media (hover:none),(max-width:820px){' + P + ' button.l,' + P + ' .ord a.l,' + P + ' .odoc a.l{min-height:44px;display:inline-flex;align-items:center}' + P + ' .in,' + P + ' input:not([type=checkbox]):not([type=radio]),' + P + ' select{min-height:44px;box-sizing:border-box}}');
+  add('@media (max-width:640px){' + P + ' .ord{grid-template-columns:minmax(0,1fr)}' + P + ' .ord>div:nth-child(2){flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left}' + P + ' .odoc{grid-template-columns:84px minmax(0,1fr)}' + P + ' .odoc>.muted{grid-column:2}}');
+  /* ---------- public tracking page ---------- */
+  add(T + ' .tin{box-sizing:border-box;width:calc(100% - 32px);padding:28px 24px}');
+  add(T + ' .steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:8px 0 12px}');
+  add(T + ' .steps span{text-align:center;padding:6px 0;font-size:9px;letter-spacing:.4px;overflow:hidden;white-space:nowrap}');
+  add(T + ' .stpN{font-size:12px;letter-spacing:.4px;font-weight:700;color:#3f2a57;margin:12px 0 6px}');
+  add('@media (max-width:560px){' + T + ' .steps span{font-size:0;letter-spacing:0;padding:0;height:6px}' + T + ' .tin{padding:22px 18px;margin:16px auto}' + T + ' .st{flex-direction:column;gap:4px}}');
+  add(T + ' .tdocs{display:grid;gap:8px;margin:10px 0}');
+  add(T + ' .tdoc{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;font-size:14px;color:#5F6468}');
+  add(T + ' .tdoc .k{text-align:center;font-size:10px;letter-spacing:1.4px;font-weight:700;background:#EFEFF1;color:#261d3d;padding:5px 0}');
+  add(T + ' .btn{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}');
+  add(T + ' .m a{display:inline-block;padding:10px 0}');
+  /* ---------- behaviour ---------- */
+  var STEPL7 = ['Received', 'Confirm', 'Confirmed', 'Invoiced', 'Paid', 'Preparing', 'Shipped'];
+  var STG8 = ['Received', 'Confirm', 'Confirmed', 'Invoiced', 'Paid', 'Preparing', 'Ready', 'Shipped'];
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var stepNote = function (box, labels, n, status) {
+    var el = box.querySelector('.steps'); if (!el || el.getAttribute('data-pol')) return;
+    var sp = [].slice.call(el.children).filter(function (x) { return x.tagName === 'SPAN'; });
+    if (el.querySelector('.bad') || !sp.length) { el.setAttribute('data-pol', 'bad'); return; }
+    var cur = -1; sp.forEach(function (x, i) { if (/\bnow\b/.test(x.className)) cur = i; });
+    el.setAttribute('data-pol', '1'); sp.forEach(function (x) { x.title = x.textContent; });
+    if (cur < 0) return;
+    var d = document.createElement('div'); d.className = 'stpN'; d.textContent = 'Step ' + (cur + 1) + ' of ' + n + ' · ' + (sp[cur].textContent || labels[cur]);
+    el.parentNode.insertBefore(d, el);
+  };
+  var rewardsKeep = null;
+  var origFetch = window.fetch;
+  if (origFetch) window.fetch = function (u, o) {
+    var pr = origFetch.apply(this, arguments);
+    try { var b = o && o.body; if (typeof b === 'string' && /"type":"client_(me|login)"/.test(b)) pr.then(function (r) { return r.clone().json(); }).then(function (j) { if (j && j.rewards) rewardsKeep = j.rewards; }).catch(function () {}); } catch (e) {}
+    return pr;
+  };
+  var tick = function () {
+    try {
+      if (!document.getElementById('sjPolAcctCss') && document.head) { var s = document.createElement('style'); s.id = 'sjPolAcctCss'; s.textContent = css.join('\n'); document.head.appendChild(s); }
+      [].forEach.call(document.querySelectorAll('#sjPortal .ord'), function (o) { stepNote(o, STEPL7, 7); });
+      var t = document.getElementById('sjTrack'); if (t) stepNote(t, STG8, 8);
+      var pp = window.__sjPortal && window.__sjPortal.P;
+      if (rewardsKeep && pp && pp.me && !pp.me.rewards) { pp.me.rewards = rewardsKeep; if (/rewards/.test(location.hash)) window.__sjPortal.render(); }
+      var on = document.querySelector('#sjPortal .side button.on, #sjPortal [class*=side] .on'); if (on && on.scrollIntoView && on.parentElement && on.parentElement.scrollWidth > on.parentElement.clientWidth + 2 && !on.__pol) { on.__pol = 1; on.parentElement.scrollLeft = Math.max(0, on.offsetLeft - 16); }
+    } catch (e) {}
+  };
+  setInterval(tick, 500); tick();
+})();
