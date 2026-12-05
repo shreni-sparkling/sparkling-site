@@ -69,8 +69,15 @@
   add('@media (max-width:640px){' + P + ' main span[style*="white-space: nowrap"]:not(button span),' + P + ' #guar-q{white-space:normal!important}' + P + ' main>div,' + P + ' main>div>div{min-width:0}}');
   add('@media (max-width:480px){' + P + ' nav[aria-label="Application progress"] button>span:last-child{font-size:9.5px!important;letter-spacing:.3px!important;text-overflow:clip!important;overflow:visible!important}' + P + ' div[style*="grid-template-columns: repeat(4, minmax(0px, 1fr))"][style*="gap: 4px"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}' + P + ' div[style*="position: sticky"][style*="bottom: 0"]{box-sizing:border-box;max-width:100%}}');
   add('@media (max-width:420px){' + P + ' div[style*="grid-template-columns: minmax(0px, 180px) minmax(0px, 1fr)"]{grid-template-columns:minmax(0,38%) minmax(0,1fr)!important}' + P + ' div[style*="grid-template-columns: minmax(0px, 180px) minmax(0px, 1fr)"]>span{overflow-wrap:anywhere}}');
+  add('@media (max-width:560px){' + P + ' .rq[style*="minmax(0,1fr) auto"]{grid-template-columns:minmax(0,1fr)!important}' + P + ' .rq[style*="minmax(0,1fr) auto"]>div:last-child{text-align:left!important}' + P + ' .rq .btn[style*="height:30px"]{height:44px!important;padding:0 14px!important}}');
+  add(P + ' .rq .btn[style*="height:30px"]{min-height:32px}');
   add(P + ' .rqc input[type=file]{max-width:100%}' + P + ' .rqc .rq>*,' + P + ' .rqc .rqf>*{min-width:0}');
   add(P + ' div[style*="grid-template-columns: repeat(4, minmax(0px, 1fr))"][style*="gap: 4px"] button{min-height:44px}');
+  /* ---------- touch targets (phones and tablets): 44px, without moving anything ---------- */
+  add('@media (max-width:900px){' + P + ' .side button{min-height:44px;padding-top:13px;padding-bottom:13px}' + P + ' a.l[download]{display:inline-flex;align-items:center;min-height:44px}' + P + ' button.l,' + P + ' a.l{min-width:44px}' + P + ' input[type=checkbox]{width:22px!important;height:22px!important}' + P + ' #sjOnb button:not(.scpk){min-height:44px!important;min-width:44px}' + P + ' #sjOnb a.scp0{min-height:44px!important;display:inline-flex;align-items:center;justify-content:center}' + P + ' #sjOnb button.scpk{box-sizing:content-box!important;padding:11px!important;margin:-11px!important;min-width:0!important;min-height:0!important}' + P + ' .btn[style*="height:30px"]{height:44px!important}' + P + ' #sjOnb input[type=checkbox]{width:22px!important;height:22px!important}}');
+  add('@media (max-width:360px){' + P + ' div[style*="position: sticky"][style*="bottom: 0"] button,' + P + ' div[style*="position: sticky"][style*="bottom: 0"] a{padding-left:12px!important;padding-right:12px!important;letter-spacing:.8px!important}' + P + ' div[style*="position: sticky"][style*="bottom: 0"]{gap:8px!important}}');
+  add('@media (max-width:640px){' + P + ' main span[style*="display: flex"][style*="letter-spacing"]{flex-wrap:wrap}' + P + ' main span[style*="display: flex"][style*="letter-spacing"] span{white-space:normal!important}}');
+  add(P + ' input[type=checkbox]{flex:none}' + P + ' .rqf label.f{min-width:0;max-width:100%}' + P + ' .rqf input[type=file]{width:100%;max-width:100%}' + P + ' .rqf .f span{overflow-wrap:anywhere}');
   /* ---------- public tracking page ---------- */
   add(T + ' .tin{box-sizing:border-box;width:calc(100% - 32px);max-width:720px;padding:28px 24px}');
   add(T + ' .steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:8px 0 12px}');
@@ -80,7 +87,7 @@
   add(T + ' .tdocs{display:grid;gap:8px;margin:10px 0}');
   add(T + ' .tdoc{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;font-size:14px;color:#5F6468}');
   add(T + ' .tdoc .k{text-align:center;font-size:10px;letter-spacing:1.4px;font-weight:700;background:#EFEFF1;color:#261d3d;padding:5px 0}');
-  add(T + ' .lg{display:inline-block}' + T + ' .lg img{height:34px!important;width:auto!important;max-width:100%;object-fit:contain;display:block}');
+  add(T + ' .lg{display:inline-flex;align-items:center;min-height:44px}' + T + ' .lg img{height:34px!important;width:auto!important;max-width:100%;object-fit:contain;display:block}');
   add(T + ' a[href^="tel:"]{font-size:inherit!important;display:inline!important;gap:0!important;min-height:0!important;padding:0!important;width:auto!important;height:auto!important;white-space:nowrap}' + T + ' a[href^="tel:"] svg,' + T + ' a[href^="tel:"]::before,' + T + ' a[href^="tel:"]::after{display:none!important;content:none!important}');
   add(T + ' .btn{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}');
   add(T + ' .m{line-height:1.7}' + T + ' .m a{display:inline;padding:0}');
