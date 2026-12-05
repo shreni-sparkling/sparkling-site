@@ -61,7 +61,8 @@
   add(P + ' .card>a.l[download]{float:none;display:block;text-align:right;margin:-6px 0 10px}');
   /* history: description column + amount column share the same right edge on every line */
   add(P + ' .sjHl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}' + P + ' .sjHlr{justify-content:flex-end}' + P + ' .sjHlr>b{min-width:88px;text-align:right;font-variant-numeric:tabular-nums}' + P + ' .sjHdh>b{font-variant-numeric:tabular-nums;min-width:88px;text-align:right}');
-  add('@media (max-width:560px){' + P + ' .sjHl{grid-template-columns:minmax(0,1fr)}' + P + ' .sjHlr{justify-content:space-between}}');
+  add(P + ' .sjHl{grid-template-columns:minmax(0,1fr) 96px 136px}' + P + ' .sjHlr{display:contents}' + P + ' .sjHlr>b{grid-column:2}' + P + ' .sjHlr>button,' + P + ' .sjHlr>.sjReQ{grid-column:3;justify-self:end}' + P + ' .sjHlr>.sjReQ{grid-column:2/4}');
+  add('@media (max-width:560px){' + P + ' .sjHl{grid-template-columns:minmax(0,1fr) auto}' + P + ' .sjHlm{grid-column:1/-1}' + P + ' .sjHlr>b{grid-column:1;text-align:left;justify-self:start}' + P + ' .sjHlr>button{grid-column:2}}');
   /* order totals + order rows: orders with action buttons keep the same two tracks */
   add(P + ' .ord>div:nth-child(2) a.l,' + P + ' .ord>div:nth-child(2) button.l{white-space:nowrap}');
   add('@container (max-width:640px){' + P + ' .ord .steps span:not(.bad){font-size:0;letter-spacing:0;padding:0;height:6px}' + P + ' .ord .stpN{margin-top:8px}}');
@@ -135,6 +136,7 @@
   var tick = function () {
     try {
       [].forEach.call(document.querySelectorAll('#sjPortal .aintro'), alignIntro);
+      [].forEach.call(document.querySelectorAll('#sjPortal .sjHl b, #sjPortal .sjHdh>b'), function (b) { var t = b.textContent; if (/^\$-[\d,]/.test(t)) b.textContent = '\u2212$' + t.slice(2); });
       if (!document.getElementById('sjPolAcctCss') && document.head) { var s = document.createElement('style'); s.id = 'sjPolAcctCss'; s.textContent = css.join('\n'); document.head.appendChild(s); }
       [].forEach.call(document.querySelectorAll('#sjPortal .ord'), function (o) { stepNote(o, STEPL7, 7); });
       var t = document.getElementById('sjTrack'); if (t) { stepNote(t, STG8, 8); trackDocs(t); }
