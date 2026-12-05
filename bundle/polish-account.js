@@ -46,8 +46,33 @@
   /* ---------- onboarding component (inline-styled, so attribute selectors with !important) ---------- */
   add(P + ' label[style*="white-space: nowrap"]{white-space:normal!important}');
   add('@media (max-width:480px){' + P + ' button>span[style*="letter-spacing: 1.2px"][style*="max-width: 100%"]{letter-spacing:.4px!important;text-overflow:clip!important;overflow:visible!important}}');
+  /* ---------- round 2: layout never wider than the screen, one spacing scale, aligned headings ---------- */
+  add('@media (max-width:820px){' + P + ' .lay,' + P + ' .auth{grid-template-columns:minmax(0,1fr)}' + P + ' .lay>*{min-width:0}' + P + ' .side{scrollbar-width:none;gap:4px}' + P + ' .side::-webkit-scrollbar{display:none}}');
+  add(P + ' .side button small{margin-left:10px}');
+  add(P + ' .card{padding:20px 24px;margin-bottom:16px}');
+  add('@media (max-width:640px){' + P + ' .card{padding:16px}' + P + ' .pwrap{padding:12px 16px 40px}}');
+  add(P + ' .two{gap:16px}');
+  add(P + ' h1{margin:0 0 8px;line-height:1.15}' + P + ' h2{line-height:1.3}');
+  add(P + ' .eyb{margin:0 0 8px;line-height:1.3}');
+  add(P + ' .muted{line-height:1.5}');
+  add(P + ' .rqi{padding:10px 0}' + P + ' .rqi>div:first-child{min-width:0}' + P + ' .rqi>div:first-child>b{display:block;font-variant-numeric:tabular-nums}' + P + ' .rqi .muted{display:block}');
+  add(P + ' .rqi .pill{margin:0;justify-self:end;text-align:center}');
+  add(P + ' .card .t.sm th{width:96px;white-space:nowrap}' + P + ' .card .t.sm td{overflow-wrap:anywhere}');
+  add(P + ' .card>a.l[download]{float:none;display:block;text-align:right;margin:-6px 0 10px}');
+  /* history: description column + amount column share the same right edge on every line */
+  add(P + ' .sjHl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}' + P + ' .sjHlr{justify-content:flex-end}' + P + ' .sjHlr>b{min-width:88px;text-align:right;font-variant-numeric:tabular-nums}' + P + ' .sjHdh>b{font-variant-numeric:tabular-nums;min-width:88px;text-align:right}');
+  add('@media (max-width:560px){' + P + ' .sjHl{grid-template-columns:minmax(0,1fr)}' + P + ' .sjHlr{justify-content:space-between}}');
+  /* order totals + order rows: orders with action buttons keep the same two tracks */
+  add(P + ' .ord>div:nth-child(2) a.l,' + P + ' .ord>div:nth-child(2) button.l{white-space:nowrap}');
+  add('@container (max-width:640px){' + P + ' .ord .steps span:not(.bad){font-size:0;letter-spacing:0;padding:0;height:6px}' + P + ' .ord .stpN{margin-top:8px}}');
+  /* ---------- onboarding component round 2 ---------- */
+  add('@media (max-width:640px){' + P + ' main span[style*="white-space: nowrap"]:not(button span),' + P + ' #guar-q{white-space:normal!important}' + P + ' main>div,' + P + ' main>div>div{min-width:0}}');
+  add('@media (max-width:480px){' + P + ' nav[aria-label="Application progress"] button>span:last-child{font-size:9.5px!important;letter-spacing:.3px!important;text-overflow:clip!important;overflow:visible!important}' + P + ' div[style*="grid-template-columns: repeat(4, minmax(0px, 1fr))"][style*="gap: 4px"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}' + P + ' div[style*="position: sticky"][style*="bottom: 0"]{box-sizing:border-box;max-width:100%}}');
+  add('@media (max-width:420px){' + P + ' div[style*="grid-template-columns: minmax(0px, 180px) minmax(0px, 1fr)"]{grid-template-columns:minmax(0,38%) minmax(0,1fr)!important}' + P + ' div[style*="grid-template-columns: minmax(0px, 180px) minmax(0px, 1fr)"]>span{overflow-wrap:anywhere}}');
+  add(P + ' .rqc input[type=file]{max-width:100%}' + P + ' .rqc .rq>*,' + P + ' .rqc .rqf>*{min-width:0}');
+  add(P + ' div[style*="grid-template-columns: repeat(4, minmax(0px, 1fr))"][style*="gap: 4px"] button{min-height:44px}');
   /* ---------- public tracking page ---------- */
-  add(T + ' .tin{box-sizing:border-box;width:calc(100% - 32px);padding:28px 24px}');
+  add(T + ' .tin{box-sizing:border-box;width:calc(100% - 32px);max-width:720px;padding:28px 24px}');
   add(T + ' .steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:8px 0 12px}');
   add(T + ' .steps span{text-align:center;padding:6px 0;font-size:9px;letter-spacing:.4px;overflow:hidden;white-space:nowrap}');
   add(T + ' .stpN{font-size:12px;letter-spacing:.4px;font-weight:700;color:#3f2a57;margin:12px 0 6px}');
@@ -58,7 +83,7 @@
   add(T + ' .lg{display:inline-block}' + T + ' .lg img{height:34px!important;width:auto!important;max-width:100%;object-fit:contain;display:block}');
   add(T + ' a[href^="tel:"]{font-size:inherit!important;display:inline!important;gap:0!important;min-height:0!important;padding:0!important;width:auto!important;height:auto!important;white-space:nowrap}' + T + ' a[href^="tel:"] svg,' + T + ' a[href^="tel:"]::before,' + T + ' a[href^="tel:"]::after{display:none!important;content:none!important}');
   add(T + ' .btn{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}');
-  add(T + ' .m a{display:inline-block;padding:10px 0}');
+  add(T + ' .m{line-height:1.7}' + T + ' .m a{display:inline;padding:0}');
   /* ---------- behaviour ---------- */
   var STEPL7 = ['Received', 'Confirm', 'Confirmed', 'Invoiced', 'Paid', 'Preparing', 'Shipped'];
   var STG8 = ['Received', 'Confirm', 'Confirmed', 'Invoiced', 'Paid', 'Preparing', 'Ready', 'Shipped'];
@@ -89,8 +114,20 @@
     try { var b = o && o.body; if (typeof b === 'string' && /"type":"client_(me|login)"/.test(b)) pr.then(function (r) { return r.clone().json(); }).then(function (j) { if (j && j.rewards) rewardsKeep = j.rewards; }).catch(function () {}); } catch (e) {}
     return pr;
   };
+  /* the fallback create-account / request-verification screens say the same thing as the onboarding component's door */
+  var PERKS = [['Exceptional Inventory, Ready for You', 'Explore IGI-certified lab-grown diamonds, gemstones, and fine jewelry, with thousands of options to suit your customers.'], ['Smarter Sourcing, Made Simple', 'Browse live inventory, compare options, save favorites, and send requests—all from one account.'], ['More Than a Supplier', 'Count on dedicated wholesale support, reliable fulfillment, and opportunities designed to help you sell more.']];
+  var alignIntro = function (a) {
+    if (a.getAttribute('data-pol')) return; a.setAttribute('data-pol', '1');
+    var q = function (x) { return a.querySelector(x); };
+    if (q('.eyb')) q('.eyb').textContent = 'WELCOME TO SPARKLING JEWELRY';
+    if (q('h1')) q('h1').textContent = 'Great jewelry starts with a great partner.';
+    if (q('.sub2')) q('.sub2').style.display = 'none';
+    if (q('.lead')) q('.lead').textContent = 'Your source for exceptional lab-grown diamonds, fine jewelry, and competitive wholesale pricing—backed by the inventory, service, and support to help your business grow.';
+    var how = q('.how'); if (how) { how.innerHTML = PERKS.map(function (x) { return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>'; }).join(''); }
+  };
   var tick = function () {
     try {
+      [].forEach.call(document.querySelectorAll('#sjPortal .aintro'), alignIntro);
       if (!document.getElementById('sjPolAcctCss') && document.head) { var s = document.createElement('style'); s.id = 'sjPolAcctCss'; s.textContent = css.join('\n'); document.head.appendChild(s); }
       [].forEach.call(document.querySelectorAll('#sjPortal .ord'), function (o) { stepNote(o, STEPL7, 7); });
       var t = document.getElementById('sjTrack'); if (t) { stepNote(t, STG8, 8); trackDocs(t); }
