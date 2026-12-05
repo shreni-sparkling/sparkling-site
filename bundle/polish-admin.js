@@ -104,6 +104,7 @@
     '#sjA#sjA .sjp-nw{white-space:nowrap}',
     '#sjA#sjA .sjp-v{min-width:0}',
     '#sjA#sjA .sjp-hide{display:none!important}',
+    '#sjA#sjA td:not([data-k="nw"]) .sjp-c>*:not(.pill){white-space:normal!important;overflow-wrap:anywhere;text-overflow:ellipsis}',
     '#sjA#sjA .sjp-multi .sjp-c>*{margin-top:2px}#sjA#sjA .sjp-multi .sjp-c>*:first-child{margin-top:0}#sjA#sjA .sjp-multi .sjp-c>div{-webkit-line-clamp:2}',
     '#sjA#sjA .sjp-multi .pill{display:inline-block}',
     '#sjA#sjA td .sjp-act{display:block;margin-top:4px}',
@@ -330,6 +331,13 @@
     if (mo) mo.disconnect();
     try {
       topH();
+      $$(root, '.kpis').forEach(function (k) {
+        var n = k.children.length, w = k.clientWidth, g = 12, min = w < 480 ? 140 : 130;
+        if (n < 2 || !w) return;
+        var m = Math.max(1, Math.min(n, Math.floor((w + g) / (min + g)))), best = m, bo = 99;
+        for (var c = m; c >= Math.max(1, Math.ceil(m / 2)); c--) { var o = (c - n % c) % c; if (o < bo) { bo = o; best = c; } if (!o) break; }
+        k.style.setProperty('grid-template-columns', 'repeat(' + best + ',minmax(0,1fr))', 'important');
+      });
       $$(root, 'table').forEach(function (t) {
         var info = infos.get(t);
         if (!info) { if (t.classList.contains('sjp-done')) return; info = prep(t); if (!info) return; infos.set(t, info); list.push(t); }
