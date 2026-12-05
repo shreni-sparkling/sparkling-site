@@ -54,15 +54,20 @@
     /* list: the ADD column holds heart + VIEW on bundle rows without growing past its track */
     '[role=row]>span[style*="sticky"][style*="right"]{min-width:0;width:100%;max-width:100%;justify-self:stretch;overflow:hidden;gap:2px;padding:0 2px!important}.sjBView{min-width:0!important;padding:0 6px!important;font-size:10px!important;letter-spacing:.4px!important;height:28px!important}',
     '@media(min-width:641px){#tour-sheet [role="row"][data-sjbun] > :last-child{margin-left:0!important;padding:0 2px!important;justify-content:center!important}#tour-sheet [role="row"][data-sjbun] > :nth-last-child(2){padding-right:6px!important}}',
+    /* grid cards: certificate number truncates inside the card, never runs under the grade */
+    '.sjCard .sjL1{display:flex;align-items:baseline;gap:6px;min-width:0}.sjCard .sjL1 a{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sjCard .sjL1 b{flex:0 0 auto;white-space:nowrap}',
+    '@media(max-width:430px){.pr .pb small{letter-spacing:.8px!important;white-space:normal!important}.sjCard .sjL1 a{font-size:11px}}',
+    '@media(max-width:900px){.sjL1Bag,.sjL1Tel,.sjShowF,button.tg[aria-expanded],button.dk,#sj2Skip{min-height:44px;min-width:44px}}',
+    '@media(max-width:360px){.sjCard .sjL1{flex-wrap:wrap;row-gap:2px}.sjCard .sjL1 a{flex:1 1 100%}.sjCard .sjMeas{font-size:10px;letter-spacing:0;white-space:nowrap}}',
     /* touch: every small control gets a 44px hit area without changing how it looks */
     '@media(max-width:900px){.sjSel,.sjAdd{position:absolute}.sjSel::after,.sjAdd::after{content:"";position:absolute;inset:-9px}}'
   ].join('\n');
   var scrollOn = function () { if (!document.body.classList.contains('sjPDPon')) window.__polY = window.scrollY; };
   var ensure = function () {
-    if (document.documentElement.getAttribute('data-polish-shop')) return;
     if (!document.head || !document.body) return;
-    document.documentElement.setAttribute('data-polish-shop', '1');
-    document.head.appendChild(css); document.addEventListener('click', onClick, true); window.removeEventListener('scroll', scrollOn); window.addEventListener('scroll', scrollOn, { passive: true });
+    if (!document.getElementById('sjPolishShopCss')) document.head.appendChild(css);
+    if (document.body.__polL) return; document.body.__polL = 1;
+    document.addEventListener('click', onClick, true); window.removeEventListener('scroll', scrollOn); window.addEventListener('scroll', scrollOn, { passive: true });
   };
   setInterval(function () {
     ensure();
