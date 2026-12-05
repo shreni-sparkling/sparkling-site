@@ -29,6 +29,17 @@
     if (!el) return; el.classList.add('sjPolFlash'); setTimeout(function () { el.classList.remove('sjPolFlash'); }, 1800);
   };
   window.addEventListener('scroll', function () { if (!document.body.classList.contains('sjPDPon')) window.__polY = window.scrollY; }, { passive: true });
+  /* the 360° / video link in a row or card opens the stone's own page on its video, never a separate tab */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    var host = a.closest('[role=row],.sjCard'); if (!host || host.querySelector('[role=columnheader]')) return;
+    if (!/360|video/i.test(a.textContent || '') && !/varnivideo|blissvideos|pkonline|video/i.test(a.href)) return;
+    var cb = host.querySelector('[aria-label^="Select LG-"]'); var id = host.getAttribute('data-id') || (cb ? cb.getAttribute('aria-label').replace('Select ', '') : ''); if (!id) { var m = /(LG-\d{3,})/.exec(host.textContent || ''); id = m ? m[1] : ''; }
+    var app = DA(); if (!id || !app || !window.__sjOpenPage) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (window.__polY == null) window.__polY = window.scrollY;
+    window.__sjOpenPage('d', id); setTimeout(function () { try { app.setState({ dMedia: true }); } catch (x) {} }, 120);
+  }, true);
   var css = document.createElement('style'); css.id = 'sjPolishShopCss'; css.textContent = [
     '.sjPolFlash,.sjPolFlash>*{animation:sjPolFl 1.8s ease-out}@keyframes sjPolFl{0%,35%{background:#E4E5E6;box-shadow:inset 0 0 0 2px #6d497e}100%{background:transparent;box-shadow:none}}',
     'button[data-v="details"],.sjRdBtn,.sjRd{display:none!important}'
