@@ -36,11 +36,16 @@
   add(P + ' table.t{width:100%;table-layout:auto;border-collapse:collapse}');
   add(P + ' table.t th,' + P + ' table.t td{padding:10px 12px;vertical-align:middle}');
   add(P + ' table.t td select.in{width:100%;min-width:110px}');
-  add(P + ' .card{overflow-wrap:anywhere}');
+  add(P + ' small,' + P + ' td small{overflow-wrap:anywhere}');
   add(P + ' .card>table.t{display:table}');
+  /* team table on phones: each person becomes a small card (name + role, then actions) */
+  add('@media (max-width:640px){' + P + ' table.t:has(th:empty){display:block}' + P + ' table.t:has(th:empty) tbody,' + P + ' table.t:has(th:empty) tr{display:block}' + P + ' table.t:has(th:empty) tr:has(th){display:none}' + P + ' table.t:has(th:empty) tr:not(:has(th)){display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:4px 12px;padding:12px 0;border-top:1px solid #E4E5E6;align-items:center}' + P + ' table.t:has(th:empty) td{display:block;padding:0;border:0}' + P + ' table.t:has(th:empty) td:nth-child(3){font-size:0}' + P + ' table.t:has(th:empty) td:nth-child(3) button{font-size:13px}' + P + ' table.t:has(th:empty) td:nth-child(3){grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 12px}}');
   /* touch: stand-alone link buttons get a real target */
   add('@media (hover:none),(max-width:820px){' + P + ' button.l,' + P + ' .ord a.l,' + P + ' .odoc a.l{min-height:44px;display:inline-flex;align-items:center}' + P + ' .in,' + P + ' input:not([type=checkbox]):not([type=radio]),' + P + ' select{min-height:44px;box-sizing:border-box}}');
   add('@media (max-width:640px){' + P + ' .ord{grid-template-columns:minmax(0,1fr)}' + P + ' .ord>div:nth-child(2){flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left}' + P + ' .odoc{grid-template-columns:84px minmax(0,1fr)}' + P + ' .odoc>.muted{grid-column:2}}');
+  /* ---------- onboarding component (inline-styled, so attribute selectors with !important) ---------- */
+  add(P + ' label[style*="white-space: nowrap"]{white-space:normal!important}');
+  add('@media (max-width:480px){' + P + ' button>span[style*="letter-spacing: 1.2px"][style*="max-width: 100%"]{letter-spacing:.4px!important;text-overflow:clip!important;overflow:visible!important}}');
   /* ---------- public tracking page ---------- */
   add(T + ' .tin{box-sizing:border-box;width:calc(100% - 32px);padding:28px 24px}');
   add(T + ' .steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin:8px 0 12px}');
@@ -50,6 +55,8 @@
   add(T + ' .tdocs{display:grid;gap:8px;margin:10px 0}');
   add(T + ' .tdoc{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:center;font-size:14px;color:#5F6468}');
   add(T + ' .tdoc .k{text-align:center;font-size:10px;letter-spacing:1.4px;font-weight:700;background:#EFEFF1;color:#261d3d;padding:5px 0}');
+  add(T + ' .lg{display:inline-block}' + T + ' .lg img{height:34px!important;width:auto!important;max-width:100%;object-fit:contain;display:block}');
+  add(T + ' a[href^="tel:"]{font-size:inherit!important;display:inline!important;gap:0!important;min-height:0!important;padding:0!important;width:auto!important;height:auto!important;white-space:nowrap}' + T + ' a[href^="tel:"] svg,' + T + ' a[href^="tel:"]::before,' + T + ' a[href^="tel:"]::after{display:none!important;content:none!important}');
   add(T + ' .btn{min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center}');
   add(T + ' .m a{display:inline-block;padding:10px 0}');
   /* ---------- behaviour ---------- */
@@ -66,6 +73,15 @@
     var d = document.createElement('div'); d.className = 'stpN'; d.textContent = 'Step ' + (cur + 1) + ' of ' + n + ' · ' + (sp[cur].textContent || labels[cur]);
     el.parentNode.insertBefore(d, el);
   };
+  var trackDocs = function (t) {
+    [].forEach.call(t.querySelectorAll('p.m'), function (p) {
+      if (p.getAttribute('data-pol') || !/(Memo|Invoice) issued/.test(p.textContent)) return; p.setAttribute('data-pol', '1');
+      var h = p.innerHTML, i = h.indexOf('Invoice issued'), m = h.indexOf('Memo issued');
+      var memo = m >= 0 ? h.slice(m + 11, i >= 0 && i > m ? i : h.length).replace(/^\s*·\s*/, '').replace(/\s*·\s*$/, '') : '', inv = i >= 0 ? h.slice(i + 14).replace(/^\s*·\s*/, '') : '';
+      var row = function (k, v) { return '<div class="tdoc"><span class="k">' + k + '</span><span>Issued' + (v ? ' \u00b7 ' + v : '') + '</span></div>'; };
+      var d = document.createElement('div'); d.className = 'tdocs'; d.innerHTML = (m >= 0 ? row('MEMO', memo) : '') + (i >= 0 ? row('INVOICE', inv) : ''); p.parentNode.replaceChild(d, p);
+    });
+  };
   var rewardsKeep = null;
   var origFetch = window.fetch;
   if (origFetch) window.fetch = function (u, o) {
@@ -77,7 +93,7 @@
     try {
       if (!document.getElementById('sjPolAcctCss') && document.head) { var s = document.createElement('style'); s.id = 'sjPolAcctCss'; s.textContent = css.join('\n'); document.head.appendChild(s); }
       [].forEach.call(document.querySelectorAll('#sjPortal .ord'), function (o) { stepNote(o, STEPL7, 7); });
-      var t = document.getElementById('sjTrack'); if (t) stepNote(t, STG8, 8);
+      var t = document.getElementById('sjTrack'); if (t) { stepNote(t, STG8, 8); trackDocs(t); }
       var pp = window.__sjPortal && window.__sjPortal.P;
       if (rewardsKeep && pp && pp.me && !pp.me.rewards) { pp.me.rewards = rewardsKeep; if (/rewards/.test(location.hash)) window.__sjPortal.render(); }
       var on = document.querySelector('#sjPortal .side button.on, #sjPortal [class*=side] .on'); if (on && on.scrollIntoView && on.parentElement && on.parentElement.scrollWidth > on.parentElement.clientWidth + 2 && !on.__pol) { on.__pol = 1; on.parentElement.scrollLeft = Math.max(0, on.offsetLeft - 16); }
