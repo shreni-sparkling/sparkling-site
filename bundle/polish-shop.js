@@ -65,7 +65,42 @@
     '@media(max-width:900px){.sjL1Bag,.sjL1Tel,.sjShowF,button.tg[aria-expanded],button.dk,#sj2Skip{min-height:44px;min-width:44px}}',
     '@media(max-width:360px){.sjCard .sjL1{flex-wrap:wrap;row-gap:2px}.sjCard .sjL1 a{flex:1 1 100%}.sjCard .sjMeas{font-size:10px;letter-spacing:0;white-space:nowrap}}',
     /* touch: every small control gets a 44px hit area without changing how it looks */
-    '@media(max-width:900px){.sjSel,.sjAdd{position:absolute}.sjSel::after,.sjAdd::after{content:"";position:absolute;inset:-9px}}'
+    '@media(max-width:900px){.sjSel,.sjAdd{position:absolute}.sjSel::after,.sjAdd::after{content:"";position:absolute;inset:-9px}}',
+    /* ===== round 2: overlaps, wrapping, touch ===== */
+    /* touch hit area of the small select box / add icon: a full 44px */
+    '@media(max-width:900px){html body .sjSel::after,html body .sjAdd::after{inset:-11px!important}}',
+    /* measurement line and certificate link never clip: they wrap */
+    '.sjMeas{white-space:normal;overflow-wrap:anywhere}',
+    '@media(max-width:360px){#tab-diamonds,#tab-gemstones,#tab-jewelry,#tab-promos{padding-left:8px!important;padding-right:8px!important;letter-spacing:.04em!important}}',
+    '@media(max-width:430px){.sjCard .sjL1{flex-wrap:wrap;row-gap:4px}.sjCard .sjL1 a{flex:0 0 auto;overflow:visible;text-overflow:clip;position:relative}.sjCard .sjL1 a::after{content:"";position:absolute;inset:-12px -6px}}',
+    /* bundle-deal chip: sits on the photo's top-left corner so it never covers the select box or the add icon */
+    '.sjCard .sjDeal{right:auto!important;bottom:auto!important;left:8px;top:8px;align-items:flex-start;max-width:calc(100% - 64px)}',
+    '@media(max-width:430px){.sjCard .sjDeal{left:6px;top:44px;max-width:calc(100% - 12px);padding:4px 6px}.sjCard .sjDeal,.sjCard .sjDeal small{letter-spacing:.04em}}',
+    /* offers chooser: digits, price and caption keep their own line boxes */
+    '#sjPromos .fc3 .ct{margin-bottom:10px}#sjPromos .fc3 .pr{margin-top:10px;margin-bottom:6px}#sjPromos .fc3 .sb{margin-top:6px}#sjPromos .fc3 .n{margin-top:8px;white-space:nowrap}',
+    '#sjPromos .hero h2>b{display:block;margin-bottom:10px}#sjPromos .hero h2>span{display:block;line-height:1.05}',
+    '#sjPromos .sjPairs h2{line-height:1.05}#sjPromos .sjPairs h2 em{display:block;margin-top:8px}#sjPromos .big{gap:6px}#sjPromos .big .cw{display:block;margin-bottom:14px}',
+    /* sticky cart bar and toast: the label wraps, never runs into the button */
+    '#bag-btn-m{height:auto;min-height:50px}#bag-btn-m>span:nth-child(2){min-width:0;flex:1 1 auto}#bag-btn-m .sc-interp{display:block;white-space:normal;line-height:1.3}#bag-btn-m>span:last-child{flex:0 0 auto}',
+    '#sjToast{gap:12px}#sjToast span{min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}#sjToast button{flex:0 0 auto;min-height:44px}#sjToast[data-polhide]{display:none!important}',
+    /* filter panel: Photo / Availability groups stay on one line each and never run under the Advanced Filters toggle */
+    '#tour-filters ~ .sjAdvTg,.sjAdvTg{white-space:nowrap}.sjImgF .g button{flex:0 0 auto!important;white-space:nowrap;padding:0 8px!important;height:32px!important;letter-spacing:.02em!important}.sjImgF .g{gap:2px!important}.sjImgF>span,[data-fg="avail"]>div>div>span:first-child{letter-spacing:.04em!important}',
+    '[data-fg="avail"] button{white-space:nowrap;letter-spacing:.02em}[data-fg="avail"] button.scp0{padding-left:8px!important;padding-right:8px!important;min-width:0}',
+    '@media(min-width:901px){#filters [data-fg="avail"]{left:160px;transform:translateY(12px)}}@media(min-width:901px) and (max-width:1180px){#filters:not(.sj2Closed){padding-bottom:64px!important}}',
+    '[data-fg="growth"] button,[data-fg="growth"] button *{overflow:visible!important;text-overflow:clip!important;white-space:nowrap}[data-fg="growth"] button{padding-left:8px!important;padding-right:8px!important;letter-spacing:.02em!important}',
+    /* cart: suggestion rows wrap to two lines so the stone name is never cut; small cart controls reach 44px */
+    ':is(#sj-root,html) body .sgc{flex-wrap:wrap;row-gap:4px}:is(#sj-root,html) body .sgc .sgt{flex:1 1 0;min-width:140px}:is(#sj-root,html) body .sgc .sgt b,:is(#sj-root,html) body .sgc .sgt small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}:is(#sj-root,html) body .sgc .sga{flex:1 1 100%;justify-content:flex-end;padding-left:54px}',
+    '@media(max-width:900px){#bag-sheet button,#bag-sheet a.sjLineA,#sjOP button,#sjOP a.lnk,#sjMic{min-height:44px;min-width:44px}#bag-sheet .sjLineRm{min-width:56px}#sjOP .lnks{gap:8px}}',
+    /* signed-out Saved page: two real buttons */
+    '#sjPortal .card:has(>.muted>button.l[data-sjview="create"])>.muted{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:0}#sjPortal .card:has(>.muted>button.l[data-sjview="create"])>.muted::before{content:"Want these on every device?";font-size:15px;line-height:1.45;margin-right:4px}',
+    '#sjPortal .card>.muted>button.l[data-sjgo="home"],#sjPortal .card>.muted>button.l[data-sjview="create"]{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;height:44px;min-width:44px;padding:0 20px;border:1px solid #261d3d;background:transparent;color:#261d3d;font:700 12px/1 inherit;font-family:inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}',
+    '#sjPortal .card>.muted>button.l[data-sjview="create"]{background:#261d3d;color:#fff}#sjPortal .card>.muted>button.l:focus-visible{outline:2px solid #6d497e;outline-offset:2px}',
+    /* ===== touch: every control reaches 44px (hit area grows, the drawing stays) ===== */
+    '@media(max-width:900px){.sjL1Ico>button,.sjL1Ico>a,.sjL1Ico .sjL1Search button,.sjL1Bag{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important}.sjL1Ico .sjL1Tel{width:auto!important}.sjL1Ico{gap:0!important}body:not(.sjPDPon) input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not(#search-input){min-height:44px}#results>div:first-child button,#results>div:first-child select,.sjPager button,.sjPager select,button.all,.sjHideT,.sjAllG{min-height:44px}.sjPager button{min-width:44px!important;min-height:44px!important}button.scp5{min-width:44px;min-height:44px}button.sb,.sjStkCtl select,.sjStkCtl button,.sjStkCtl a{min-height:46px}',
+    '[role=columnheader] button,[role=row] button.scp0,[role=row] .sjBView,[role=row] a.sjRowA,[role=checkbox],#sjJump button{position:relative}[role=columnheader] button::after,[role=row] button.scp0::after,[role=row] .sjBView::after,[role=row] a.sjRowA::after,[role=row] [role=checkbox]::after,#sjJump button::after{content:"";position:absolute;inset:-15px -8px}',
+    '#tour-filters input[type=text],#tour-filters input[type=number],#tour-filters input:not([type]){min-height:44px}',
+    'footer a,#source a,.sjFoot a{display:inline-flex;align-items:center;min-height:44px}#sjaLinks a{min-width:44px;justify-content:center}',
+    '#sjPromos button{min-height:44px}.sjImgF .g{flex-wrap:wrap}:is(#sj-root,html) body .sjImgF .g button{min-height:44px!important;height:auto!important;flex:1 1 auto!important}:is(#sj-root,html) body #tour-filters [data-fg="avail"] button,:is(#sj-root,html) body #tour-filters [data-fg="growth"] button,:is(#sj-root,html) body #tour-filters .sjAllG{min-height:44px!important}:is(#sj-root,html) body #color-block button{min-width:44px!important}}'
   ].join('\n');
 
   /* ===== type scale + tracking + line-height normaliser (presentation only) =====
@@ -108,6 +143,7 @@
   };
   setInterval(function () {
     ensure(); startMO();
+    try { var tt = document.getElementById('sjToast'); if (tt) { var hide = !!document.getElementById('bag-sheet') && !!tt.querySelector('button') && /view cart/i.test(tt.textContent); if (hide) tt.setAttribute('data-polhide', '1'); else tt.removeAttribute('data-polhide'); } } catch (e) {}
     wrap(DA(), 'd'); wrap(GA(), 'g'); watch();
     try { if (window.__sjRowDet) window.__sjRowDet(false); } catch (e) {}
     [].forEach.call(document.querySelectorAll('.sjRd,.sjRdBtn,button[data-v="details"]'), function (n) { n.remove(); });
