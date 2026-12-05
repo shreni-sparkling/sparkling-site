@@ -145,6 +145,7 @@
     '@media(max-width:900px),(pointer:coarse){#sjA#sjA .top .b.x,#sjA#sjA .b.x{min-width:44px}#sjA#sjA .sjbbox .go button,#sjA#sjA .sjbalso button{min-height:44px;display:inline-flex;align-items:center}#sjA#sjA .login .link,#sjA#sjA button.link{min-height:44px;display:inline-flex;align-items:center}#sjA#sjA td a[href^="tel"],#sjA#sjA .card a[href^="tel"]{display:inline-flex;align-items:center;min-height:44px}}',
     '#sjA#sjA .card [style*="display:grid"]>*,#sjA#sjA .card form{min-width:0;max-width:100%}#sjA#sjA .card select{max-width:100%}',
     '#sjA#sjA .card code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}',
+    '@media(max-width:480px){#sjA#sjA .card form,#sjA#sjA .card form>div{flex-wrap:wrap}#sjA#sjA .card form input:not([type=checkbox]){min-width:0;flex:1 1 140px}}',
     '@media(max-width:380px){#sjA#sjA .kpis{grid-template-columns:minmax(0,1fr)}}',
     '@media (prefers-reduced-motion:reduce){#sjA#sjA *{scroll-behavior:auto!important;transition:none!important}}'
   ].join('\n');
