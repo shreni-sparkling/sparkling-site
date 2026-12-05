@@ -20,11 +20,12 @@
     /* ---- type scale: 11 / 12 / 14 / 18 / 26, nothing heavier than 700 ---- */
     '#sjA#sjA .b,#sjA#sjA .pill,#sjA#sjA th,#sjA#sjA .kpi .l,#sjA#sjA .stat span,#sjA#sjA .tabs button,#sjA#sjA .tabs .grp,#sjA#sjA .tabs .cnt,#sjA#sjA .tag,#sjA#sjA .tourcard .k,#sjA#sjA .lvl,#sjA#sjA .sjbbox .go button,#sjA#sjA .sjbalso button,#sjA#sjA .sjbbox .t,#sjA#sjA .sjbfun .l,#sjA#sjA .axis,#sjA#sjA .login label,#sjA#sjA .tabs button i,#sjA#sjA .was,#sjA#sjA h2 .was{font-size:var(--t-xs)!important}',
     '#sjA#sjA .muted,#sjA#sjA td,#sjA#sjA .note,#sjA#sjA .tabs button .lbl,#sjA#sjA .sjbsec span,#sjA#sjA .sjbfun .p,#sjA#sjA .sjbnow .sub,#sjA#sjA .sjbalso,#sjA#sjA .tourcard,#sjA#sjA code,#sjA#sjA .in,#sjA#sjA select,#sjA#sjA .row{font-size:var(--t-s)}',
-    '#sjA#sjA .note,#sjA#sjA .sjbbox .w,#sjA#sjA .sjbli,#sjA#sjA .sjbh p,#sjA#sjA .login input,#sjA#sjA .sjbreq .kpi .d{font-size:var(--t-m)}',
+    '#sjA#sjA .in,#sjA#sjA select,#sjA#sjA input:not([type=checkbox]):not([type=radio]),#sjA#sjA textarea,#sjA#sjA .note,#sjA#sjA .sjbbox .w,#sjA#sjA .sjbli,#sjA#sjA .sjbh p,#sjA#sjA .login input,#sjA#sjA .sjbreq .kpi .d{font-size:var(--t-m)}',
     '#sjA#sjA h2{font-size:var(--t-s)!important;font-weight:700!important;letter-spacing:1.6px}',
     '#sjA#sjA .sjbh h1{font-size:var(--t-l)!important;font-weight:700!important}',
     '#sjA#sjA .kpi .v,#sjA#sjA .sjbfun .v,#sjA#sjA .sjbreq .kpi .v{font-size:var(--t-xl)!important;font-weight:700!important}',
     '#sjA#sjA .sjbbox .n{font-size:var(--t-xl)!important;font-weight:700!important;line-height:1.1}',
+    '#sjA#sjA .kpi .v[style*="font-size"]{font-size:var(--t-m)!important;line-height:1.35}',
     '#sjA#sjA .stat b{font-size:var(--t-l)!important;font-weight:700!important}',
     '#sjA#sjA .code{font-size:var(--t-l)}',
     '#sjA#sjA [style*="font-weight:800"],#sjA#sjA [style*="font-weight: 800"],#sjA#sjA [style*="font-weight:900"],#sjA#sjA .tabs .cnt,#sjA#sjA .row .n,#sjA#sjA .sjbbox .t,#sjA#sjA .sjbbox .go button,#sjA#sjA .lvl{font-weight:700!important}',
@@ -82,7 +83,7 @@
     '#sjA#sjA table.sjp-fit col{min-width:0}',
     '#sjA#sjA table.sjp-fit th,#sjA#sjA table.sjp-fit td{padding:8px 8px;overflow:hidden;text-overflow:ellipsis}',
     '#sjA#sjA table.sjp-fit th:first-child,#sjA#sjA table.sjp-fit td:first-child{padding-left:8px}',
-    '#sjA#sjA table.sjp-fit td{overflow-wrap:anywhere}',
+    '#sjA#sjA table.sjp-fit td{overflow-wrap:anywhere}#sjA#sjA table.sjp-fit td:not([data-k="nw"]){white-space:normal!important}',
     '#sjA#sjA table.sjp-fit td:has(button),#sjA#sjA table.sjp-fit td:has(select){overflow:visible}',
     '#sjA#sjA th.sjp-r,#sjA#sjA td.sjp-r{text-align:right}#sjA#sjA th.sjp-c0,#sjA#sjA td.sjp-c0{text-align:center}#sjA#sjA th.sjp-l,#sjA#sjA td.sjp-l{text-align:left}',
     '#sjA#sjA th.sjp-r .sjp-c,#sjA#sjA td.sjp-r .sjp-c{text-align:right}',
@@ -101,6 +102,7 @@
     '#sjA#sjA .sjp-c br{display:none}',
     '#sjA#sjA .sjp-sub{color:#5B5470;font-size:var(--t-s);margin-top:2px}',
     '#sjA#sjA .sjp-nw{white-space:nowrap}',
+    '#sjA#sjA .sjp-v{min-width:0}',
     '#sjA#sjA .sjp-hide{display:none!important}',
     '#sjA#sjA .sjp-multi .sjp-c>*{margin-top:2px}#sjA#sjA .sjp-multi .sjp-c>*:first-child{margin-top:0}#sjA#sjA .sjp-multi .sjp-c>div{-webkit-line-clamp:2}',
     '#sjA#sjA .sjp-multi .pill{display:inline-block}',
@@ -128,6 +130,7 @@
     '#sjA#sjA table.sjp-cards td .b,#sjA#sjA table.sjp-cards td select{max-width:100%}',
 
     /* ---- phones and small tablets ---- */
+    '@media(max-width:900px){#sjA#sjA .top{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}#sjA#sjA .top::-webkit-scrollbar{display:none}#sjA#sjA .top>*{flex:0 0 auto}#sjA#sjA .top .sp{display:none}}',
     '@media(max-width:760px){#sjA#sjA{--p-top:0px}#sjA#sjA .top{position:static}#sjA#sjA .tabs{top:0}#sjA#sjA .wrap{padding:16px 12px 88px}#sjA#sjA .card{padding:12px;overflow:visible}#sjA#sjA .card table{min-width:0}#sjA#sjA .grid{grid-template-columns:minmax(0,1fr)}#sjA#sjA .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#sjA#sjA .wrap>table,#sjA#sjA .wrap>div>table{display:table;overflow:visible}}',
     '@media(max-width:900px),(pointer:coarse){#sjA#sjA .b,#sjA#sjA .in,#sjA#sjA select,#sjA#sjA input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),#sjA#sjA .b[style*="height:"],#sjA#sjA .in[style*="height:"],#sjA#sjA select[style*="height:"],#sjA#sjA input[style*="height:"]{min-height:44px;height:44px!important}#sjA#sjA .b[style*="height:"]{padding:0 14px!important}#sjA#sjA .tabs button{min-height:44px}#sjA#sjA .tabs .cnt{min-width:20px;text-align:center}#sjA#sjA textarea{min-height:88px}#sjA#sjA input[type=checkbox],#sjA#sjA input[type=radio]{width:20px;height:20px}#sjA#sjA label:has(input[type=checkbox]),#sjA#sjA label:has(input[type=radio]){min-height:32px}#sjA#sjA .tourcard .b{min-height:44px}#sjA#sjA .top .b,#sjA#sjA .top select{height:44px!important;font-size:var(--t-xs)!important}}',
     '@media(max-width:760px){#sjA#sjA .top{gap:8px;padding:8px 12px}#sjA#sjA .top .b{padding:0 12px;letter-spacing:1px}#sjA#sjA .tabs button{padding:12px 12px}#sjA#sjA .tabs button.on{border-bottom-color:#261d3d}#sjA#sjA .kpi{padding:12px}#sjA#sjA .kpi .v{font-size:22px!important}}',
@@ -226,13 +229,14 @@
     hc.forEach(function (h, k) { var kd = kinds[k]; var cls = kd === 'r' ? 'sjp-r' : kd === 'c0' ? 'sjp-c0' : 'sjp-l'; h.classList.add(cls); h.setAttribute('data-k', kd); if (txt(h)) h.setAttribute('title', txt(h)); });
     body.forEach(function (r) {
       [].forEach.call(r.cells, function (c, k) {
-        var kd = kinds[k]; c.classList.add(kd === 'r' ? 'sjp-r' : kd === 'c0' ? 'sjp-c0' : 'sjp-l');
+        var kd = kinds[k]; c.classList.add(kd === 'r' ? 'sjp-r' : kd === 'c0' ? 'sjp-c0' : 'sjp-l'); c.setAttribute('data-k', kd);
         c.setAttribute('data-l', txt(hc[k]) && kd !== 'c0' ? txt(hc[k]) : '');
-        if (kd === 'r' || kd === 'c0' || kd === 'nw' || isCtl(c) || c.querySelector('table') || c.getAttribute('data-nowrap') != null) return;
-        var s = txt(c); if (!s || s.length < 28 && !c.querySelector('.muted,br,div')) return;
+        if (c.querySelector('table')) return;
+        if (kd === 'r' || kd === 'c0' || kd === 'nw' || isCtl(c) || c.getAttribute('data-nowrap') != null) { if (c.firstChild && !(c.children.length === 1 && c.firstElementChild.classList.contains('sjp-v'))) { var v = document.createElement('div'); v.className = 'sjp-v'; while (c.firstChild) v.appendChild(c.firstChild); c.appendChild(v); } return; }
+        var s = txt(c); if (!s || s.length < 28 && !c.querySelector('.muted,br,div')) { if (c.firstChild) { var v2 = document.createElement('div'); v2.className = 'sjp-v'; while (c.firstChild) v2.appendChild(c.firstChild); c.appendChild(v2); } return; }
         // several stacked lines (status cells): keep the headline and one more, the rest goes to the tooltip
         var blocks = [].slice.call(c.children).filter(function (e) { return e.tagName !== 'BR'; });
-        var w = document.createElement('div'); w.className = 'sjp-c'; while (c.firstChild) w.appendChild(c.firstChild); c.appendChild(w); c.title = s;
+        var w = document.createElement('div'); w.className = 'sjp-c sjp-v'; while (c.firstChild) w.appendChild(c.firstChild); c.appendChild(w); c.title = s;
         if (!w.children.length || (w.children.length === 1 && w.children[0].tagName === 'BR')) w.classList.add('sjp-t');
         var stacked = [].slice.call(w.children).filter(function (e) { return e.tagName === 'DIV'; }).length >= 3;
         if (stacked) {
@@ -282,7 +286,6 @@
       else if (kd === 'act') { nat[i] = Math.min(nat[i], 300); min[i] = Math.max(info.head[i], Math.min(nat[i], 150)); flex[i] = 0.6; }
       else { nat[i] = Math.min(Math.max(nat[i], info.head[i]), 380); min[i] = Math.max(info.head[i], 96, (info.pill[i] || 0) + 18); nat[i] = Math.max(nat[i], min[i]); flex[i] = 1; }
     }
-    P.info = { n: n, kinds: kinds, nat: nat, min: min, W: W, head: info.head, pill: info.pill };
     var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
     var wd = nat.slice(), sN = sum(nat), sM = sum(min);
     if (sM > W) {                                   // cannot fit: stack as cards
