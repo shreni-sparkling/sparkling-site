@@ -126,7 +126,7 @@
     '#sjP5 .p5-wrap{max-width:1240px;margin:0 auto;padding:24px 32px 96px}',
     /* hero: media 55 / buy box 45 */
     '#sjP5 .p5-hero{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:48px;align-items:start}',
-    '#sjP5 .p5-media{position:sticky;top:calc(var(--p5top,48px) + 16px);min-width:0}',
+    '#sjP5 .p5-media{align-self:start;min-width:0}',
     '#sjP5 .p5-stage{position:relative;aspect-ratio:1/1;background:radial-gradient(120% 90% at 50% 40%,#FFFFFF 0%,#F4F4F6 70%,#ECECEF 100%);border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}',
     '#sjP5 .p5-stage img.p5-ph{width:100%;height:100%;object-fit:contain;display:block;transition:transform .45s cubic-bezier(.16,1,.3,1);transform-origin:var(--zx,50%) var(--zy,50%);cursor:zoom-in;background:#fff}',
     '#sjP5 .p5-stage.zoom img.p5-ph{transform:scale(2.2);cursor:zoom-out}',
@@ -176,7 +176,7 @@
     '#sjP5 .p5-price .p5-was{font-size:13px;color:var(--mut)}',
     '#sjP5 .p5-ids{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:13px;color:var(--mut)}',
     '#sjP5 .p5-cp{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:32px;color:var(--mut)}#sjP5 .p5-cp b{color:var(--ink);font-weight:600;font-size:13px}#sjP5 .p5-cp svg{color:var(--plum)}#sjP5 .p5-cp:hover b{text-decoration:underline;text-underline-offset:3px}#sjP5 .p5-cp.ok svg{color:#2B7A4E}',
-    '#sjP5 .p5-avail{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;font-size:15px;color:var(--ink)}#sjP5 .p5-avail i{width:8px;height:8px;border-radius:50%;background:#2B7A4E;flex:none;margin-top:8px}#sjP5 .p5-avail.hold i{background:var(--plum)}',
+    '#sjP5 .p5-avail.bun i{background:var(--plum)}#sjP5 .p5-avail{display:flex;align-items:flex-start;gap:8px;margin:12px 0 0;font-size:15px;color:var(--ink)}#sjP5 .p5-avail i{width:8px;height:8px;border-radius:50%;background:#2B7A4E;flex:none;margin-top:8px}#sjP5 .p5-avail.hold i{background:var(--plum)}',
     '#sjP5 .p5-req{font-size:13px;color:var(--mut);margin:4px 0 0 16px}',
     '#sjP5 .p5-cta{display:flex;flex-direction:column;gap:8px;margin-top:24px}',
     '#sjP5 .p5-btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 20px;font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}',
@@ -184,15 +184,16 @@
     '#sjP5 .p5-btn.pri.on{background:#fff;color:var(--panel);box-shadow:inset 0 0 0 2px var(--panel)}#sjP5 .p5-btn.pri.on:hover{background:var(--fld)}',
     '#sjP5 .p5-btn.sec{background:#fff;color:var(--panel);box-shadow:inset 0 0 0 1px var(--sil)}#sjP5 .p5-btn.sec:hover{box-shadow:inset 0 0 0 1px var(--panel)}',
     '#sjP5 .p5-btn .rm{display:none}#sjP5 .p5-btn.pri.on:hover .rm{display:inline}#sjP5 .p5-btn.pri.on:hover .lb{display:none}',
-    '#sjP5 .p5-acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}',
+    '#sjP5 .p5-acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-top:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}',
     '#sjP5 .p5-act{all:unset;box-sizing:border-box;position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:64px;padding:8px 4px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--mid);text-align:center}',
-    '#sjP5 .p5-act + .p5-act{border-left:1px solid var(--line)}#sjP5 .p5-act:hover{background:var(--fld);color:var(--ink)}',
+    '#sjP5 .p5-act[hidden]{display:none}#sjP5 .p5-act + .p5-act{border-left:1px solid var(--line)}#sjP5 .p5-act[hidden] + .p5-act{border-left:0}#sjP5 .p5-act:hover{background:var(--fld);color:var(--ink)}',
     '#sjP5 .p5-act[aria-pressed="true"]{color:var(--ink)}#sjP5 .p5-act[aria-pressed="true"] svg{color:var(--plum)}#sjP5 .p5-act.sv[aria-pressed="true"] svg{fill:var(--plum)}',
     '#sjP5 .p5-hit{position:absolute!important;inset:0!important;opacity:0!important;display:block!important;width:auto!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;background:none!important}',
     /* bundle offer */
     '#sjP5 .p5-bun{margin-top:16px;padding:16px;border:1px solid var(--line2);background:var(--fld);font-size:13px;color:var(--ink)}#sjP5 .p5-bun b{font-weight:700}',
     /* retail */
     '#sjP5 .p5-rtl{margin-top:24px;padding:16px 0;border-top:1px solid var(--line)}#sjP5 .p5-rtl p{margin:4px 0 0;font-size:15px}#sjP5 .p5-rtl a{color:var(--plum)}',
+    '#sjP5 .p5-rbar{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:8px 16px;background:var(--panel);color:#fff;font-size:13px;text-align:center;flex-wrap:wrap}#sjP5 .p5-rbar b{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}#sjP5 .p5-rbar span{color:#E4E5E6}',
     /* sections */
     '#sjP5 .p5-sec{margin-top:64px}',
     '#sjP5 h2.p5-h{margin:0 0 16px;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:0;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:16px}',
@@ -249,8 +250,7 @@
     ' #sjP5 .p5-sec{margin-top:48px}',
     ' #sjP5 .p5-tiles{grid-template-columns:minmax(0,1fr)}',
     ' #sjP5 .p5-mgrid{grid-template-columns:minmax(0,1fr);gap:12px}#sjP5 .p5-fig{padding:12px}#sjP5 .p5-fig svg{max-width:260px}',
-    ' body.sjPDPon #sjPDPnav .in{padding:0 12px;gap:8px;overflow:hidden}body.sjPDPon #sjPDPnav .tb{display:none}body.sjPDPon #sjPDPnav img{margin-right:0}body.sjPDPon #sjPDPnav .bk{margin-left:auto!important}',
-    ' body.sjPDPon #sjPDPnav .bk,body.sjPDPon #sjPDPnav .bg{height:44px;margin-left:0;padding:0 12px;flex:none}body.sjPDPon #sjPDPnav{height:52px}body.sjPDPon #sjPDPnav .in{height:52px}#sjP5{--p5top:52px}',
+
     ' #sjP5 .p5-cert{grid-template-columns:auto 1fr;gap:16px;padding:16px}#sjP5 .p5-cert .p5-btn{grid-column:1/-1}',
     ' #sjP5 .p5-row{grid-auto-columns:minmax(160px,calc((100% - 12px) / 2.2))}#sjP5 .p5-arw{display:none}',
     ' #sjP5 .p5-sbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:9050;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line2);box-shadow:0 -6px 20px rgba(24,19,32,.08)}',
@@ -258,6 +258,7 @@
     ' #sjP5 .p5-sbar .p5-btn{height:48px;flex:none;padding:0 18px}',
     ' body.sjPDPon.p5bar .sjBagBarEl{bottom:calc(69px + env(safe-area-inset-bottom))!important}',
     '}',
+    '@media (max-width:900px){body.sjPDPon #sjPDPnav .in{padding:0 12px;gap:8px;overflow:hidden}body.sjPDPon #sjPDPnav .tb{display:none}body.sjPDPon #sjPDPnav img{margin-right:0}body.sjPDPon #sjPDPnav .bk{margin-left:auto!important}body.sjPDPon #sjPDPnav .bk,body.sjPDPon #sjPDPnav .bg{height:44px;margin-left:0;padding:0 12px;flex:none;white-space:nowrap}body.sjPDPon #sjPDPnav .bg{margin-left:0!important}body.sjPDPon #sjPDPnav{height:52px}body.sjPDPon #sjPDPnav .in{height:52px}#sjP5{--p5top:52px}}',
     '@media (max-width:359px){#sjP5 .p5-sbar .p5-btn{padding:0 12px;letter-spacing:.8px}#sjP5 .p5-price b{font-size:18px}}',
     '@media (pointer:coarse),(max-width:1023px){#sjP5 .p5-cp{min-height:44px}#sjP5 .p5-note .p5-link{min-height:44px}}',
     '@media (prefers-reduced-motion:reduce){#sjP5 *{transition:none!important}}',
@@ -412,7 +413,7 @@
     var chips = '<ul class="p5-chips">' + (x.fancy ? '<li><i class="p5-sw" style="background:' + tintOf(x).glow + '"></i>' + esc(colorName(x)) + '</li>' : '<li><i class="p5-sw" style="background:linear-gradient(135deg,#fff,#DADDE1)"></i>Color ' + esc(colorName(x)) + '</li>') + (x.clar ? '<li>' + esc(x.clar) + '</li>' : '') + (x.cut && CUTN[up(x.cut)] ? '<li>' + esc(CUTN[up(x.cut)]) + ' cut</li>' : '') + (x.growth ? '<li>' + esc(x.growth) + '</li>' : '') + '</ul>';
     var head = '<div class="p5-trow"><h1 class="p5-title">' + f2(x.wt) + ' ct ' + esc(shapeName(x)) + '</h1>' + (R ? '' : '<div class="p5-pn"><button type="button" data-p5nav="-1" aria-label="Previous diamond">' + IC.prev + '</button><button type="button" data-p5nav="1" aria-label="Next diamond">' + IC.next + '</button></div>') + '</div>' + (R ? '' : '<div class="p5-pos" data-p5pos></div>') + chips;
     if (R) {
-      var who = String(R.who || '').trim(); var whoH = who ? esc(who) : 'your jeweler';
+      var who = String(R.who || '').trim(); var whoH = who ? esc(who) : 'your jeweler'; var em = /([^\s,]+@[^\s,]+)/.exec(who), ph = /(\+?\d[\d\s().-]{7,}\d)/.exec(who); if (em) whoH = whoH.replace(esc(em[1]), '<a href="mailto:' + esc(em[1]) + '">' + esc(em[1]) + '</a>'); else if (ph) whoH = whoH.replace(esc(ph[1]), '<a href="tel:' + esc(ph[1].replace(/[^\d+]/g, '')) + '">' + esc(ph[1]) + '</a>');
       return head + '<div class="p5-price" style="grid-template-columns:1fr"><div><span class="p5-lab">Price</span><b>' + '$' + Math.round(retailOf(x.price, R.f)).toLocaleString('en-US') + '</b></div></div>' +
         '<div class="p5-ids"><span>IGI report <b style="color:var(--ink);font-weight:600">' + esc(x.report || 'on request') + '</b></span></div>' +
         '<div class="p5-rtl"><span class="p5-lab">Interested in this stone?</span><p>Ask ' + whoH + ' — they can hold it, set it, or show you a few like it.</p></div>';
@@ -420,7 +421,7 @@
     var price = b ? '<div class="p5-price"><div><span class="p5-lab">Bundle price per carat</span><b>$' + esc(b.r) + '<small>/ct</small></b>' + (+x.ppc ? '<span class="p5-was">$' + esc(Math.round(x.ppc)) + '/ct on its own</span>' : '') + '</div><div><span class="p5-lab">Bundle of 20</span><b>' + money(b.p) + '</b><span class="p5-was">' + (+b.ct ? (+b.ct).toFixed(2) + ' ct total' : '') + '</span></div></div>'
       : '<div class="p5-price"><div><span class="p5-lab">Price per carat</span><b>' + money0(x.ppc) + '<small>/ct</small></b></div><div><span class="p5-lab">Total</span><b>' + money(x.price) + '</b></div></div>';
     var ids = '<div class="p5-ids"><button type="button" class="p5-cp" data-p5copy="' + esc(x.id) + '" aria-label="Copy stock number ' + esc(x.id) + '">Stock # <b>' + esc(x.id) + '</b>' + IC.copy + '</button>' + (x.report ? '<button type="button" class="p5-cp" data-p5copy="' + esc(x.report) + '" aria-label="Copy IGI report number ' + esc(x.report) + '">IGI <b>' + esc(x.report) + '</b>' + IC.copy + '</button>' : '') + '</div>';
-    var avail = b ? '<p class="p5-avail"><i></i><span>Sold as part of 20-stone bundle ' + esc(b.id) + ' — not on its own while it’s in the bundle.</span></p>'
+    var avail = b ? '<p class="p5-avail bun"><i></i><span>Sold as part of 20-stone bundle ' + esc(b.id) + ' — not on its own while it’s in the bundle.</span></p>'
       : hold ? '<p class="p5-avail hold"><i></i><span>On hold for another buyer. Add it to your inquiry and we’ll tell you the moment it frees up.</span></p>'
         : '<p class="p5-avail"><i></i><span>In stock · ships in about 2 business days</span></p>';
     var cta = b ? '<div class="p5-cta"><button type="button" class="p5-btn pri" data-p5bun="add">' + IC.cart + '<span class="lb">Add bundle to cart</span></button><button type="button" class="p5-btn sec" data-bview="' + esc(b.id) + '" data-bstone="' + esc(x.id) + '">See all 20 stones</button><button type="button" class="p5-btn sec" data-p5ask="ask"><span data-p5asklbl>Ask about this stone</span></button></div>'
@@ -431,7 +432,8 @@
   var pageHtml = function (x) {
     var R = retail(x.id);
     var cert = '<section class="p5-sec" aria-labelledby="p5h-cert"><h2 class="p5-h" id="p5h-cert">Certificate</h2><div class="p5-cert"><img src="assets/igi-mark.svg" alt="IGI"><div><span class="p5-lab">IGI report</span><div class="n">' + esc(x.report || 'Report on request') + '</div><div class="d">Lab-grown diamond' + (x.growth ? ' · ' + esc(x.growth) + ' growth' : '') + ' · ' + f2(x.wt) + ' ct ' + esc(shapeName(x).toLowerCase()) + '</div></div>' + (x.report ? '<a class="p5-btn sec" href="https://api.igi.org/viewpdf.php?r=' + encodeURIComponent(x.report) + '" target="_blank" rel="noopener" data-p5cert="1">View the report ' + IC.ext + '</a>' : '<button type="button" class="p5-btn sec" data-p5ask="ask">Ask for the report</button>') + '</div></section>';
-    return '<div class="p5-wrap"><div class="p5-hero"><section class="p5-media" aria-label="Photos and video"><div class="p5-stage" data-p5stage></div><div class="p5-under" data-p5under></div></section><section class="p5-buy" aria-label="Price and actions">' + buyHtml(x) + '</section></div>' +
+    var rbar = R ? '<div class="p5-rbar"><b>' + esc(R.who ? String(R.who).split(/[·|,]/)[0].trim() : 'A stone picked for you') + '</b><span>IGI-certified lab-grown diamond</span></div>' : '';
+    return rbar + '<div class="p5-wrap"><div class="p5-hero"><section class="p5-media" aria-label="Photos and video"><div class="p5-stage" data-p5stage></div><div class="p5-under" data-p5under></div></section><section class="p5-buy" aria-label="Price and actions">' + buyHtml(x) + '</section></div>' +
       '<section class="p5-sec" aria-labelledby="p5h-ag"><h2 class="p5-h" id="p5h-ag">At a glance</h2>' + tilesHtml(x) + '</section>' +
       '<section class="p5-sec" aria-labelledby="p5h-ms"><h2 class="p5-h" id="p5h-ms">Measurements</h2>' + measHtml(x) + '</section>' + cert +
       (R ? '' : '<section class="p5-sec" data-p5sim hidden aria-labelledby="p5h-sim"><h2 class="p5-h" id="p5h-sim">Similar stones in stock<span class="p5-arw"><button type="button" data-p5car="-1" aria-label="Scroll similar stones back">' + IC.prev + '</button><button type="button" data-p5car="1" aria-label="Scroll similar stones forward">' + IC.next + '</button></span></h2><div class="p5-row"></div></section><section class="p5-sec" data-p5rec hidden aria-labelledby="p5h-rec"><h2 class="p5-h" id="p5h-rec">Recently viewed<span class="p5-arw"><button type="button" data-p5car="-1" aria-label="Scroll recently viewed back">' + IC.prev + '</button><button type="button" data-p5car="1" aria-label="Scroll recently viewed forward">' + IC.next + '</button></span></h2><div class="p5-row"></div></section>') +
@@ -459,6 +461,7 @@
     var on = inCart(id), hold = !x.inst;
     [].forEach.call(el.querySelectorAll('[data-p5add]'), function (b) { var k = (on ? 1 : 0) + '|' + (hold ? 1 : 0); if (b.getAttribute('data-k') === k) return; b.setAttribute('data-k', k); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); b.innerHTML = on ? IC.check + '<span class="lb">' + (hold ? 'In your inquiry' : 'In your cart') + '</span><span class="rm">Remove</span>' : (hold ? IC.inq : IC.cart) + '<span class="lb">' + (hold ? 'Add to inquiry' : 'Add to cart') + '</span>'; b.setAttribute('aria-label', on ? (hold ? 'In your inquiry — remove' : 'In your cart — remove') : (hold ? 'Add to inquiry' : 'Add to cart')); });
     var as = askState(); setTxt(el.querySelector('[data-p5asklbl]'), as === 'ASK' ? 'Ask about this stone' : /^ASKED/.test(as) ? 'Asked ✓ · ask again' : 'Ask about this stone');
+    var sb0 = el.querySelector('[data-p5save]'); if (sb0) { var canSave = !!(hiddenBar() && hiddenBar().querySelector('.sjHeart')); if (sb0.hidden === canSave) sb0.hidden = !canSave; }
     var sv = isSaved(id), sb = el.querySelector('[data-p5save]'); if (sb && sb.getAttribute('aria-pressed') !== String(sv)) { sb.setAttribute('aria-pressed', String(sv)); setTxt(sb.querySelector('span'), sv ? 'Saved' : 'Save'); sb.setAttribute('aria-label', sv ? 'Saved — remove from saved' : 'Save for later'); }
     var cm = inCmp(id), cb = el.querySelector('[data-p5cmp]'); if (cb && cb.getAttribute('aria-pressed') !== String(cm)) { cb.setAttribute('aria-pressed', String(cm)); setTxt(cb.querySelector('span'), cm ? 'In compare' : 'Compare'); }
     setTxt(el.querySelector('[data-p5pos]'), posText());
@@ -500,7 +503,7 @@
     /* "NO PHOTO YET" captions in similar / recent / saved: replace with the art, no caption */
     [].forEach.call(document.querySelectorAll('.sjPDPsim .im > span, .sjRecent .im > span, #sjSaved .ph > span, .sjSavedPanel .ph > span'), function (s) { if (!/NO PHOTO YET/i.test(s.textContent || '')) return; var host = s.closest('a,[data-sjopen],.it'); var href = (host && (host.getAttribute('href') || host.getAttribute('data-sjopen') || (host.querySelector('[data-sjopen]') || {}).getAttribute && host.querySelector('[data-sjopen]').getAttribute('data-sjopen'))) || ''; var m = /(?:diamond\/|d\|)([^|#?]+)$/.exec(decodeURIComponent(href)); var x = m && a.byId[m[1]]; var wrap = document.createElement('span'); wrap.innerHTML = x ? artHtml(x) : artHtml({ shape: 'round' }); s.replaceWith(wrap.firstChild); });
     /* recently viewed cards (list pages): no redundant DIAMOND badge; fancy stones show their color, not "Color —" */
-    [].forEach.call(document.querySelectorAll('.sjRecent a[href*="#/diamond/"]'), function (c) { var k = c.querySelector(':scope > .k'); if (k && !k.classList.contains('p5hide')) k.classList.add('p5hide'); if (c.getAttribute('data-p5c')) return; var m = /#\/diamond\/(.+)$/.exec(c.getAttribute('href') || ''); var x = m && a.byId[decodeURIComponent(m[1])]; if (!x) return; c.setAttribute('data-p5c', '1'); var sm = c.querySelector('small'); if (sm && x.fancy && /Color\s+—/.test(sm.textContent)) sm.textContent = [colorName(x), 'Clarity ' + (x.clar || '—')].join(' · '); });
+    [].forEach.call(document.querySelectorAll('.sjRecent a[href*="#/diamond/"]'), function (c) { var k = c.querySelector(':scope > .k'); if (k && !k.classList.contains('p5hide')) k.classList.add('p5hide'); if (c.getAttribute('data-p5c')) return; var m = /#\/diamond\/(.+)$/.exec(c.getAttribute('href') || ''); var x = m && a.byId[decodeURIComponent(m[1])]; if (!x) return; c.setAttribute('data-p5c', '1'); var sm = c.querySelector('small'); if (sm && x.fancy && /Color\s+—/.test(sm.textContent)) sm.textContent = [colorName(x), x.clar || '—'].join(' · '); });
   };
 
   /* ---------------------------------------------------------------- main loop */
@@ -515,5 +518,7 @@
     if (!el || P.id !== x.id || P.el !== el) render(x); else sync(false);
     try { decorateOutside(); } catch (e) {}
   };
+  /* Escape closes the open pop-up (share, ask, bundle) without also leaving the page */
+  window.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || !document.getElementById('sjP5')) return; var m = document.querySelector('#sjShare,#sjAsk,#sjBModal.on'); if (!m) return; e.stopImmediatePropagation(); e.preventDefault(); var x = m.querySelector('.x,[aria-label="Close"],[aria-label="Close details"]'); if (x) x.click(); else m.remove(); }, true);
   setInterval(function () { try { tick(); } catch (e) { window.__sjP5Err = e && (e.stack || e.message); } }, 200);
 })();
