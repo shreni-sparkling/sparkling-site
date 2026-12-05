@@ -142,7 +142,7 @@
     '@media(max-width:760px){#sjA#sjA{--p-top:0px}#sjA#sjA .top{position:static}#sjA#sjA .tabs{top:0}#sjA#sjA .wrap{padding:16px 12px 88px}#sjA#sjA .card{padding:12px;overflow:visible}#sjA#sjA .card table{min-width:0}#sjA#sjA .grid{grid-template-columns:minmax(0,1fr)}#sjA#sjA .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#sjA#sjA .wrap>table,#sjA#sjA .wrap>div>table{display:table;overflow:visible}}',
     '@media(max-width:900px),(pointer:coarse){#sjA#sjA .b,#sjA#sjA .in,#sjA#sjA select,#sjA#sjA input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),#sjA#sjA .b[style*="height:"],#sjA#sjA .in[style*="height:"],#sjA#sjA select[style*="height:"],#sjA#sjA input[style*="height:"]{min-height:44px;height:44px!important}#sjA#sjA .b[style*="height:"]{padding:0 14px!important}#sjA#sjA .tabs button{min-height:44px}#sjA#sjA .tabs .cnt{min-width:20px;text-align:center}#sjA#sjA textarea{min-height:88px}#sjA#sjA input[type=checkbox],#sjA#sjA input[type=radio]{width:20px;height:20px}#sjA#sjA label:has(input[type=checkbox]),#sjA#sjA label:has(input[type=radio]){min-height:32px}#sjA#sjA .tourcard .b{min-height:44px}#sjA#sjA .top .b,#sjA#sjA .top select{height:44px!important;font-size:var(--t-xs)!important}}',
     '@media(max-width:760px){#sjA#sjA .top{gap:8px;padding:8px 12px}#sjA#sjA .top .b{padding:0 12px;letter-spacing:1px}#sjA#sjA .tabs button{padding:12px 12px}#sjA#sjA .tabs button.on{border-bottom-color:#261d3d}#sjA#sjA .kpi{padding:12px}#sjA#sjA .kpi .v{font-size:22px!important}}',
-    '@media(max-width:900px),(pointer:coarse){#sjA#sjA .top .b.x,#sjA#sjA .b.x{min-width:44px}#sjA#sjA .sjbbox .go button,#sjA#sjA .sjbalso button{min-height:44px;display:inline-flex;align-items:center}#sjA#sjA td a[href^="tel"],#sjA#sjA .card a[href^="tel"]{display:inline-flex;align-items:center;min-height:44px}}',
+    '@media(max-width:900px),(pointer:coarse){#sjA#sjA .top .b.x,#sjA#sjA .b.x{min-width:44px}#sjA#sjA .sjbbox .go button,#sjA#sjA .sjbalso button{min-height:44px;display:inline-flex;align-items:center}#sjA#sjA .login .link,#sjA#sjA button.link{min-height:44px;display:inline-flex;align-items:center}#sjA#sjA td a[href^="tel"],#sjA#sjA .card a[href^="tel"]{display:inline-flex;align-items:center;min-height:44px}}',
     '#sjA#sjA .card [style*="display:grid"]>*,#sjA#sjA .card form{min-width:0;max-width:100%}#sjA#sjA .card select{max-width:100%}',
     '#sjA#sjA .card code{overflow-wrap:anywhere;word-break:break-word;white-space:normal}',
     '@media(max-width:380px){#sjA#sjA .kpis{grid-template-columns:minmax(0,1fr)}}',
@@ -280,7 +280,7 @@
     box.classList.add('sjp-w');
     t.classList.remove('sjp-cards', 'sjp-fit'); box.classList.remove('sjp-scroll');
     var old = t.querySelector('colgroup'); if (old) old.remove();
-    var W = Math.floor(box.clientWidth || (box.parentElement && box.parentElement.clientWidth) || 0);
+    var W = Math.floor(box.clientWidth || (box.parentElement && box.parentElement.clientWidth) || 0); if (t.parentElement && t.parentElement.clientWidth && t.parentElement.clientWidth < W) W = t.parentElement.clientWidth;
     if (!W) return false;
     if (!info.nat) {
       t.classList.add('sjp-measure');
