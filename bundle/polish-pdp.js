@@ -153,7 +153,7 @@
     '#sjP5 .p5-th span.b svg{position:absolute}',
     '#sjP5 .p5-th[aria-selected="true"]{color:var(--ink)}#sjP5 .p5-th[aria-selected="true"] span.b{border:2px solid var(--panel)}',
     '#sjP5 .p5-th:hover span.b{border-color:var(--plum)}',
-    '#sjP5 .p5-note{font-size:13px;color:var(--mut);line-height:1.45}#sjP5 .p5-note .p5-link{min-height:32px}',
+    '#sjP5 .p5-note{font-size:13px;color:var(--mut);line-height:1.45}#sjP5 .p5-note .p5-link{display:flex;width:max-content;min-height:32px}',
     '#sjP5 .p5-note b{color:var(--mid);font-weight:600}',
     '#sjP5 .p5-link{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--plum);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#C9B6D6}',
     '#sjP5 .p5-link:hover{color:var(--panel);text-decoration-color:currentColor}',
@@ -197,8 +197,8 @@
     /* sections */
     '#sjP5 .p5-sec{margin-top:64px}',
     '#sjP5 h2.p5-h{margin:0 0 16px;font-size:18px;line-height:1.3;font-weight:700;letter-spacing:0;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:16px}',
-    '#sjP5 .p5-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}',
-    '#sjP5 .p5-tile{padding:16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}',
+    '#sjP5 .p5-tiles{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-left:1px solid var(--line)}',
+    '#sjP5 .p5-tile{flex:1 1 200px;padding:16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}',
     '#sjP5 .p5-tile .v{font-size:18px;font-weight:700;line-height:1.3;color:var(--ink)}',
     '#sjP5 .p5-tile .d{font-size:13px;color:var(--mut);line-height:1.4}',
     '#sjP5 .p5-scale{margin-top:auto;padding-top:12px}',
@@ -234,7 +234,7 @@
     '#sjP5 .p5-card .pr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px;font-size:15px;font-weight:700}#sjP5 .p5-card .pr span{font-size:13px;font-weight:600;color:var(--mid)}',
     '#sjP5 .p5-arw{display:inline-flex;gap:8px}#sjP5 .p5-arw button{all:unset;cursor:pointer;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line2);color:var(--mid)}#sjP5 .p5-arw button:hover{border-color:var(--plum);color:var(--ink)}',
     /* phone sticky bar */
-    '#sjP5 .p5-sbar{display:none}',
+    '#sjP5 .p5-sbar{display:none}#sjP5 .p5-sbar .pp b{font-size:18px}',
     /* ≤1023: one column, media stays first */
     '@media (max-width:1023px){#sjP5 .p5-wrap{padding:16px 24px 96px}#sjP5 .p5-hero{grid-template-columns:minmax(0,1fr);gap:24px}#sjP5 .p5-media{position:static;max-width:640px;width:100%;margin:0 auto}#sjP5 .p5-mgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#sjP5 .p5-mgrid .p5-mtw{grid-column:1/-1}#sjP5 .p5-row{grid-auto-columns:minmax(200px,calc((100% - 24px) / 3))}}',
     /* phones */
@@ -248,7 +248,7 @@
     ' #sjP5 .p5-cta .p5-btn.pri{display:none}',
     ' #sjP5 .p5-btn{height:48px}',
     ' #sjP5 .p5-sec{margin-top:48px}',
-    ' #sjP5 .p5-tiles{grid-template-columns:minmax(0,1fr)}',
+    ' #sjP5 .p5-tile{flex-basis:100%}',
     ' #sjP5 .p5-mgrid{grid-template-columns:minmax(0,1fr);gap:12px}#sjP5 .p5-fig{padding:12px}#sjP5 .p5-fig svg{max-width:260px}',
 
     ' #sjP5 .p5-cert{grid-template-columns:auto 1fr;gap:16px;padding:16px}#sjP5 .p5-cert .p5-btn{grid-column:1/-1}',
@@ -418,10 +418,10 @@
         '<div class="p5-ids"><span>IGI report <b style="color:var(--ink);font-weight:600">' + esc(x.report || 'on request') + '</b></span></div>' +
         '<div class="p5-rtl"><span class="p5-lab">Interested in this stone?</span><p>Ask ' + whoH + ' — they can hold it, set it, or show you a few like it.</p></div>';
     }
-    var price = b ? '<div class="p5-price"><div><span class="p5-lab">Bundle price per carat</span><b>$' + esc(b.r) + '<small>/ct</small></b>' + (+x.ppc ? '<span class="p5-was">$' + esc(Math.round(x.ppc)) + '/ct on its own</span>' : '') + '</div><div><span class="p5-lab">Bundle of 20</span><b>' + money(b.p) + '</b><span class="p5-was">' + (+b.ct ? (+b.ct).toFixed(2) + ' ct total' : '') + '</span></div></div>'
+    var price = b ? '<div class="p5-price"><div><span class="p5-lab">Bundle per carat</span><b>$' + esc(b.r) + '<small>/ct</small></b>' + (+x.ppc ? '<span class="p5-was">$' + esc(Math.round(x.ppc)) + '/ct on its own</span>' : '') + '</div><div><span class="p5-lab">Bundle of 20</span><b>' + money(b.p) + '</b><span class="p5-was">' + (+b.ct ? (+b.ct).toFixed(2) + ' ct total' : '') + '</span></div></div>'
       : '<div class="p5-price"><div><span class="p5-lab">Price per carat</span><b>' + money0(x.ppc) + '<small>/ct</small></b></div><div><span class="p5-lab">Total</span><b>' + money(x.price) + '</b></div></div>';
     var ids = '<div class="p5-ids"><button type="button" class="p5-cp" data-p5copy="' + esc(x.id) + '" aria-label="Copy stock number ' + esc(x.id) + '">Stock # <b>' + esc(x.id) + '</b>' + IC.copy + '</button>' + (x.report ? '<button type="button" class="p5-cp" data-p5copy="' + esc(x.report) + '" aria-label="Copy IGI report number ' + esc(x.report) + '">IGI <b>' + esc(x.report) + '</b>' + IC.copy + '</button>' : '') + '</div>';
-    var avail = b ? '<p class="p5-avail bun"><i></i><span>Sold as part of 20-stone bundle ' + esc(b.id) + ' — not on its own while it’s in the bundle.</span></p>'
+    var avail = b ? '<p class="p5-avail bun"><i></i><span>Sold as part of 20-stone bundle <span style="white-space:nowrap">' + esc(b.id) + '</span> — not on its own while it’s in the bundle.</span></p>'
       : hold ? '<p class="p5-avail hold"><i></i><span>On hold for another buyer. Add it to your inquiry and we’ll tell you the moment it frees up.</span></p>'
         : '<p class="p5-avail"><i></i><span>In stock · ships in about 2 business days</span></p>';
     var cta = b ? '<div class="p5-cta"><button type="button" class="p5-btn pri" data-p5bun="add">' + IC.cart + '<span class="lb">Add bundle to cart</span></button><button type="button" class="p5-btn sec" data-bview="' + esc(b.id) + '" data-bstone="' + esc(x.id) + '">See all 20 stones</button><button type="button" class="p5-btn sec" data-p5ask="ask"><span data-p5asklbl>Ask about this stone</span></button></div>'
