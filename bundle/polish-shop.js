@@ -28,9 +28,8 @@
     if (!id) return; var el = [].slice.call(document.querySelectorAll('[data-id],[role=row],.sjCard')).find(function (n) { return (n.getAttribute('data-id') === id) || ((n.getAttribute('role') === 'row') && (n.textContent || '').indexOf(id) >= 0 && !n.querySelector('[role=columnheader]')); });
     if (!el) return; el.classList.add('sjPolFlash'); setTimeout(function () { el.classList.remove('sjPolFlash'); }, 1800);
   };
-  window.addEventListener('scroll', function () { if (!document.body.classList.contains('sjPDPon')) window.__polY = window.scrollY; }, { passive: true });
   /* the 360° / video link in a row or card opens the stone's own page on its video, never a separate tab */
-  document.addEventListener('click', function (e) {
+  var onClick = function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
     var host = a.closest('[role=row],.sjCard'); if (!host || host.querySelector('[role=columnheader]')) return;
     if (!/360|video/i.test(a.textContent || '') && !/varnivideo|blissvideos|pkonline|video/i.test(a.href)) return;
@@ -39,12 +38,34 @@
     e.preventDefault(); e.stopImmediatePropagation();
     if (window.__polY == null) window.__polY = window.scrollY;
     window.__sjOpenPage('d', id); setTimeout(function () { try { app.setState({ dMedia: true }); } catch (x) {} }, 120);
-  }, true);
+  };
   var css = document.createElement('style'); css.id = 'sjPolishShopCss'; css.textContent = [
     '.sjPolFlash,.sjPolFlash>*{animation:sjPolFl 1.8s ease-out}@keyframes sjPolFl{0%,35%{background:#E4E5E6;box-shadow:inset 0 0 0 2px #6d497e}100%{background:transparent;box-shadow:none}}',
-    'button[data-v="details"],.sjRdBtn,.sjRd{display:none!important}'
-  ].join('\n'); document.head.appendChild(css);
+    'button[data-v="details"],.sjRdBtn,.sjRd{display:none!important}',
+    /* focus ring only for keyboard focus; programmatic focus on headings draws no box */
+    'h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus,h3[tabindex="-1"]:focus,h4[tabindex="-1"]:focus,[tabindex="-1"]:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}',
+    /* hero price tiles + see-what's-available button */
+    '.pr .pb b{display:block;line-height:1.05}.pr .pb small{display:block;margin-top:8px;line-height:1.25}',
+    'button.tg[aria-expanded]{padding-left:22px!important;padding-right:22px!important;white-space:nowrap}',
+    /* sticky list bar on phones: nothing may push past the edge */
+    '@media(max-width:430px){.sjStkCtl{gap:4px!important}.sjStkCtl>*{flex:0 0 auto!important}.sjStkCtl select{max-width:132px}}',
+    /* cart: bundle-deal suggestions wrap instead of clipping */
+    '.sgc .sgt{min-width:0}.sgc .sgt b,.sgc .sgt small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.3}.sgc .sgt small{margin-top:3px}.sgc .sga{flex-wrap:wrap;row-gap:6px}.sgc .sga em{display:block;width:100%;margin:0 0 2px;line-height:1.2}',
+    /* list: the ADD column holds heart + VIEW on bundle rows without growing past its track */
+    '[role=row]>span[style*="sticky"][style*="right"]{min-width:0;width:100%;max-width:100%;justify-self:stretch;overflow:hidden;gap:2px;padding:0 2px!important}.sjBView{min-width:0!important;padding:0 6px!important;font-size:10px!important;letter-spacing:.4px!important;height:28px!important}',
+    '@media(min-width:641px){#tour-sheet [role="row"][data-sjbun] > :last-child{margin-left:0!important;padding:0 2px!important;justify-content:center!important}#tour-sheet [role="row"][data-sjbun] > :nth-last-child(2){padding-right:6px!important}}',
+    /* touch: every small control gets a 44px hit area without changing how it looks */
+    '@media(max-width:900px){.sjSel,.sjAdd{position:absolute}.sjSel::after,.sjAdd::after{content:"";position:absolute;inset:-9px}}'
+  ].join('\n');
+  var scrollOn = function () { if (!document.body.classList.contains('sjPDPon')) window.__polY = window.scrollY; };
+  var ensure = function () {
+    if (document.documentElement.getAttribute('data-polish-shop')) return;
+    if (!document.head || !document.body) return;
+    document.documentElement.setAttribute('data-polish-shop', '1');
+    document.head.appendChild(css); document.addEventListener('click', onClick, true); window.removeEventListener('scroll', scrollOn); window.addEventListener('scroll', scrollOn, { passive: true });
+  };
   setInterval(function () {
+    ensure();
     wrap(DA(), 'd'); wrap(GA(), 'g'); watch();
     try { if (window.__sjRowDet) window.__sjRowDet(false); } catch (e) {}
     [].forEach.call(document.querySelectorAll('.sjRd,.sjRdBtn,button[data-v="details"]'), function (n) { n.remove(); });
