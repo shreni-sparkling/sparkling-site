@@ -40,6 +40,10 @@
     '#sjA#sjA [style*=";color:#C8554F" i],#sjA#sjA [style^="color:#C8554F" i],#sjA#sjA .b.danger{color:#A83A34!important}#sjA#sjA .b.danger{border-color:#A83A34!important}',
     '#sjA#sjA [style*=";color:#2E8B57" i],#sjA#sjA [style^="color:#2E8B57" i],#sjA#sjA [style*=";color:#2F8F5B" i],#sjA#sjA [style^="color:#2F8F5B" i],#sjA#sjA [style*=";color:#1E7A46" i],#sjA#sjA [style^="color:#1E7A46" i]{color:#1F6B41!important}',
     '#sjA#sjA [style*=";color:#B8860B" i],#sjA#sjA [style^="color:#B8860B" i]{color:#7A5A06!important}',
+    '#sjA#sjA [style*=";color:#D9A400" i],#sjA#sjA [style^="color:#D9A400" i]{color:#8A5200!important}',
+    '#sjA#sjA [style*=";color:#C3CFCC" i],#sjA#sjA [style^="color:#C3CFCC" i]{color:#6B6577!important}',
+    '#sjA#sjA [style*="color:#B4ABC2;margin-bottom"]{color:#5B5470!important}#sjA#sjA .vm .ph{color:#5B5470!important}',
+    '#sjA#sjA [style*="background:#2E8B57;color:#fff"]{background:#1F6B41!important}',
     '#sjA#sjA [style*=";color:#B26A00" i],#sjA#sjA [style^="color:#B26A00" i]{color:#8A5200!important}',
     '#sjA#sjA [style*=";color:#9A93A8" i],#sjA#sjA [style^="color:#9A93A8" i],#sjA#sjA [style*=";color:#8A8299" i],#sjA#sjA [style^="color:#8A8299" i],#sjA#sjA [style*=";color:#857C96" i]{color:#5B5470!important}',
     '#sjA#sjA [style*=";color:#C9CDD2" i],#sjA#sjA [style^="color:#C9CDD2" i]{color:#4F5560!important}',
@@ -116,6 +120,7 @@
 
     /* ---- cards: tables that cannot fit their container become stacked cards ---- */
     '#sjA#sjA table.sjp-cards{display:block;width:100%!important;min-width:0!important;table-layout:auto}',
+    '#sjA#sjA table.sjp-cards td[data-k="act"] .sjp-v{white-space:normal!important;display:flex;flex-wrap:wrap;gap:8px;align-items:center}',
     '#sjA#sjA table.sjp-cards thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}',
     '#sjA#sjA table.sjp-cards tbody{display:block}',
     '#sjA#sjA table.sjp-cards tr{display:block;background:#fff;border:1px solid var(--p-line);margin:0 0 8px;padding:8px 12px}',
@@ -135,6 +140,7 @@
     '@media(max-width:760px){#sjA#sjA{--p-top:0px}#sjA#sjA .top{position:static}#sjA#sjA .tabs{top:0}#sjA#sjA .wrap{padding:16px 12px 88px}#sjA#sjA .card{padding:12px;overflow:visible}#sjA#sjA .card table{min-width:0}#sjA#sjA .grid{grid-template-columns:minmax(0,1fr)}#sjA#sjA .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#sjA#sjA .wrap>table,#sjA#sjA .wrap>div>table{display:table;overflow:visible}}',
     '@media(max-width:900px),(pointer:coarse){#sjA#sjA .b,#sjA#sjA .in,#sjA#sjA select,#sjA#sjA input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]),#sjA#sjA .b[style*="height:"],#sjA#sjA .in[style*="height:"],#sjA#sjA select[style*="height:"],#sjA#sjA input[style*="height:"]{min-height:44px;height:44px!important}#sjA#sjA .b[style*="height:"]{padding:0 14px!important}#sjA#sjA .tabs button{min-height:44px}#sjA#sjA .tabs .cnt{min-width:20px;text-align:center}#sjA#sjA textarea{min-height:88px}#sjA#sjA input[type=checkbox],#sjA#sjA input[type=radio]{width:20px;height:20px}#sjA#sjA label:has(input[type=checkbox]),#sjA#sjA label:has(input[type=radio]){min-height:32px}#sjA#sjA .tourcard .b{min-height:44px}#sjA#sjA .top .b,#sjA#sjA .top select{height:44px!important;font-size:var(--t-xs)!important}}',
     '@media(max-width:760px){#sjA#sjA .top{gap:8px;padding:8px 12px}#sjA#sjA .top .b{padding:0 12px;letter-spacing:1px}#sjA#sjA .tabs button{padding:12px 12px}#sjA#sjA .tabs button.on{border-bottom-color:#261d3d}#sjA#sjA .kpi{padding:12px}#sjA#sjA .kpi .v{font-size:22px!important}}',
+    '@media(max-width:900px),(pointer:coarse){#sjA#sjA .top .b.x,#sjA#sjA .b.x{min-width:44px}#sjA#sjA .sjbbox .go button,#sjA#sjA .sjbalso button{min-height:44px;display:inline-flex;align-items:center}#sjA#sjA td a[href^="tel"],#sjA#sjA .card a[href^="tel"]{display:inline-flex;align-items:center;min-height:44px}}',
     '@media(max-width:380px){#sjA#sjA .kpis{grid-template-columns:minmax(0,1fr)}}',
     '@media (prefers-reduced-motion:reduce){#sjA#sjA *{scroll-behavior:auto!important;transition:none!important}}'
   ].join('\n');
