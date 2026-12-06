@@ -17,6 +17,8 @@
     '[role=row]>*:has(s) span,[role=row]>*:has(s) s{font-variant-numeric:tabular-nums}',
     /* (c) one button size site-wide: 12px minimum, the same caps style as every other button */
     R + '#sjDBan.sj2 .tg' + X + ',' + R + '#sjDBan .tg' + X + '{font-size:12px!important;font-weight:700!important;line-height:1!important;letter-spacing:.08em!important;text-transform:uppercase}',
+    /* very narrow phones: three main tabs share the bar without touching */
+    '@media(max-width:340px){' + R + '#tab-diamonds' + X + ',' + R + '#tab-gemstones' + X + ',' + R + '#tab-jewelry' + X + '{letter-spacing:.01em!important;flex:1 1 auto!important;width:auto!important;min-width:0!important;padding:0 4px!important}}',
     /* offers page: fold the last odd sizes into the scale (12 / 13 / 18 / 24 / 48 / 64 + display numerals) */
     R + '#sjPromos sup' + X + '{font-size:18px!important}',
     R + '#sjPromos .pr i' + X + ',' + R + '#sjPromos .big i' + X + '{font-size:13px!important}',
