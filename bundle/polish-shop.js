@@ -75,6 +75,7 @@
     '@media(max-width:430px){.sjCard .sjL1{flex-wrap:wrap;row-gap:4px}.sjCard .sjL1 a{flex:0 0 auto;overflow:visible;text-overflow:clip;position:relative}.sjCard .sjL1 a::after{content:"";position:absolute;inset:-12px -6px}}',
     /* bundle-deal chip: sits on the photo's top-left corner so it never covers the select box or the add icon */
     '.sjCard .sjDeal{right:auto!important;bottom:auto!important;left:8px;top:8px;align-items:flex-start;max-width:calc(100% - 64px)}',
+    '@media(min-width:431px){.sjCard .sjDeal{left:auto!important;top:auto!important;right:8px!important;bottom:8px!important;align-items:flex-end}}',
     '@media(max-width:430px){.sjCard .sjDeal{left:6px;top:44px;max-width:calc(100% - 12px);padding:4px 6px}.sjCard .sjDeal,.sjCard .sjDeal small{letter-spacing:.04em}}',
     /* offers chooser: digits, price and caption keep their own line boxes */
     '#sjPromos .fc3 .ct{margin-bottom:10px}#sjPromos .fc3 .pr{margin-top:10px;margin-bottom:6px}#sjPromos .fc3 .sb{margin-top:6px}#sjPromos .fc3 .n{margin-top:8px;white-space:nowrap}',
