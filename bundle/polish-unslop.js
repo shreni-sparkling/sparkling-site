@@ -75,7 +75,7 @@
     '@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){' +
       HB + '.bar{perspective:900px}' +
       HB + '.sj2Img{transform:translate3d(var(--sjux,0px),var(--sjuy,0px),0) scale(1.07);will-change:transform}' +
-      HB + '.sj2Pr{transform:translate3d(calc(var(--sjux,0px) * -.6),calc(var(--sjuy,0px) * -.6),0) rotateY(calc(var(--sjux,0px) * -.12)) rotateX(calc(var(--sjuy,0px) * .12));will-change:transform}' +
+      HB + '.sj2Pr{transform:translate3d(calc(var(--sjux,0px) * -.6),calc(var(--sjuy,0px) * -.6),0) rotateY(calc(var(--sjrx,0) * 1deg)) rotateX(calc(var(--sjry,0) * 1deg));will-change:transform}' +
     '}',
 
     /* ---------- 9 · staggered entrance (only while html.sjuIntro; fill-mode backwards = visible if it never runs) ---------- */
@@ -148,6 +148,7 @@
     var tick = function () {
       cx += (tx - cx) * .09; cy += (ty - cy) * .09;
       ban.style.setProperty('--sjux', cx.toFixed(2) + 'px'); ban.style.setProperty('--sjuy', cy.toFixed(2) + 'px');
+      ban.style.setProperty('--sjrx', (-cx * .12).toFixed(3)); ban.style.setProperty('--sjry', (cy * .12).toFixed(3));
       if (Math.abs(tx - cx) > .02 || Math.abs(ty - cy) > .02) raf = requestAnimationFrame(tick); else raf = 0;
     };
     var kick = function () { if (!raf) raf = requestAnimationFrame(tick); };
