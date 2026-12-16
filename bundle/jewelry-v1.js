@@ -173,7 +173,7 @@ try {
     t = t.replace(/\/\*[\s\S]*?\*\//g, '');
     var OUT = /^[#.]sjJW_(mega|gmega|toast|lb|chip)\b/;
     function split(s) { var o = [], d = 0, q = '', c = '', i; for (i = 0; i < s.length; i++) { var ch = s[i]; if (q) { if (ch === q) q = ''; } else if (ch === '"' || ch === "'") q = ch; else if (ch === '(' || ch === '[') d++; else if (ch === ')' || ch === ']') d--; if (ch === ',' && !q && !d) { o.push(c); c = ''; } else c += ch; } o.push(c); return o; }
-    function sel(s) { s = s.trim(); if (!s) return s; if (/^(html|body|:root|#sjJW_page\b)/.test(s)) return s; if (OUT.test(s)) return 'html body ' + s; return '#sjJW_page ' + s; }
+    function sel(s) { s = s.trim(); if (!s) return s; if (/^(html|body|:root|#sjJW_page\b)/.test(s)) return s; if (OUT.test(s)) return 'html body ' + s; if (/promo|\.dots/.test(s)) return '#sjJW_page ' + s + ',html body #sjJW_mega ' + s + ',html body #sjJW_gmega ' + s; return '#sjJW_page ' + s; }
     function walk(s) {
       var out = '', i = 0, n = s.length;
       while (i < n) {
@@ -344,8 +344,8 @@ try {
     '.' + P + 'bulk .' + P + 'pick{bottom:calc(100% + 4px);top:auto}',
     '.' + P + 'log{padding:8px 16px}.' + P + 'log div{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid #E3DDEA;font-size:12px}.' + P + 'log time{color:#6B6577;font-size:11px;min-width:150px}',
     '.' + P + 'mega{position:fixed;left:0;right:0;z-index:2147481000;background:#fff;border-top:1px solid #D9D3DF;border-bottom:1px solid #D9D3DF;box-shadow:0 18px 40px rgba(24,19,32,.14);font-family:var(--font-body,system-ui);display:none}.' + P + 'mega.on{display:block}',
-    '.' + P + 'mega .in{max-width:1400px;margin:0 auto;padding:18px clamp(14px,4vw,28px) 12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 250px;gap:18px;max-height:calc(100vh - 140px);overflow:auto}.' + P + 'mega.gm .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 250px;max-width:820px}',
-    '.' + P + 'mega h6{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:2px}.' + P + 'mega h6 a{color:#181320;text-decoration:none}.' + P + 'mega h6 a:hover{color:#6d497e}',
+    '.' + P + 'mega .in{max-width:1400px;margin:0 auto;padding:18px clamp(14px,4vw,28px) 12px;display:grid;grid-template-columns:repeat(var(--jwcols,6),minmax(0,1fr)) 250px;gap:18px;max-height:calc(100vh - 140px);overflow:auto}.' + P + 'mega.gm .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 250px;max-width:820px}',
+    '.' + P + 'mega h6{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:1.5px;overflow-wrap:anywhere;min-width:0}.' + P + 'mega h6 a{color:#181320;text-decoration:none}.' + P + 'mega h6 a:hover{color:#6d497e}',
     '.' + P + 'mega a.s{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12.5px;color:#261d3d;text-decoration:none}.' + P + 'mega a.s:hover{color:#6d497e;text-decoration:underline}.' + P + 'mega a.s img{width:22px;height:22px}.' + P + 'mega a.ss{display:block;padding:2px 0 2px 12px;font-size:11.5px;color:#5B5470;text-decoration:none}.' + P + 'mega a.ss:hover{color:#6d497e}',
     '.' + P + 'mega em{font-style:normal;font-size:10px;color:#6B6577;margin-left:4px}',
     '.' + P + 'promo a{display:block;text-decoration:none;color:#fff;position:relative;aspect-ratio:1/1.05;background:#181320 center/cover no-repeat;overflow:hidden}.' + P + 'promo a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,19,32,0) 35%,rgba(24,19,32,.86))}',
@@ -502,7 +502,8 @@ try {
     '.' + P + 'wait{display:block;width:100%;height:100%;min-height:120px;background:#F3EEF7}',
     '.' + P + 'fs{display:inline-block;margin-left:8px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#5B5470}',
     '.' + P + 'desc{margin:10px 0 0;font-size:14px;line-height:1.55;color:#3F2A57;max-width:60ch}',
-    '.tg.ts{top:auto;bottom:14px;background:#fff;color:#261D3D;border:1px solid #BAAEC6}',
+    '@media(max-width:900px){.hd[data-drag]{min-width:44px!important}.' + P + 'ic button{min-width:44px;min-height:44px}.ic{min-width:44px!important;min-height:44px!important}.' + P + 'cbar a,.' + P + 'cbar .ca{min-height:44px;height:44px!important;box-sizing:border-box;display:inline-flex;align-items:center}.' + P + 'cbar .ca{min-width:44px;justify-content:center}.' + P + 'crumb a,.' + P + 'crumb .bk{min-width:44px;justify-content:center;min-height:44px;display:inline-flex;align-items:center}.pgn button,.bi button,.dens button,.' + P + 'tb button{min-width:44px!important;width:auto;min-height:44px!important}.pgn button,.bi button{width:44px!important}.' + P + 'also .hd a{display:inline-flex;align-items:center;min-height:44px}.' + P + 'tiles4 b{white-space:normal;overflow-wrap:anywhere;line-height:1.3}}',
+  '.tg.ts{top:44px;bottom:auto;left:14px;background:#fff;color:#261D3D;border:1px solid #BAAEC6}.' + P + 'card .lb b,.' + P + 'card .lb small{white-space:normal;overflow-wrap:anywhere;line-height:1.35}',
   ].join('\n'); css.textContent = scopeCss(css.textContent);
   /* styles are only attached once the gate says this viewer may see the catalogue (AC) */
 
@@ -576,7 +577,7 @@ try {
     var cnt = function (n) { return staffN ? '<em>' + n.prods.length + '</em>' : ''; };
     var col = function (top) { var id = slug(top), n = N[id]; if (!n || !n.prods.length) return ''; var flat = top === 'Gemstone Jewelry' || top === 'Sterling Silver'; return '<div><h6><a href="' + nodeHash(id) + '" data-go="' + nodeHash(id) + '">' + esc(top.toUpperCase()) + '</a>' + cnt(n) + '</h6>' + n.kids.filter(function (k) { return N[k].prods.length; }).map(function (k) { var s = N[k]; return '<a class="s" href="' + nodeHash(k) + '" data-go="' + nodeHash(k) + '">' + esc(s.label) + cnt(s) + '</a>' + (flat ? '' : s.kids.filter(function (kk) { return N[kk].prods.length; }).map(function (kk) { var ss = N[kk]; return '<a class="ss" href="' + nodeHash(kk) + '" data-go="' + nodeHash(kk) + '">' + esc(ss.label) + cnt(ss) + '</a>'; }).join('')); }).join('') + '<a class="s" href="' + nodeHash(id) + '" data-go="' + nodeHash(id) + '" style="font-weight:700;margin-top:4px">View all →</a></div>'; };
     var extraTops = N[''].kids.filter(function (k) { return TOPS.map(slug).indexOf(k) < 0; }).map(function (k) { return N[k].label; });
-    m.innerHTML = '<div class="in">' + TOPS.concat(extraTops).map(col).join('') + promoHtml() + '</div><div style="text-align:center;padding:0 0 12px"><a class="s" style="display:inline;font-size:11px;font-weight:700;letter-spacing:1.6px;color:#261d3d" href="#jw-all" data-go="#jw-all">SHOP ALL JEWELRY →</a></div>';
+    m.innerHTML = '<div class="in" style="--jwcols:' + (TOPS.length + extraTops.length) + '">' + TOPS.concat(extraTops).map(col).join('') + promoHtml() + '</div><div style="text-align:center;padding:0 0 12px"><a class="s" style="display:inline;font-size:11px;font-weight:700;letter-spacing:1.6px;color:#261d3d" href="#jw-all" data-go="#jw-all">SHOP ALL JEWELRY →</a></div>';
   }
   /* ---------- GEMSTONES menu (rule Y) ---------- */
   function buildGemMenu() {
@@ -1109,7 +1110,7 @@ try {
     load(); route();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else setTimeout(boot, 0);
-  window.SJ_JW = { open: function (h) { go(h || '#jw-home'); }, load: load, state: S, cfg: CFG, price: price, addToCart: addToCart, showMenu: showMenu, shapeEval: shapeEval, shSummary: shSummary, _render: render, _index: index };
+  window.SJ_JW = { open: function (h) { go(h || '#jw-home'); }, load: load, state: S, cfg: CFG, price: price, _classify: classify, _rowProduct: rowProduct, addToCart: addToCart, showMenu: showMenu, shapeEval: shapeEval, shSummary: shSummary, _render: render, _index: index };
 })();
 
 
